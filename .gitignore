@@ -1,0 +1,112 @@
+# ==========================================
+# Byte-compiled / optimized / Python caches
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.ruff_cache/
+.mypy_cache/
+.import_linter_cache/
+node_modules/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Pipeline Datasets & Storage (Crucial for UAV)
+# ==========================================
+# Dung lượng lớn, nhãn raw và dữ liệu thử nghiệm
+.data/
+data/
+raw_data/
+temp/
+*.rar
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ==========================================
+# Pipeline Outputs & Temporary Artifacts
+# ==========================================
+output/
+outputs/
+draft/
+runs/
+*.log
+logs/
+
+# ==========================================
+# Heavy Media & Model Weights
+# ==========================================
+# Model checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.weights
+*.bin
+*.safetensors
+/models/*
+!/models/__init__.py
+!/models/index.py
+!/models/README.md
+!/models/__tests__/
+!/models/schema/
+!/models/schema/*.py
+ai-models/
+
+# Rendered Media (Video/Gif/Heavy images)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.gif
+
+# ==========================================
+# IDE & System Files
+# ==========================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+.env
