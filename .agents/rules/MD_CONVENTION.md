@@ -68,9 +68,9 @@
 - **Purpose**: Define the mandatory 7-field header (including metadata and update timestamps), anchor/TOC rules, clickable cross-reference standards, and lifecycle conventions for all `.md` files.
 - **Overview Pipeline**: Formulated during project consolidation refactoring and applied universally across all project documentation.
 - **Detailed Plan**: §1 Required Header Specification; §2 Markdown Update-Timestamp Standard; §3 Document Lifecycle Statuses; §4 Mandatory Cross-Reference Links; §5 Conventions Table; §6 Self-Review Checklist.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `agents/rules/MD_CONVENTION.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/rules/MD_CONVENTION.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 Every Markdown file created or updated in this repository MUST start with the standard 7-field header block in exact order:
 
@@ -138,7 +138,7 @@ For documents that track plans, audits, bug fixes, or phase specifications, incl
 | Format | Example |
 |---|---|
 | Same tree / relative link | `src/training/train_model.py`, `notebooks/01_eda.ipynb` |
-| Section jumps | `agents/rules/LOGGING_CHECKPOINT_RULES.md#5-resume-procedure` |
+| Section jumps | `.agents/rules/LOGGING_CHECKPOINT_RULES.md#5-resume-procedure` |
 | External documentation | Canonical URLs (`https://pytorch.org/docs/...`) |
 | Canonical Model/Dataset Hubs | Direct markdown links to model repositories (e.g. Hugging Face [`distilbert-base-uncased`](https://huggingface.co/distilbert-base-uncased)) or official dataset sites. |
 

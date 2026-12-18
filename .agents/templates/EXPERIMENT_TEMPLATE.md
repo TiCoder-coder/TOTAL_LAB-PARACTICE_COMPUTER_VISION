@@ -39,7 +39,7 @@
 | **Document** | `EXPERIMENT_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Experiment specification & report |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/MD_CONVENTION.md`, `agents/rules/RESULTS_REPORTING.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md` |
+| **Integrated Source** | `.agents/rules/MD_CONVENTION.md`, `.agents/rules/RESULTS_REPORTING.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -73,7 +73,7 @@
 - **Purpose**: Document the objective, single variable changed, baseline comparison, 5W1H results, and findings for an individual experiment.
 - **Overview Pipeline**: Copy into `docs/experiments/<EXP_ID>_<NAME>.md` prior to executing the experiment, then populate results upon completion.
 - **Detailed Plan**: §1 Objective & Hypothesis; §2 Controlled Variables; §3 Setup & Hyperparameters; §4 Empirical Results (5W1H); §5 Key Findings & Regressions; §6 Reproduction Protocol.
-- **References**: `agents/rules/MD_CONVENTION.md`, `agents/rules/RESULTS_REPORTING.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`.
+- **References**: `.agents/rules/MD_CONVENTION.md`, `.agents/rules/RESULTS_REPORTING.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 ```
@@ -174,7 +174,7 @@ python -m src.eval.evaluate_model --checkpoint experiments/runs/<run_dir>/checkp
 
 - Interactive Notebook Analysis: [`notebooks/...`](...)
 - Task Status: [`docs/progress/<PHASE>_STATUS.md`](...)
-- Master Experiment Index: [`docs/experiments/README.md`](README.md)
+- Master Experiment Index: [`docs/experiments/README.md`](...)
 
 ---
 

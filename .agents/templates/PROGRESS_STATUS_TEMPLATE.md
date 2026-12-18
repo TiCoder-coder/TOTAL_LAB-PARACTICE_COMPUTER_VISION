@@ -39,7 +39,7 @@
 | **Document** | `PROGRESS_STATUS_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Phase progress status tracking |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/MD_CONVENTION.md`, `agents/rules/AGENT_AI.md` |
+| **Integrated Source** | `.agents/rules/MD_CONVENTION.md`, `.agents/rules/AGENT_AI.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -72,7 +72,7 @@
 - **Purpose**: Record live implementation status, blockers, session work logs, and the immediate next action for a specific phase.
 - **Overview Pipeline**: Maintained in `docs/progress/<PHASE_NAME>_STATUS.md` and updated after every meaningful code or test change.
 - **Detailed Plan**: §1 Status Badge & Phase Link; §2 Chronological Activity Log; §3 Active Blockers; §4 Immediate Next Step.
-- **References**: `agents/rules/MD_CONVENTION.md`, `agents/rules/AGENT_AI.md`.
+- **References**: `.agents/rules/MD_CONVENTION.md`, `.agents/rules/AGENT_AI.md`.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 ```

@@ -39,7 +39,7 @@
 | **Document** | `PHASE_DOC_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Pipeline phase technical specification |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/MD_CONVENTION.md`, `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md` |
+| **Integrated Source** | `.agents/rules/MD_CONVENTION.md`, `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -72,7 +72,7 @@
 - **Purpose**: Provide a comprehensive specification of a single pipeline phase, including I/O contracts, execution commands, and edge cases.
 - **Overview Pipeline**: Copy to `docs/phases/<PHASE_NAME>.md` when planning a new pipeline stage.
 - **Detailed Plan**: §1 Name & Scope; §2 Input & Output Contracts; §3 Execution Pipeline; §4 Technical Specification & Edge Cases; §5 Associated Links.
-- **References**: `agents/rules/MD_CONVENTION.md`, `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`.
+- **References**: `.agents/rules/MD_CONVENTION.md`, `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 ```

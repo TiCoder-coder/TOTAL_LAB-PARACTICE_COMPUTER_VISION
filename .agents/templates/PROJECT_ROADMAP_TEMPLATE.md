@@ -39,7 +39,7 @@
 | **Document** | `PROJECT_ROADMAP_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Project roadmap (milestones, phases, tasks, dependencies, resources, timeline) |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | Markdown (GitHub-flavoured tables/checklists), `agents/rules/MD_CONVENTION.md` |
+| **Integrated Source** | Markdown (GitHub-flavoured tables/checklists), `.agents/rules/MD_CONVENTION.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -75,7 +75,7 @@
 - **Purpose**: A copy-and-adapt Markdown skeleton with tables/outlines for every roadmap section plus brief instructions on how to populate each one effectively.
 - **Overview Pipeline**: Copy the file → fill the Overview → keep the milestones, phases, tasks, dependencies, resources, and timeline updated as the project progresses.
 - **Detailed Plan**: (0) at-a-glance summary; (1) how to use; (2) project overview; (3) key milestones; (4) major phases; (5) task breakdown; (6) task dependencies; (7) resource allocation; (8) estimated timeline; (9) risks & mitigations; (10) maintenance.
-- **References**: Markdown (GitHub-flavoured tables/checklists), `agents/rules/MD_CONVENTION.md`.
+- **References**: Markdown (GitHub-flavoured tables/checklists), `.agents/rules/MD_CONVENTION.md`.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 ```

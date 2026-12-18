@@ -39,7 +39,7 @@
 | **Document** | `CODEBASE_AUDIT_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton for codebase audit reports |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `git`, `grep`, `pip`/`importlib.metadata`, project rulebase (`agents/rules/`), previous audit |
+| **Integrated Source** | `git`, `grep`, `pip`/`importlib.metadata`, project rulebase (`.agents/rules/`), previous audit |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -76,7 +76,7 @@
 - **Purpose**: One sentence — what this report establishes (baseline of code quality, security, deps, architecture, tests, performance for <branch>).
 - **Overview Pipeline**: 1–2 sentences — the audit process: git-tree inspection, static grep of `src/`/`tests`/`notebooks`, dependency matrix vs active environment, compliance check against the project rulebase.
 - **Detailed Plan**: sections covered — Executive Summary, Findings Summary, per-area findings (code quality, security, dependencies, architecture, tests, performance), Compliance, Risk Analysis, Overall Health, Prioritized Action Plan.
-- **References**: `git`, `grep`, `pip`/`importlib.metadata`, project rulebase (`agents/rules/`), previous audit.
+- **References**: `git`, `grep`, `pip`/`importlib.metadata`, project rulebase (`.agents/rules/`), previous audit.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 ```
@@ -211,7 +211,7 @@ Cross-reference: severity totals by area → [risk analysis §10](#sec-10) and [
 
 ## 🧭 9. COMPLIANCE WITH POLICIES AND PROCEDURES
 
-Assessed against the project rulebase (`agents/rules/*`, `Docs/Rulebase.md`).
+Assessed against the project rulebase (`.agents/rules/*`, `Docs/Rulebase.md`).
 
 | Policy / procedure | Compliance | Evidence / gap | Related finding |
 |---|---|---|---|

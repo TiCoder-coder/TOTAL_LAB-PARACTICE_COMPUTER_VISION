@@ -94,9 +94,9 @@ description: Monitor Nx Cloud CI pipeline and handle self-healing fixes. USE WHE
 - **Purpose**: Ghi nhận người đại diện, phạm vi đọc và cam kết áp dụng; bảo toàn nội dung nguồn bên dưới.
 - **Overview Pipeline**: Kiểm kê → đọc theo phạm vi → review → phổ biến → ký tuần tự → kiểm chứng.
 - **Detailed Plan**: Nội dung nguồn (nếu có); xác nhận; manifest và cách áp dụng tại bản xác nhận dùng chung.
-- **References**: [working_rule.md](../../../working_rule.md)
+- **References**: [working_rule.md](../../../docs/rule_for_human&AI/working_rule_between_human&Agent/working_rule.md)
 - **Created**: 2026-10-07T15:52:38+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ---
 

@@ -66,9 +66,9 @@
 - **Purpose**: Define the mandatory first-cell markdown header for all interactive notebooks.
 - **Overview Pipeline**: Validated during pre-commit reviews and codebase audits.
 - **Detailed Plan**: §1 Standard First-Cell Template; §2 Mandatory References Block; §3 Prohibited Notebook Behaviors.
-- **References**: `agents/rules/MD_CONVENTION.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`.
+- **References**: `.agents/rules/MD_CONVENTION.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 The very first cell of every Jupyter notebook in `notebooks/` MUST be a Markdown cell with the following structure:
 
@@ -88,7 +88,7 @@ The very first cell of every Jupyter notebook in `notebooks/` MUST be a Markdown
 - **Source Code**: [`src/...`](../src/...)
 - **Checkpoints**: [`experiments/runs/...`](../experiments/runs/...)
 - **Configuration**: [`configs/...`](../configs/...)
-- **Governing Rule**: [`agents/rules/LOGGING_CHECKPOINT_RULES.md`](../agents/rules/LOGGING_CHECKPOINT_RULES.md)
+- **Governing Rule**: [`.agents/rules/LOGGING_CHECKPOINT_RULES.md`](../rules/LOGGING_CHECKPOINT_RULES.md)
 ```
 
 [⬆ Back to top](#notebook_header_convention--standardized-notebook-headers)

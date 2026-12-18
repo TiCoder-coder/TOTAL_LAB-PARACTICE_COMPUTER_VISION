@@ -67,9 +67,9 @@
 - **Purpose**: Define universal PyTorch engineering standards, device-agnostic execution rules, seeding protocols, and security practices.
 - **Overview Pipeline**: Enforced across all model definitions (`src/models/`), dataloaders (`src/data/`), training loops (`src/training/`), and evaluations (`src/eval/`).
 - **Detailed Plan**: §1 Device Agnostic Execution & VRAM Targets; §2 Determinism & Seeding; §3 Safe Checkpoint Serialization (`weights_only=True`); §4 Compliance Checklist.
-- **References**: `torch`, `torch.utils.data`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`.
+- **References**: `torch`, `torch.utils.data`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`, `.agents/rules/COMPUTER_VISION_RULES.md`.
 - **Created**: 2026-08-01T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ### 1.1 Dynamic Device Selection
 
@@ -132,7 +132,7 @@ checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
 
 ### 3.2 Full-State Serialization
 
-Checkpoints must save complete training state (`model_state_dict`, `optimizer_state_dict`, `scheduler_state_dict`, `epoch`, `global_step`, `rng_state`, `config`) per [agents/rules/LOGGING_CHECKPOINT_RULES.md](LOGGING_CHECKPOINT_RULES.md).
+Checkpoints must save complete training state (`model_state_dict`, `optimizer_state_dict`, `scheduler_state_dict`, `epoch`, `global_step`, `rng_state`, `config`) per [.agents/rules/LOGGING_CHECKPOINT_RULES.md](LOGGING_CHECKPOINT_RULES.md).
 
 [⬆ Back to top](#pytorch_framework_rules--pytorch-architecture--device-governance)
 

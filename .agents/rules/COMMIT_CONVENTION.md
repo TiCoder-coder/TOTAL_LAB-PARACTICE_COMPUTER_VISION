@@ -68,9 +68,9 @@
 - **Purpose**: Define the mandatory commit message conventions, the Companion Markdown Document rule (the "Documented-Commit" mandate), the tiered triggering policy, and the `Companion-Doc:` Git trailer standard for human and AI contributors.
 - **Overview Pipeline**: Formulated during project consolidation and audit hardening to ensure every commit in repository history provides an immediate, machine-parseable pointer to its authoritative documentation summary.
 - **Detailed Plan**: §1 Conventional Commit Message Anatomy; §2 The Companion Markdown Document Rule; §3 Tiered Documentation Scope Matrix; §4 Standard Git Trailer Specification (`Companion-Doc:`); §5 Machine Parseability & Audit Automation; §6 Concrete Good vs. Bad Examples; §7 Pre-Commit Quality Checklist.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `agents/rules/MD_CONVENTION.md`, `agents/rules/AGENT_AI.md`, `docs/references/GIT_AND_RELEASE_BEST_PRACTICES.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/rules/MD_CONVENTION.md`, `.agents/rules/AGENT_AI.md`, `docs/references/GIT_AND_RELEASE_BEST_PRACTICES.md`.
 - **Created**: 2026-09-08T11:05:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 Every commit message in the repository MUST adhere to the Conventional Commits specification:
 
@@ -270,7 +270,7 @@ Before running `git commit`, verify:
 - [ ] The commit represents **one logical atomic change**.
 - [ ] Tier 1 changes include a companion Markdown document created or updated in `docs/`.
 - [ ] The commit message contains the `Companion-Doc: docs/<path>.md` Git trailer.
-- [ ] The companion document adheres to the 7-field header standard defined in `agents/rules/MD_CONVENTION.md`.
+- [ ] The companion document adheres to the 7-field header standard defined in `.agents/rules/MD_CONVENTION.md`.
 - [ ] No temporary files, credentials, or large binary weights are staged.
 
 [⬆ Back to top](#commit_convention--git-commit-message--companion-document-standard)

@@ -39,7 +39,7 @@
 | **Document** | `CREATE_FOLDER_STRUCTURE_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton — Repository directory layout & organizational principles |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/CODEBASE_AUDIT.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`, `docs/README.md` |
+| **Integrated Source** | `.agents/rules/CODEBASE_AUDIT.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`, `docs/README.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -68,9 +68,9 @@
 - **Purpose**: Establish clear architectural principles, boundaries, and decision rules governing what must be global/shared versus what should be colocated within self-contained features, labs, or research units, while ensuring constitutional governance (`/agents`) remains permanently discoverable at the repository root.
 - **Overview Pipeline**: Derived from lessons learned during the 3-lab coursework consolidation and codified as an immutable governance rule.
 - **Detailed Plan**: §1 Constitutional Core & Governance Discoverability; §2 Dual-Paradigm Archetypes (Single-Track vs Multi-Track); §3 Global vs. Colocated Classification Matrix; §4 Agent Decision Rules for Artifact Placement; §5 Runtime Output Namespacing & Sentinel Rules; §6 Audit & Enforcement Protocol.
-- **References**: `agents/rules/CODEBASE_AUDIT.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`, `docs/README.md`.
+- **References**: `.agents/rules/CODEBASE_AUDIT.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`, `docs/README.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 Regardless of project scale or track topology, the root **`/agents`** directory is the immutable constitutional anchor of the entire repository:
 
@@ -78,7 +78,7 @@ Regardless of project scale or track topology, the root **`/agents`** directory 
 |---:|---|---|
 | 1 | **Always at Repository Root** | AI agents land at the workspace root. `/agents` MUST reside at the top level so that any agent, tool, or human engineer immediately discovers the binding rules and templates upon arrival. |
 | 2 | **Never Duplicated Across Features** | Never create nested `feature_a/agents/` or `lab1/agents/`. Governance is unified and repository-wide. |
-| 3 | **Strict Content Isolation** | `/agents` contains ONLY immutable rules (`agents/rules/`), document templates (`agents/templates/`), and the agent entry point (`agents/README.md`). All evolving project notes, plans, and reports live outside `/agents`. |
+| 3 | **Strict Content Isolation** | `/agents` contains ONLY immutable rules (`.agents/rules/`), document templates (`.agents/templates/`), and the agent entry point (`.agents/README.md`). All evolving project notes, plans, and reports live outside `/agents`. |
 
 [⬆ Back to top](#create_folder_structure_template--repository-directory-layout--organizational-principles)
 
@@ -208,7 +208,7 @@ When an AI agent or human engineer needs to create a new file or directory, foll
 ```mermaid
 flowchart TD
     Q1{"Is it a binding rule or document template?"}
-    Q1 -- Yes --> A1["Place in /agents/rules/ or /agents/templates/ (Root)"]
+    Q1 -- Yes --> A1["Place in /.agents/rules/ or /.agents/templates/ (Root)"]
     Q1 -- No --> Q2{"Does it affect the entire repository / multiple tracks?"}
     Q2 -- Yes --> A2["Place in Global Root (docs/, requirements/, tests/)"]
     Q2 -- No --> Q3{"Which specific feature, lab, or research track owns it?"}
@@ -250,7 +250,7 @@ flowchart TD
 
 ## 🧭 6. AUDIT & ENFORCEMENT PROTOCOL
 
-- Before beginning non-trivial work, agents must execute the procedure in [agents/rules/CODEBASE_AUDIT.md](../rules/CODEBASE_AUDIT.md) to ensure the current tree aligns with the declared project archetype.
+- Before beginning non-trivial work, agents must execute the procedure in [.agents/rules/CODEBASE_AUDIT.md](../rules/CODEBASE_AUDIT.md) to ensure the current tree aligns with the declared project archetype.
 - Any unauthorized scattering of unit-specific files into global folders, or any intrusion of mutable project files into `/agents`, represents an actionable finding with resolution tracked in the audit report.
 
 ---

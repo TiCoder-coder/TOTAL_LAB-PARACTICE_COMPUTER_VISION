@@ -2,16 +2,16 @@
 
 <div align="center">
 
-<h1>FRONTEND TESTING WORKFLOW, TEST CASE DESIGN &amp; EXECUTION RULES</h1>
+<h1>TESTING WORKFLOW, TEST CASE DESIGN &amp; EXECUTION RULES</h1>
 
-<p><strong>Production-Grade Quality Engineering Baseline for TypeScript · React · React Native · Web · iOS · Android · CI/CD</strong></p>
+<p><strong>Production-Grade Quality Engineering Baseline for Python · PyTorch · Computer Vision · Notebook · CI/CD</strong></p>
 
 <p>
-  <img src="https://img.shields.io/badge/TypeScript-Quality%20Gate-0b0f19?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript Quality Gate" />
-  <img src="https://img.shields.io/badge/React-Component%20Testing-0b0f19?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Component Testing" />
-  <img src="https://img.shields.io/badge/React%20Native-Mobile%20Verification-0b0f19?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native Mobile Verification" />
-  <img src="https://img.shields.io/badge/Testing%20Library-User%20Behavior-0b0f19?style=for-the-badge&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
-  <img src="https://img.shields.io/badge/Playwright-E2E-0b0f19?style=for-the-badge&logo=playwright&logoColor=2EAD33" alt="Playwright E2E" />
+  <img src="https://img.shields.io/badge/Python-Quality%20Gate-0b0f19?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python Quality Gate" />
+  <img src="https://img.shields.io/badge/PyTorch-Model%20Testing-0b0f19?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" alt="PyTorch Model Testing" />
+  <img src="https://img.shields.io/badge/Computer%20Vision-Pipeline%20Verification-0b0f19?style=for-the-badge&logo=opencv&logoColor=5C3EE8" alt="Computer Vision Verification" />
+  <img src="https://img.shields.io/badge/pytest-Test%20Runner-0b0f19?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" />
+  <img src="https://img.shields.io/badge/Notebook-Analysis%20Only-0b0f19?style=for-the-badge&logo=jupyter&logoColor=F37626" alt="Notebook Analysis Only" />
   <img src="https://img.shields.io/badge/CI%2FCD-Quality%20Gates-0b0f19?style=for-the-badge&logo=githubactions&logoColor=FFFFFF" alt="CI/CD Quality Gates" />
 </p>
 
@@ -28,8 +28,8 @@
 </div>
 
 > [!NOTE]
-> **Phạm vi:** Frontend hiện đại với **TypeScript**, áp dụng cho **React / React Native**, Web và Mobile (**iOS / Android**).  
-> **Mục tiêu:** xây dựng một quy trình kiểm thử có thể truy vết từ **file → type → function → component → feature → API integration → navigation → end-to-end → production**, đồng thời tạo đủ bằng chứng để quyết định **chấp nhận / sửa / từ chối** một thay đổi trước khi merge hoặc deploy.
+> **Phạm vi:** Python · PyTorch · Computer Vision pipeline (data → transform → model → train → eval → inference), notebook phân tích và CI/CD.
+> **Mục tiêu:** xây dựng một quy trình kiểm thử có thể truy vết từ **file → function → module → data contract → model output → metric → integration → end-to-end → production**, đồng thời tạo đủ bằng chứng để quyết định **chấp nhận / sửa / từ chối** một thay đổi trước khi merge hoặc deploy.
 
 > [!IMPORTANT]
 > **Core Principle:** `Specification → Test Oracle → Layered Verification → Evidence → Accept / Modify / Reject`.  
@@ -48,9 +48,9 @@
 | TEST DESIGN & STRUCTURE | 05 | [MẪU TEST CASE CHUẨN (STANDARD TEST CASE TEMPLATE)](#section-05) | Template chuẩn cho một test case có thể review và truy vết. |
 | TEST DESIGN & STRUCTURE | 06 | [QUY ƯỚC ID & ĐẶT TÊN (ID & NAMING CONVENTIONS)](#section-06) | Quy ước Test Case ID và file naming. |
 | TEST DESIGN & STRUCTURE | 07 | [KIẾN TRÚC TEST ĐỀ XUẤT (RECOMMENDED TEST ARCHITECTURE)](#section-07) | Cấu trúc thư mục test và nguyên tắc tổ chức. |
-| VERIFICATION RULES | 08 | [QUY TẮC KIỂM TRA FILE & CODE (FILE & CODE VERIFICATION RULES)](#section-08) | Checklist về architecture, code quality và React/React Native. |
-| VERIFICATION RULES | 09 | [QUY TẮC KIỂM TRA TYPESCRIPT (TYPESCRIPT VERIFICATION RULES)](#section-09) | Type gate, `any`, narrowing, optional data và runtime edge cases. |
-| VERIFICATION RULES | 10 | [QUY TẮC COMPONENT TESTING (COMPONENT TESTING RULES)](#section-10) | Coverage tối thiểu cho business-critical component. |
+| VERIFICATION RULES | 08 | [QUY TẮC KIỂM TRA FILE & CODE (FILE & CODE VERIFICATION RULES)](#section-08) | Checklist về architecture, code quality và Python/PyTorch module. |
+| VERIFICATION RULES | 09 | [QUY TẮC KIỂM TRA PYTHON (PYTHON VERIFICATION RULES)](#section-09) | Type hint gate, `Any`, narrowing, optional data và runtime edge cases. |
+| VERIFICATION RULES | 10 | [QUY TẮC COMPONENT TESTING (MODULE / COMPONENT TESTING RULES)](#section-10) | Coverage tối thiểu cho module CV business-critical. |
 | VERIFICATION RULES | 11 | [QUY TẮC API & SERVICE TESTING (API & SERVICE TESTING RULES)](#section-11) | Contract, error mapping và mutation behavior cho API/service. |
 | VERIFICATION RULES | 12 | [QUY TẮC NAVIGATION TESTING (NAVIGATION TESTING RULES)](#section-12) | Route, params, guard, deep link và navigation edge cases. |
 | VERIFICATION RULES | 13 | [QUY TẮC NETWORK & ASYNC TESTING (NETWORK & ASYNC TESTING RULES)](#section-13) | Network states, retry, race condition và async lifecycle. |
@@ -69,7 +69,7 @@
 | EXECUTION & GOVERNANCE | 26 | [CHÍNH SÁCH FLAKY TEST (FLAKY TEST POLICY)](#section-26) | Quản trị nondeterminism và quarantine có kiểm soát. |
 | EXECUTION & GOVERNANCE | 27 | [CHÍNH SÁCH COVERAGE (COVERAGE POLICY)](#section-27) | Risk coverage quan trọng hơn line coverage. |
 | EXECUTION & GOVERNANCE | 28 | [FRONTEND REGRESSION SUITE](#section-28) | Blast radius và regression flow theo feature. |
-| EXECUTION & GOVERNANCE | 29 | [REACT NATIVE VERIFICATION CHECKLIST](#section-29) | UI, interaction, device API, lifecycle và network cho React Native. |
+| EXECUTION & GOVERNANCE | 29 | [COMPUTER VISION VERIFICATION CHECKLIST](#section-29) | Data, model, evaluation và inference verification cho CV. |
 | EXECUTION & GOVERNANCE | 30 | [MẪU TEST MATRIX CHO SCREEN (SCREEN TEST MATRIX)](#section-30) | Ví dụ test matrix thực tế cho một screen. |
 | AI, MASTER CONTROLS & REFERENCES | 31 | [QUY TRÌNH DÙNG AI HỖ TRỢ TESTING (AI-ASSISTED TESTING WORKFLOW)](#section-31) | Phạm vi sử dụng AI, prompt contract và verification loop. |
 | AI, MASTER CONTROLS & REFERENCES | 32 | [STOP-AND-ASK RULE KHI THIẾU THÔNG TIN](#section-32) | Dừng, không giả định và chỉ test khi có oracle. |
@@ -306,7 +306,7 @@ Bắt buộc có:
 
 ### 3.4. Layer 2 — Component Testing
 
-**Thời điểm:** khi component React/React Native đã render được.
+**Thời điểm:** khi module Python / model đã chạy được với input mẫu.
 
 Kiểm tra:
 
@@ -1069,98 +1069,102 @@ Mỗi file thay đổi phải qua checklist:
 
 <a id="section-09"></a>
 
-## 09. QUY TẮC KIỂM TRA TYPESCRIPT (TYPESCRIPT VERIFICATION RULES)
+## 09. QUY TẮC KIỂM TRA PYTHON (PYTHON VERIFICATION RULES)
 
-### 9.1. Type gate bắt buộc
+### 9.1. Gate bắt buộc
 
 ```bash
-tsc --noEmit
+python -m compileall -q src
+ruff check
+pytest tests/ -q
 ```
 
-### 9.2. Không lạm dụng `any`
+### 9.2. Không lạm dụng dynamic typing
 
 Ưu tiên:
 
 ```text
-specific type
-union
-interface/type
-unknown + narrowing
+type hint đầy đủ
+dataclass / TypedDict
+Optional[...] + kiểm tra None
+Union + isinstance narrowing
+Protocol / ABC cho interface
 ```
 
-Chỉ dùng `any` khi có lý do rõ ràng và được review.
+Chỉ dùng `Any` khi bắt buộc (ví dụ output của framework bên thứ ba) và phải có lý do rõ ràng.
 
 ### 9.3. Test các loại dữ liệu nguy hiểm
 
 ```text
-null
-undefined
-NaN
-Infinity
-empty string
-empty array
-empty object
-invalid enum
-unexpected backend field
-missing backend field
+None
+NaN / Inf
+empty tensor
+empty list / dict
+tensor sai shape
+tensor sai dtype
+ảnh hư / file không tồn tại
+annotation thiếu field
+giá trị ngoài range (box âm, box tràn ảnh)
 ```
 
 ### 9.4. Narrowing phải có test
 
 Ví dụ:
 
-```ts
-function getName(input: unknown): string {
-  if (typeof input !== 'string') return '';
-  return input.trim();
-}
+```python
+def get_name(payload: dict | None) -> str:
+    if not payload:
+        return ""
+    value = payload.get("name")
+    return value.strip() if isinstance(value, str) else ""
 ```
 
 Test:
 
 ```text
-string
-number
-null
-undefined
-object
-array
+None
+{}
+{"name": None}
+{"name": 123}
+{"name": "   "}
+{"name": "ok"}
 ```
 
 ### 9.5. Optional data
 
 Không chỉ test:
 
-```ts
-user.profile.name
+```python
+sample.annotation_path
 ```
 
 Phải test:
 
 ```text
-user undefined
-profile undefined
-name undefined
-name empty
+sample là None
+annotation_path là None
+annotation file rỗng
+annotation có 0 box
+annotation có box trùng
 ```
 
 ---
 
 <a id="section-10"></a>
 
-## 10. QUY TẮC COMPONENT TESTING (COMPONENT TESTING RULES)
+## 10. QUY TẮC COMPONENT TESTING (MODULE / COMPONENT TESTING RULES)
 
-Mỗi component business-critical phải có ít nhất:
+Mỗi module CV business-critical (dataset loader, transform, model, loss, metric, inference adapter) phải có ít nhất:
 
 ```text
-render
-interaction
-loading
-disabled
-empty
-error
-success
-accessibility
+happy path với input hợp lệ
+shape / dtype / range đúng
+batch size = 1 và > 1
+edge case: ảnh rỗng, ảnh 1 pixel, ảnh grayscale vs RGB
+empty input (0 sample / 0 box)
+error path (file hỏng, annotation sai format)
+determinism: cùng seed -> cùng output
+device: CPU bắt buộc pass, CUDA nếu có
 ```
 
 Form component thêm:
@@ -1860,43 +1864,36 @@ Không chỉ test file vừa sửa; phải test các flow phụ thuộc.
 
 <a id="section-29"></a>
 
-## 29. REACT NATIVE VERIFICATION CHECKLIST
+## 29. COMPUTER VISION VERIFICATION CHECKLIST
 
-### 29.1. UI
+### 29.1. Data & Preprocessing
 
-- [ ] SafeArea đúng iPhone notch/Dynamic Island.
-- [ ] Toolbar/bottom navigation không che CTA.
-- [ ] Keyboard không che input/submit.
-- [ ] Small screen không overflow.
-- [ ] Large font không vỡ layout.
+- [ ] Split theo nguồn (video/subject/session), không leakage; manifest được lưu.
+- [ ] Transform canonical dùng chung, không copy-paste pipeline.
+- [ ] Statistic (mean/std, threshold) chỉ fit trên `train`.
+- [ ] RGB/BGR đúng ở mọi boundary.
+- [ ] Resize/pad/crop có inverse transform để map box/mask/keypoint về ảnh gốc.
 
-### 29.2. Interaction
+### 29.2. Model & Training
 
-- [ ] Android Back đúng.
-- [ ] Gesture đúng.
-- [ ] Double tap không duplicate.
-- [ ] Long press không conflict.
+- [ ] Forward pass đúng shape với batch 1 và batch > 1.
+- [ ] Loss giảm trên một batch nhỏ (overfit sanity check).
+- [ ] `set_seed()` được gọi; kết quả tái lập với cùng seed.
+- [ ] Device động (`cuda` nếu có, ngược lại `cpu`); test pass trên CPU.
+- [ ] Checkpoint lưu đủ state và load lại được với `weights_only=True`.
 
-### 29.3. Device API
+### 29.3. Evaluation
 
-- [ ] Camera permission.
-- [ ] Photo permission.
-- [ ] Location permission.
-- [ ] Notification permission.
-- [ ] Denied/permanently denied.
+- [ ] Metric đúng loại task (accuracy/macro-F1/AUC, mAP, IoU, EER...).
+- [ ] Threshold chọn trên `val`, báo rõ giá trị.
+- [ ] Confusion matrix + prediction grid được lưu.
+- [ ] Metric kèm 5W1H context.
 
-### 29.4. Lifecycle
+### 29.4. Inference & Demo
 
-- [ ] Background.
-- [ ] Foreground.
-- [ ] App killed/reopened.
-- [ ] Session restore.
-
-### 29.5. Network
-
-- [ ] offline.
-- [ ] slow network.
-- [ ] reconnect.
+- [ ] Notebook load checkpoint đã freeze và test split đã freeze; không chọn mẫu thủ công.
+- [ ] Latency (ms/image, device, batch size) được báo nếu claim real-time.
+- [ ] Không training loop trong notebook.
 
 ---
 
@@ -2126,20 +2123,21 @@ Các nguyên tắc trong workflow này được đối chiếu với tài liệu
 
 | Nguồn | Tài liệu |
 |---|---|
-| **Testing Library** | [Guiding Principles](https://testing-library.com/docs/guiding-principles/) · [Documentation](https://testing-library.com/docs/) |
-| **Playwright** | [Best Practices](https://playwright.dev/docs/best-practices) · [Writing Tests](https://playwright.dev/docs/writing-tests) |
-| **TypeScript** | [`noEmit`](https://www.typescriptlang.org/tsconfig/noEmit.html) · [`noImplicitAny`](https://www.typescriptlang.org/tsconfig/noImplicitAny.html) · [TSConfig Reference](https://www.typescriptlang.org/tsconfig/) |
-| **Vitest** | [Mocking Guide](https://vitest.dev/guide/mocking.html) |
+| **PyTorch** | [Testing](https://pytorch.org/docs/stable/testing.html) · [torch.utils.data](https://pytorch.org/docs/stable/data.html) |
+| **pytest** | [Documentation](https://docs.pytest.org/en/stable/) · [Fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html) |
+| **torchvision** | [Transforms](https://pytorch.org/vision/stable/transforms.html) · [Datasets](https://pytorch.org/vision/stable/datasets.html) |
+| **scikit-learn** | [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) |
+| **OpenCV** | [Documentation](https://docs.opencv.org/4.x/) |
 
 ---
 
 <div align="center">
 
-<strong>FRONTEND TESTING WORKFLOW · TEST CASE DESIGN · EXECUTION · CI/CD QUALITY GATES</strong>
+<strong>TESTING WORKFLOW · TEST CASE DESIGN · EXECUTION · CI/CD QUALITY GATES</strong>
 
 <br/>
 
-<sub>TypeScript · React · React Native · Web · iOS · Android</sub>
+<sub>Python · PyTorch · Computer Vision · Notebook · CI/CD</sub>
 
 <br/><br/>
 

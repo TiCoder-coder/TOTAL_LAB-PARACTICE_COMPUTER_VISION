@@ -1,8 +1,8 @@
-# ARCHITECTURE RULE — UAV DATA PIPELINE
+# ARCHITECTURE RULE — COMPUTER VISION LAB & COURSEWORK REPOSITORY
 
-> **Mandatory architecture contract for the `UAV_DATA_PIPELINE` workstream of the `MEGAXIS_UAV_MONITORING` ecosystem.**
+> **Mandatory architecture contract for this repository: a multi-track Computer Vision practice workspace (labs + coursework + presentation) built with Python and PyTorch.**
 >
-> This document is the authoritative source of truth for module boundaries, dependency
+> This document is the authoritative source of truth for track boundaries, layer
 > direction, data flow, artifact locations, configuration ownership and execution order.
 > Every implementation, refactor, bug fix and file change must conform to it.
 
@@ -13,13 +13,14 @@
 | Field | Value |
 |---|---|
 | **Document** | `architecture_rule.md` |
-| **Repository** | `UAV_DATA_PIPELINE` |
-| **Ecosystem** | `MEGAXIS_UAV_MONITORING` |
+| **Repository** | Computer Vision Lab & Coursework (`TOTAL_LAB&PRACTICE_COMPUTER_VISION`) |
 | **Status** | Active, mandatory |
-| **Scope** | Bronze/Silver/Gold data lake, labeling pipeline, model inference, collection, modeling |
+| **Scope** | Multi-track CV workspace: `src/lab/`, `src/coursework/`, `src/presentation/`, shared `libs/`, central `tests/`, `docs/` |
 | **Primary Language** | Vietnamese prose; English technical terminology |
 | **Decision Authority** | Human / Project Owner |
-| **Derived From** | Actual source tree, `working_rule.md` Chapter 11, `rule_code.md` Rule 004 / Rule 005 |
+| **Derived From** | Actual source tree, `.agents/rules/AGENT_AI.md`, `.agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/rules/COMPUTER_VISION_RULES.md`, `working_rule.md` Chapter 11, `rule_code.md` Rule 004 / Rule 005 |
+| **Created** | 2026-12-18T22:45:00+07:00 |
+| **Last Updated** | 2026-12-18T22:45:00+07:00 |
 
 > [!IMPORTANT]
 > Agent không được tự suy đoán nội dung tài liệu này. Phải đọc bản hiện tại trên
@@ -31,37 +32,39 @@
 
 ## 1. ARCHITECTURE PRINCIPLES
 
-### 1.1 Clean Architecture layering
+### 1.1 Layered track architecture
 
-Mọi workstream trong repository tuân thủ 4 tầng với **dependency direction điểm xuống**:
+Mỗi track (`lab_N`, `coursework`, `presentation`) là một đơn vị tự chứa, tuân theo cùng một
+cấu trúc tầng với **dependency direction hướng vào trong**:
 
 ```text
-Domain  <-  Ports  <-  Use Cases  <-  Adapters  <-  Orchestration
+src/<module>  <-  commons  <-  notebook (analysis only)
+     ^
+     |
+  config (đọc bởi src, không bị src ghi ngược)
 ```
 
-Tầng trong không được import tầng ngoài. Tầng ngoài được phép phụ thuộc tầng trong.
+- `src/` trong mỗi track chứa code pipeline: dataset, transform, model, train, eval, inference.
+- `commons/` chứa tiện ích dùng chung giữa các module trong cùng track.
+- `config/` chứa cấu hình; code đọc config, không hardcode giá trị nghiệp vụ.
+- `notebook/` chỉ để thử nghiệm, trực quan hoá và phân tích; **không** chứa training loop.
+- `__tests__/` trong mỗi thư mục là nơi test của đơn vị đó; `tests/` ở root cho integration/smoke test toàn repo.
 
-| Layer | Responsibility | Allowed Dependencies |
-|---|---|---|
-| Domain | Value objects, business invariants | Standard library only |
-| Ports | Abstract interfaces (`ABC`) | Domain |
-| Use Cases | Application workflows, orchestration logic | Domain, Ports |
-| Adapters | Concrete implementations of ports | Domain, Ports, third-party libraries |
-| Orchestration | Composition root, CLI entry points | All layers |
+### 1.2 Cross-track isolation
 
-### 1.2 Dependency Injection
-
-Adapters được khởi tạo tại **composition root** và truyền vào Use Cases qua constructor.
-Use Case không bao giờ `import` adapter cụ thể.
+Track không được import trực tiếp từ track khác. Nhu cầu dùng chung phải đưa xuống
+`libs/shared/` (hoặc `src/lab/commons/` cho phạm vi riêng nhóm lab) và import qua đó.
 
 ### 1.3 Configuration ownership
 
-Cấu hình YAML là **nguồn tham chiếu duy nhất** cho đường dẫn artifact, ngưỡng nghiệp vụ và
-tham số mô hình. Code chỉ đọc cấu hình, không hardcode giá trị nghiệp vụ.
+Cấu hình (YAML/JSON trong thư mục `config/` của từng track) là **nguồn tham chiếu duy nhất**
+cho đường dẫn artifact, ngưỡng và tham số model. Code chỉ đọc cấu hình, không hardcode giá trị
+nghiệp vụ.
 
-### 1.4 Immutability of source data
+### 1.4 Immutability of raw data
 
-Tầng Bronze và Silver là **bất biến**. Pipeline chỉ đọc từ Bronze/Silver và chỉ ghi vào Gold.
+Dữ liệu gốc (`data/raw/`, hoặc dataset tải về) là **bất biến**. Mọi biến đổi phải là script
+sinh ra dữ liệu mới trong thư mục processed, giữ nguyên bản gốc.
 
 ---
 
@@ -69,361 +72,169 @@ Tầng Bronze và Silver là **bất biến**. Pipeline chỉ đọc từ Bronze
 
 ```mermaid
 graph TD
-    ROOT["UAV_DATA_PIPELINE"]
+    ROOT["TOTAL_LAB&PRACTICE_COMPUTER_VISION"]
 
-    ROOT --> PRE["preprocessing/"]
-    ROOT --> COL["collection/"]
-    ROOT --> PROC["processing/"]
-    ROOT --> PIPE["pipelines/"]
-    ROOT --> SCR["scripts/"]
-    ROOT --> TOOL["tool/"]
-    ROOT --> CFG["config/"]
-    ROOT --> UTIL["utils/"]
-    ROOT --> SCHEMA["models/schema/"]
-    ROOT --> AI["ai-models/"]
-    ROOT --> DATA[".data/"]
+    ROOT --> AG[".agents/  immutable rules + templates"]
+    ROOT --> TOOLS[".claude/ .codex/ .cursor/ .gemini/  tool-specific config"]
+    ROOT --> DOCS["docs/  evolving project documentation"]
+    ROOT --> SRC["src/  implementation tracks"]
+    ROOT --> LIBS["libs/  shared libraries"]
+    ROOT --> TESTS["tests/  central integration & smoke tests"]
 
-    SRC["src/"] --> SRCMOD["src/modeling/"]
-    SRC --> SRCDEPL["src/deployment/"]
+    SRC --> LAB["lab/"]
+    SRC --> CW["coursework/"]
+    SRC --> PRE["presentation/"]
+    SRC --> TSRC["tests/"]
+
+    LAB --> LABCOM["commons/  shared across labs"]
+    LAB --> L1["lab_1/   config · notebook · src"]
+    LAB --> L2["lab_2/   config · notebook · src"]
+    LAB --> L3["lab_3/   config · notebook · src"]
+    LAB --> L4["lab_4/   config · notebook · src"]
+
+    CW --> CWCOM["commons/"]
+    CW --> CWNOTE["notebook/"]
+    CW --> CWSRC["src/  anti_deep_fake · make_fake_data"]
+
+    PRE --> PRECOM["commons/"]
+
+    LIBS --> SHARED["shared/"]
 ```
 
 ### 2.1 Directory responsibilities
 
 | Directory | Responsibility | Boundary Rule |
 |---|---|---|
-| `config/` | YAML configuration + `config_loader.py` | Owns all runtime paths and thresholds |
-| `processing/labeling/` | Labeling domain, ports, use cases, adapters | Core of the pipeline; no cross-workstream imports |
-| `processing/{quality,storage,validation}/` | Reserved subpackages | Placeholders, no implementation |
-| `collection/` | Data acquisition from external sources | Must not import `processing/` |
-| `preprocessing/` | Reserved preprocessing subpackages | Placeholders, no implementation |
-| `src/modeling/` | Reserved modeling subpackages | Placeholders, no implementation |
-| `pipelines/` | Composition roots / orchestration entry points | Only place allowed to wire Domain -> Ports -> Adapters -> Use Cases |
-| `models/schema/` | Shared inference schema dataclasses | Must not import `processing/` |
-| `scripts/python/` | Operational scripts (weight download, manifest) | Standalone CLI, no pipeline state mutation |
-| `tool/visualize/` | Review/visualization tooling | Read-only over Gold artifacts |
-| `utils/` | Cross-cutting helpers (logger) | Must not import any workstream package |
-| `src/deployment/` | Reserved deployment package | Placeholder |
-| `ai-models/` | Model weight artifacts | Git-ignored, downloaded via script |
-| `.data/` | Data lake runtime state | Git-ignored, generated output |
+| `.agents/` | Immutable constitution: rules + templates | Không chứa tài liệu động hay output dự án |
+| `docs/` | Tài liệu dự án đang tiến hoá: plan, description, bugs, report, rule_for_human&AI | Không chứa code |
+| `src/lab/lab_N/` | Track thực hành số N: `config/`, `notebook/`, `src/`, `__tests__/` | Tự chứa; không import chéo track khác |
+| `src/lab/commons/` | Tiện ích dùng chung giữa các lab | Không import `lab_N` cụ thể |
+| `src/coursework/` | Bài coursework: anti-deep-fake, make-fake-data, notebook | Tự chứa |
+| `src/presentation/` | Tài liệu trình bày và code minh hoạ | Không import lab cụ thể |
+| `src/tests/` | Test dùng chung cấp `src` | Không chứa logic nghiệp vụ |
+| `libs/shared/` | Thư viện tái sử dụng độc lập nghiệp vụ | Không phụ thuộc vào track cụ thể |
+| `tests/` | Integration & smoke test toàn repo | Chỉ import public API của `src` / `libs` |
 
 ### 2.2 Forbidden dependencies
 
 ```text
-Domain layer  ->  MUST NOT import any internal package
-Domain layer  ->  MUST NOT import torch / ultralytics / numpy / yaml
-utils/        ->  MUST NOT import any workstream package
-models/       ->  MUST NOT import processing/ or modeling/
-collection/   ->  MUST NOT import processing/
-preprocessing/->  MUST NOT import processing/
-Adapters      ->  MUST NOT import from pipelines/
-Use Cases     ->  MUST NOT import concrete adapters
+lab_N            ->  MUST NOT import lab_M (M != N)
+coursework       ->  MUST NOT import lab/
+presentation     ->  MUST NOT import lab_N hoặc coursework
+libs/shared      ->  MUST NOT import src/
+notebook         ->  MUST NOT chứa training loop hoặc mutate data/raw
+src/             ->  MUST NOT import notebook/
+__tests__        ->  MUST NOT được import bởi production code
 ```
 
 ---
 
-## 3. DATA LAKE HIERARCHY (MEDALLION)
+## 3. TRACK STRUCTURE (LAB / COURSEWORK / PRESENTATION)
 
-```mermaid
-graph LR
-    EXT["External sources<br/>Kaggle / USC / Anti-UAV / mav_vid"]
-    BRONZE["BRONZE<br/>.data/storage/bronze/<br/>source datasets, immutable"]
-    SILVER["SILVER<br/>.data/storage/silver/<br/>curated + annotated"]
-    GOLD["GOLD<br/>.data/storage/gold/<br/>production outputs"]
-    META["METADATA<br/>.data/metadata/gold/"]
-    CKPT["CHECKPOINT<br/>.data/storage/checkpoint/gold/"]
+Mỗi track (ví dụ `src/lab/lab_1/`) có cấu trúc chuẩn:
 
-    EXT --> BRONZE
-    BRONZE --> SILVER
-    BRONZE --> GOLD
-    SILVER --> GOLD
-    GOLD --> META
-    GOLD --> CKPT
+```text
+src/lab/lab_N/
+├── README.md              # Mục đích track
+├── config/                # Cấu hình (YAML/JSON) + __tests__/
+├── notebook/              # Jupyter notebook (analysis/demo) + __tests__/
+├── src/                   # Code pipeline (Python package) + __tests__/
+└── __tests__/             # Test cấp track
 ```
 
 ### 3.1 Layer contracts
 
-| Layer | Path | Mutability | Rule |
-|---|---|---|---|
-| Bronze | `.data/storage/bronze/{source}/{dataset}` | Read-only | Never written by pipeline |
-| Silver | `.data/storage/silver/{dataset}` | Read-only | Never written by pipeline |
-| Gold | `.data/storage/gold/**` | Write | Sole output target of labeling pipeline |
-| Metadata | `.data/metadata/gold/` | Write | Aggregated pass records |
-| Checkpoint | `.data/storage/checkpoint/gold/` | Write | Processed-hash ledger |
+| Layer | Path | Rule |
+|---|---|---|
+| Config | `lab_N/config/` | Read-only từ code; là nguồn tham số duy nhất |
+| Notebook | `lab_N/notebook/` | Analysis only; header theo NOTEBOOK_HEADER_CONVENTION |
+| Source | `lab_N/src/` | Code pipeline; phải import được khi chạy từ repo root |
+| Tests | `lab_N/__tests__/`, `lab_N/*/__tests__/` | pytest; không copy dữ liệu lớn vào repo |
 
-### 3.2 Source dataset registry
+### 3.2 Coursework structure
 
-| Dataset key | Bronze / Silver path | Parser | `have_bbox` |
-|---|---|---|---|
-| `drone_dataset_kaggle` | `bronze/kaggle/drone_dataset` | `voc_xml` | true |
-| `anti_uav_tracking` | `bronze/other/Anti-UAV-Tracking-V0` | `anti_uav_tracking` | true |
-| `usc_drones_labeled` | `silver/USC-DRONES-LABELED` | `usc_json` | true |
-| `usc_drone` | `bronze/other/USC-DRONES` | null | false |
-| `mav_vid_dataset` | `bronze/other/mav_vid_dataset` | null | false |
+`src/coursework/` hiện chứa hai nhánh:
 
-Dataset không có ground truth phải giữ `have_bbox: false` và `parser: null`.
-Không được sinh dữ liệu giả cho dataset vắng mặt.
+| Nhánh | Mục đích |
+|---|---|
+| `src/anti_deep_fake/` | Pipeline phát hiện deepfake (modules, src) |
+| `src/make_fake_data/` | Sinh dữ liệu giả lập phục vụ kiểm thử / demo (bao gồm third-party `Deep-Live-Cam`) |
+
+Third-party code trong `make_fake_data/Deep-Live-Cam/` được giữ nguyên upstream; mọi tuỳ biến
+của repo phải nằm ngoài thư mục đó.
 
 ---
 
-## 4. LABELING PIPELINE ARCHITECTURE
+## 4. COMPUTER VISION PIPELINE ARCHITECTURE
 
-### 4.1 Layer map
+### 4.1 Canonical pipeline
+
+Mọi experiment CV trong repo tuân theo pipeline chuẩn:
 
 ```mermaid
-graph TD
-    subgraph DOM["Domain Layer — models/schema/labeling_domain.py"]
-        D1["BoundingBox"]
-        D2["Detection"]
-        D3["FileHashes"]
-        D4["DatasetSample"]
-        D5["MatchPair"]
-        D6["MatchEvaluation"]
-    end
-
-    subgraph PORTS["Ports — interfaces.py"]
-        P1["ILabelParser"]
-        P2["IDetectorService"]
-        P3["IDatasetRouter"]
-        P4["IDatasetStorageService"]
-    end
-
-    subgraph UC["Use Cases — use_cases/"]
-        U1["ValidateSampleUseCase"]
-        U2["AutoLabelSampleUseCase"]
-    end
-
-    subgraph ADP["Adapters"]
-        A1["PascalVOCParser"]
-        A2["YOLOTxtParser"]
-        A3["AntiUAVTrackingParser"]
-        A4["USCJsonParser"]
-        A5["YOLODetectorAdapter"]
-        A6["FilesystemDatasetRouter"]
-        A7["LocalDatasetStorageService"]
-    end
-
-    subgraph REG["Registry — parsers/registry.py"]
-        R1["PARSER_REGISTRY"]
-    end
-
-    subgraph ORCH["Composition Root — pipelines/labeling_pipeline.py"]
-        O1["LabelingPipeline"]
-    end
-
-    D1 --> U1
-    D2 --> U1
-    D4 --> U1
-    D6 --> U1
-    D1 --> U2
-    D2 --> U2
-    D4 --> U2
-    P1 --> A1
-    P1 --> A2
-    P1 --> A3
-    P1 --> A4
-    P2 --> A5
-    P3 --> A6
-    P4 --> A7
-    O1 --> U1
-    O1 --> U2
-    O1 --> A5
-    O1 --> A6
-    O1 --> A7
-    R1 --> A1
-    R1 --> A2
-    R1 --> A3
-    R1 --> A4
+graph LR
+    A["Raw data<br/>immutable"] --> B["Split<br/>manifest frozen"]
+    B --> C["Preprocess<br/>fit on train"]
+    C --> D["Augment<br/>train only"]
+    D --> E["Model<br/>PyTorch"]
+    E --> F["Train<br/>script + checkpoint"]
+    F --> G["Evaluate<br/>task-matched metrics"]
+    G --> H["Visual evidence<br/>predictions + confusion"]
+    H --> I["Report<br/>5W1H"]
 ```
 
-### 4.2 Domain layer contract
+### 4.2 Stage contracts
 
-`processing/labeling/models/schema/labeling_domain.py` chứa **dataclass thuần**, chỉ import
-`dataclasses`, `pathlib`, `typing`.
-
-| Type | Purpose | Key Fields |
+| Stage | Contract | Governing rule |
 |---|---|---|
-| `BoundingBox` | Pixel bounding box, top-left / bottom-right | `xmin`, `ymin`, `xmax`, `ymax` |
-| `Detection` | One detected or parsed object | `label`, `bbox`, `confidence`, `occlusion`, `visibility`, `track_id` |
-| `FileHashes` | Content identity of a source file | `md5`, `sha256` |
-| `DatasetSample` | Pipeline input unit | `dataset_name`, `image_path`, `annotation_path`, `have_bbox`, `parser_id`, `annotation_index` |
-| `MatchPair` | One matched GT/pred box pair | `gt_bbox`, `pred_bbox`, `iou`, `label` |
-| `MatchEvaluation` | Cross-validation outcome | `is_pass`, `mean_iou`, `gt_count`, `pred_count`, `matched_pairs` |
+| Split | Theo nguồn (video/subject/session); không leakage; manifest lưu cùng run | `.agents/rules/COMPUTER_VISION_RULES.md` §1 |
+| Preprocess | Một transform canonical; statistic fit trên `train`; RGB/BGR rõ ràng | `COMPUTER_VISION_RULES.md` §2 |
+| Augment | Chỉ `train`; label-aware; là biến số experiment riêng | `COMPUTER_VISION_RULES.md` §3 |
+| Model | `torch.nn.Module`; device động; seed cố định | `.agents/rules/PYTORCH_FRAMEWORK_RULES.md` |
+| Train | Script trong `src/`, checkpoint đủ state | `.agents/rules/LOGGING_CHECKPOINT_RULES.md` |
+| Evaluate | Metric theo task; threshold từ `val` | `COMPUTER_VISION_RULES.md` §4 |
+| Visual evidence | Prediction grid + confusion matrix + failure taxonomy | `COMPUTER_VISION_RULES.md` §5 |
+| Report | Metric kèm What/Why/When/Where/Who/How | `.agents/rules/RESULTS_REPORTING.md` |
 
-Invariants enforced by the domain layer:
-
-```text
-BoundingBox.width  >= 0
-BoundingBox.height >= 0
-BoundingBox.area   = width * height
-BoundingBox.scale_category follows MS COCO limits (32^2 small, 96^2 medium)
-compute_iou returns 0.0 when union <= 0.0
-```
-
-### 4.3 Ports contract
+### 4.3 Artifact locations
 
 ```text
-ILabelParser.parse(annotation_path, image_width, image_height) -> List[Detection]
-IDetectorService.detect(image_path) -> Tuple[List[Detection], int, int]
-IDatasetRouter.route(dataset_name, config) -> List[DatasetSample]
-IDatasetStorageService.store_validated / store_mismatched / store_auto_labeled
-                           / store_rebbox / store_no_detection / finalize_all
+experiments/runs/<YYYYMMDD_HHMMSS>_<run_name>/   # run state, checkpoints, logs
+experiments/results/<experiment>/                # consolidated metrics, plots, predictions
+data/raw/                                       # immutable input
+data/processed/                                 # derived data + script sinh ra
 ```
 
-### 4.4 Parser registry
+Mỗi run giữ tối thiểu: split manifest, config đã dùng, checkpoint `_best` / `_last`, log, và
+báo cáo metric. Không ghi artifact vào root repo.
 
-`processing/labeling/parsers/registry.py` là **nguồn tra cứu duy nhất** để chọn parser.
-
-| Parser ID | Class | Layout | Annotation unit |
-|---|---|---|---|
-| `voc_xml` | `PascalVOCParser` | Paired or separated | One file per image |
-| `yolo_txt` | `YOLOTxtParser` | Paired or separated | One file per image |
-| `anti_uav_tracking` | `AntiUAVTrackingParser` | Sequence | One `*_gt.txt` per sequence |
-| `usc_json` | `USCJsonParser` | Sequence | One `sequence_*.json` per sequence |
-
-`SEQUENCE_PARSER_IDS` xác định các parser có chỉ số frame theo sequence.
-Router, Use Case và config **không được** nhân bản logic dispatch parser ở nhiều nơi.
-
-### 4.5 Annotation format contracts
-
-```text
-Anti-UAV-Tracking-V0
-  file        : <sequence>_gt.txt, đặt cạnh frame trong cùng thư mục
-  row format  : x_min, y_min, width, height   (pixel, top-left origin)
-  row order   : theo thứ tự số thứ tự của frame, bắt đầu từ 1
-  sentinel    : [-100, -100, -100, -100] nghĩa là frame không có mục tiêu
-  rule        : sentinel KHÔNG được tạo thành nhãn background giả
-
-USC-DRONES-LABELED
-  file        : sequence_<id>.json
-  frames[]    : { frame_id: int, image_path: str, bbox: {x, y, width, height} }
-  bbox format : xyxy
-  fields      : occlusion (int), visibility (str)
-  rule        : category khác "drone" (non-drone, non-target) phải bị lọc bỏ
-```
-
-### 4.6 Router layout cases
-
-```mermaid
-flowchart TD
-    START["route(dataset_name, config)"] --> H0{"have_bbox?"}
-    H0 -->|"false"| RAW["Quét ảnh thô<br/>annotation_path = None"]
-    H0 -->|"true"| H1{"parser in SEQUENCE_PARSER_IDS?"}
-    H1 -->|"true"| SEQ["_route_sequence_layout"]
-    H1 -->|"false"| H2{"Images/ + Annotations/ tồn tại?"}
-    H2 -->|"yes"| SEP["_route_separated_layout"]
-    H2 -->|"no"| SAME["_route_same_dir_layout"]
-    SEQ --> A1["anti_uav_tracking<br/>annotation_index = thứ tự frame"]
-    SEQ --> A2["usc_json<br/>annotation_index = frame_id"]
-```
-
-Rule bắt buộc: tên file chứa `(1)` được xem là bản sao trùng lặp từ cơ chế copy của
-Finder và phải bị loại khỏi quét, vì làm lệch chỉ số frame so với ground truth.
-
-### 4.7 Use case contracts
-
-`ValidateSampleUseCase` — dataset **có** ground truth:
-
-```text
-1. Resolve parser theo sample.parser_id qua parser_registry
-2. Parse ground truth (dùng sample.annotation_index cho parser theo sequence)
-3. Detector.detect(image_path)
-4. Greedy matching theo IoU, chỉ giữ box có label == target_label
-5. match_all = (matched == gt_count) AND (pred_count == gt_count)
-6. Trả về MatchEvaluation(is_pass, mean_iou, counts, matched_pairs)
-```
-
-`AutoLabelSampleUseCase` — dataset **không** có ground truth:
-
-```text
-1. Detector.detect(image_path)
-2. Lọc box có label == target_label
-3. max_conf >= gold_conf_threshold (0.8)              -> "gold"
-4. rebbox_conf_min <= max_conf < gold_conf (0.6)      -> "rebbox"
-5. max_conf < rebbox_conf_min hoặc không có box        -> "no_detection"
-```
-
-`max_conf` là confidence **cao nhất** trong số các box `drone` được phát hiện.
-Ngưỡng **không** được hardcode trong use case; chúng đến từ `inference_config.yaml`.
-
-### 4.8 Storage contracts
-
-| Method | Writes image | Target file | Content |
-|---|---|---|---|
-| `store_validated` | Yes | `gold_metadata_file` | Pass record + annotations |
-| `store_auto_labeled` | Yes | `gold_metadata_file` | Auto-label record + annotations |
-| `store_rebbox` | **No** | `review_rebbox_file` | `suggested_annotations` |
-| `store_no_detection` | **No** | `review_no_detection_file` | reason, empty corrections |
-| `store_mismatched` | **No** | `review_mismatching_file` | GT + predicted + mean_iou |
-
-Ràng buộc bắt buộc:
-
-```text
-Ảnh GOLD được đặt tên theo MD5 của file gốc: {gold_images_dir}/{md5}.jpg
-Ảnh SVG phải được chuyển sang JPEG (không copy trực tiếp file .svg)
-Review files KHÔNG BAO GIỜ copy ảnh, chỉ giữ original_image_path
-Metadata record phải giữ occlusion / visibility / track_id khi parser cung cấp
-Checkpoint là tập hash SHA-256 đã xử lý; nạp lại để resume, không ghi đè dữ liệu cũ
-```
-
-### 4.9 Artifact locations
-
-```text
-.data/storage/gold/images/drone/{md5}.jpg
-.data/metadata/gold/drone_metadata.json
-.data/storage/gold/review/drone_review.json
-.data/storage/gold/review/images/drone/drone_rebbox.json
-.data/storage/gold/review/images/drone/drone_no_detection.json
-.data/storage/gold/review/images/drone/drone_mismatching.json
-.data/storage/checkpoint/gold/processed_hashes.json
-.data/storage/gold/manifest/yolo_object_detection.json
-```
-
-Tất cả đường dẫn trên lấy từ `config/inference_config.yaml` -> `output`.
-`storage_adapter.py` được phép có giá trị default **trùng** với config, nhưng config là
-nguồn tham chiếu; lệch nhau là defect.
-
-### 4.10 Execution order
+### 4.4 Execution order
 
 ```mermaid
 sequenceDiagram
-    participant CLI as CLI
-    participant PIPE as LabelingPipeline
-    participant CFG as ConfigLoader
-    participant ADP as Adapters
-    participant UC as Use Cases
+    participant CLI as Script
+    participant CFG as Config
+    participant DATA as Data
+    participant MDL as Model
     participant ST as Storage
 
-    CLI->>PIPE: LabelingPipeline(config paths)
-    PIPE->>CFG: nạp source_config.yaml + inference_config.yaml
-    PIPE->>ADP: khởi tạo detector, router, parsers, storage
-    PIPE->>UC: truyền adapter qua constructor
-    loop mỗi dataset trong source_config
-        PIPE->>ADP: router.route(dataset, config)
-        ADP-->>PIPE: List[DatasetSample]
-        PIPE->>PIPE: split train/test 90/10 (seed 42)
-        PIPE->>ST: is_processed(sample) — lọc theo SHA-256
-        alt have_bbox == true
-            PIPE->>UC: validate_uc.execute(sample)
-            UC-->>PIPE: MatchEvaluation
-            PIPE->>ST: store_validated / store_mismatched
-        else have_bbox == false
-            PIPE->>UC: autolabel_uc.execute(sample)
-            UC-->>PIPE: status tier
-            PIPE->>ST: store_auto_labeled / store_rebbox / store_no_detection
-        end
+    CLI->>CFG: nạp config
+    CLI->>DATA: split + preprocess (train-only fit)
+    CLI->>MDL: build + set_seed
+    loop epoch
+        MDL->>MDL: train step
+        MDL->>ST: checkpoint (full state)
     end
-    PIPE->>ST: finalize_all()
+    MDL->>ST: evaluate -> metrics + plots
 ```
 
 Quy tắc thứ tự bất biến:
 
 ```text
-1. Load config TRƯỚC khi khởi tạo bất kỳ component nào
-2. Route dataset TRƯỚC khi split
-3. Split xong TRƯỚC khi lọc checkpoint
-4. Lọc checkpoint TRƯỚC khi xử lý từng sample
-5. finalize_all() chỉ chạy MỘT LẦN ở cuối phiên
-6. finalize_all() ghi file, KHÔNG xóa dữ liệu cũ đã có
+1. Load config TRƯỚC khi khởi tạo component
+2. Split TRƯỚC khi fit bất kỳ statistic nào
+3. set_seed TRƯỚC khi build dataloader / model
+4. Evaluate trên test set SAU khi đã chốt checkpoint
 ```
 
 ---
@@ -432,74 +243,51 @@ Quy tắc thứ tự bất biến:
 
 | File | Owns | Consumers |
 |---|---|---|
-| `config/source_config.yaml` | Dataset registry, storage paths, parser designation, `have_bbox` | Router, LabelingPipeline |
-| `config/inference_config.yaml` | Model selection, weights, thresholds, output paths, confidence tiers | LabelingPipeline, `scripts/python/download_weights.py`, `processing/labeling/run_inference.py` |
-| `config/schema/metadata.yaml` | Output metadata schema, sequence annotation schemas | Storage adapter, visualization tooling |
-| `config/visualize_config.yaml` | Visualization paths and dataset filters | `tool/visualize/` |
-| `config/collection/ecommerce_config.yaml` | Collection scraper settings | `collection/` |
-| `config/config_loader.py` | Generic YAML loading helper | Any workstream |
+| `src/lab/lab_N/config/*.yaml` | Tham số lab N: paths, hyperparameters, thresholds | `lab_N/src/`, `lab_N/notebook/` |
+| `src/coursework/src/**/config*` | Tham số coursework | Coursework modules |
+| `.agents/rules/*` | Rule bắt buộc cho agent | Mọi agent |
+| `.cursor/`, `.gemini/`, `.claude/`, `.codex/` | Cấu hình riêng từng tool | Tool tương ứng |
 
 ### 5.1 Model artifact contract
 
-`inference_config.yaml` là **nguồn tham chiếu duy nhất** cho model artifact.
-Mỗi model phải khai báo `source` gồm `provider`, `repo_id`, `revision`, `remote_filename`,
-`sha256`, `size_bytes`, `license`.
+Checkpoint và weight tải về phải được ghi rõ nguồn (URL/repo, revision bất biến, checksum
+nếu có) và không commit vào git. Load phải dùng `weights_only=True`.
 
-```text
-Yêu cầu bắt buộc:
-  revision phải là commit bất biến, không phải branch name
-  sha256 phải là checksum của đúng artifact được tải
-  download_weights.py phải tải qua .part rồi rename (atomic replace)
-  checksum không khớp phải abort, không ghi file đích
-  license phải được ghi nhận vì ảnh hưởng quyền sử dụng thương mại
-```
+### 5.2 Secrets contract
 
-### 5.2 TLS/SSL contract
-
-Trên macOS, Python build từ python.org không có CA bundle mặc định.
-`requirements.txt` phải khai báo `certifi`, và mọi tác vụ tải qua mạng phải dựng
-`ssl.SSLContext` từ `certifi.where()`.
-
-```text
-Không bao giờ tắt xác minh chứng thư: không được dùng verify=False
-Không bao giờ tắt xác minh hostname
-```
+Không hardcode API key, token hay credential trong code, notebook hay config được commit.
+Dùng `.env` (đã gitignore) như `.env` / `.env.example` đang có ở root.
 
 ---
 
 ## 6. EXECUTION ENTRY POINTS
 
-| Entry point | Purpose | Mutates Gold |
+| Entry point | Purpose | Mutates data |
 |---|---|---|
-| `pipelines/labeling_pipeline.py` | Main labeling + validation pipeline | Yes |
-| `processing/labeling/run_inference.py` | Standalone single/batch inference | No |
-| `scripts/python/download_weights.py` | Fetch and verify model weights | No |
-| `scripts/python/generate_manifest.py` | Regenerate dataset manifest | Manifest only |
-| `tool/visualize/visualize_annotations.py` | Review annotated samples | No |
+| `src/lab/lab_N/src/*.py` | Pipeline / training / eval của lab N | Theo run |
+| `src/coursework/src/**` | Pipeline coursework | Theo run |
+| `src/lab/lab_N/notebook/*.ipynb` | Analysis / demo | Không được ghi `data/raw` |
+| `pytest tests/ -q` | Integration & smoke test | Không |
+| `pytest <path>/__tests__ -q` | Unit test của đơn vị | Không |
 
 ---
 
 ## 7. NON-NEGOTIABLE INVARIANTS
 
 ```text
-I-01  Không được ghi vào Bronze hoặc Silver.
-I-02  Không được sinh dữ liệu giả cho dataset thiếu.
-I-03  Dataset không có ground truth phải giữ have_bbox=false.
+I-01  Không được ghi vào data/raw.
+I-02  Không được split ảnh cùng nguồn (video/subject) sang nhiều tập.
+I-03  Không được fit thống kê preprocessing trên val/test.
 I-04  Không được hardcode path, threshold hoặc model name trong code.
-I-05  Domain layer không được import package nội bộ hoặc framework.
-I-06  Use Case không được import adapter cụ thể.
-I-07  Mọi tầng ngoài được import qua interface đã định nghĩa.
-I-08  Ảnh Gold chỉ được đặt tên theo MD5 của file gốc.
-I-09  Review file không được copy ảnh.
-I-10  occlusion / visibility / track_id phải được giữ khi parser cung cấp.
-I-11  Sentinel [-100,-100,-100,-100] không được chuyển thành nhãn giả.
-I-12  Category khác "drone" phải bị lọc khỏi kết quả parse.
-I-13  File trùng lặp "(1)" phải bị loại khỏi quét dataset.
-I-14  finalize_all() không được xóa bản ghi đã tồn tại.
-I-15  Không được tạo hoặc chạy test tự động nếu Human chưa cho phép.
-I-16  Không được thêm comment hoặc icon vào source code.
-I-17  Không được commit, push, stash hoặc reset Git khi chưa có Human cho phép.
-I-18  Không được phá vỡ xác minh chứng thư TLS.
+I-05  Không được import chéo giữa các track.
+I-06  Notebook không được chứa training loop.
+I-07  Mọi torch.load phải dùng weights_only=True.
+I-08  Không được hardcode cuda / cuda:0; device phải động.
+I-09  Không được báo metric khi thiếu split, checkpoint và tiền xử lý rõ ràng.
+I-10  Không được commit checkpoint, dataset lớn hoặc secret.
+I-11  Mọi augmentation chỉ áp dụng trên train.
+I-12  Không được tạo hoặc chạy test tự động nếu Human chưa cho phép.
+I-13  Không được commit, push, stash hoặc reset Git khi chưa có Human cho phép.
 ```
 
 ---
@@ -525,14 +313,9 @@ Mọi thay đổi kiến trúc phải cập nhật tài liệu này ở cùng co
 
 ## 9. RELATED DOCUMENTS
 
-```text
-docs/rule_for_human&AI/working_rule_between_human&Agent/working_rule.md
-docs/rule_for_human&AI/rule_code/rule_code.md
-docs/rule_for_human&AI/architecture_rule/flow_to_code_architecture.md
-config/README.md
-HOW_TO_USE_LABELING_TOOL.md
-```
-
----
-
-**Signature:** `Main Agent (Cursor) — UAV_DATA_PIPELINE — 2026-11-27`
+- [working_rule.md](../working_rule_between_human&Agent/working_rule.md)
+- [rule_code.md](../rule_code/rule_code.md)
+- [flow_to_code_architecture.md](flow_to_code_architecture.md)
+- [.agents/rules/AGENT_AI.md](../../../.agents/rules/AGENT_AI.md)
+- [.agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../../../.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md)
+- [.agents/rules/COMPUTER_VISION_RULES.md](../../../.agents/rules/COMPUTER_VISION_RULES.md)

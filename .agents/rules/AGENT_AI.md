@@ -67,16 +67,16 @@
 - **Purpose**: Define the binding engineering philosophy, communication rules, six-stage workflow lifecycle, and operational constraints for AI agents working in this repository.
 - **Overview Pipeline**: Derived from lessons learned in multi-phase project consolidation and codified as an immutable constitutional governance rule.
 - **Detailed Plan**: §1 Core Agent Philosophy; §2 Six-Stage Engineering Workflow (AUDIT → PLAN → IMPLEMENT → VERIFY → COMMIT → MERGE); §3 Inter-Agent Handoff Standards; §4 Hard Operational Constraints.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `agents/rules/CODEBASE_AUDIT.md`, `agents/rules/MD_CONVENTION.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/rules/CODEBASE_AUDIT.md`, `.agents/rules/MD_CONVENTION.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ### 1.1 Philosophical Pillars
 
 | # | Pillar | Description |
 |---:|---|---|
 | 1 | **Second Brain, Not Second-Guesser** | The agent maintains project memory through structured documentation so human engineers and subsequent agents do not suffer context burnout. |
-| 2 | **Read First, Act Second** | Before executing code changes, the agent must read the constitutional rules under `agents/rules/` and current project state in `docs/`. |
+| 2 | **Read First, Act Second** | Before executing code changes, the agent must read the constitutional rules under `.agents/rules/` and current project state in `docs/`. |
 | 3 | **No Silent Drift** | Any divergence between documentation and code is a blocker to be reported, not something to silently "fix" without human alignment. |
 | 4 | **Verified Evidence Over Claims** | Never state that tests passed or a model works without citing exact commands, execution logs, and 5W1H empirical context. |
 
@@ -97,7 +97,7 @@ AUDIT ──► PLAN ──► IMPLEMENT ──► VERIFY ──► COMMIT ─�
 ### 2.1 Stage 1 — AUDIT (Strictly Read-Only)
 
 - Inspect the current working tree, Git status, and active dependencies.
-- Catch drift between documentation claims and real source code per [agents/rules/CODEBASE_AUDIT.md](CODEBASE_AUDIT.md).
+- Catch drift between documentation claims and real source code per [.agents/rules/CODEBASE_AUDIT.md](CODEBASE_AUDIT.md).
 - Identify risks, constraints, and dependencies before modifying any file.
 
 ### 2.2 Stage 2 — PLAN (Proposal & Design)
@@ -110,9 +110,9 @@ AUDIT ──► PLAN ──► IMPLEMENT ──► VERIFY ──► COMMIT ─�
 ### 2.3 Stage 3 — IMPLEMENT (Minimal Targeted Execution)
 
 - Modify only authorized files.
-- Adhere strictly to [agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](CREATE_FOLDER_STRUCTURE_TEMPLATE.md) and [agents/rules/NAMING_CONVENTION.md](NAMING_CONVENTION.md).
+- Adhere strictly to [.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md) and [.agents/rules/NAMING_CONVENTION.md](NAMING_CONVENTION.md).
 - Keep implementation modular, preserving existing working interfaces.
-- Update timestamps on all touched `.md` files per [agents/rules/MD_CONVENTION.md](MD_CONVENTION.md).
+- Update timestamps on all touched `.md` files per [.agents/rules/MD_CONVENTION.md](MD_CONVENTION.md).
 
 ### 2.4 Stage 4 — VERIFY (Local Non-Destructive Testing)
 

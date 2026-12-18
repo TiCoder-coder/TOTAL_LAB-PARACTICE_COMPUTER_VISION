@@ -67,9 +67,9 @@
 - **Purpose**: Define the mandatory pre-task codebase audit checklist to catch drift between documentation claims and physical repository state before performing non-trivial modifications.
 - **Overview Pipeline**: Executed at the start of a session or prior to any multi-file refactor.
 - **Detailed Plan**: §1 Audit Scope; §2 Five-Step Inspection Checklist; §3 Output Format; §4 Hard Acceptance Gate; §5 Audit Lifecycle & Logging.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `agents/templates/CODEBASE_AUDIT_TEMPLATE.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`, `.agents/templates/CODEBASE_AUDIT_TEMPLATE.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ### 1.1 When to Run
 
@@ -93,10 +93,10 @@
 
 | # | Inspection | What to Check |
 |---:|---|---|
-| 1 | **Filesystem vs `CREATE_FOLDER_STRUCTURE_TEMPLATE.md`** | List files in `src/`, `tests/`, `configs/`, and `docs/` (or track/unit directories). Compare against [agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](CREATE_FOLDER_STRUCTURE_TEMPLATE.md). Identify any unversioned, undocumented files or stale directory layouts. |
+| 1 | **Filesystem vs `CREATE_FOLDER_STRUCTURE_TEMPLATE.md`** | List files in `src/`, `tests/`, `configs/`, and `docs/` (or track/unit directories). Compare against [.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md](../templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md). Identify any unversioned, undocumented files or stale directory layouts. |
 | 2 | **Import & Module Integrity** | Inspect package imports across `src/` and `tests/`. Ensure all internal imports resolve via the canonical package name (e.g. `from src.data...` or `from src.labX...`). Flag deprecated, un-namespaced, or circular imports. |
 | 3 | **Artifact Claims vs Reality** | Cross-check claims in status reports (`docs/progress/*_STATUS.md` or unit status files). If a status doc claims training is complete, verify that the physical checkpoint file exists in `experiments/runs/` or `experiments/results/`. |
-| 4 | **Naming & Convention Compliance** | Check recently modified files against [agents/rules/NAMING_CONVENTION.md](NAMING_CONVENTION.md). |
+| 4 | **Naming & Convention Compliance** | Check recently modified files against [.agents/rules/NAMING_CONVENTION.md](NAMING_CONVENTION.md). |
 | 5 | **Git Working Tree State** | Verify `git status --short`. Note any untracked or unstaged changes before starting new work. |
 
 [⬆ Back to top](#codebase_audit--drift-audit-procedure--acceptance-gate)
@@ -144,7 +144,7 @@ Summarize findings as a concise, structured report:
 ### 5.1 Audit Archiving
 
 - Routine pre-task audit summaries are output directly to the conversation.
-- Formal milestone or pre-merge audit reports generated from [agents/templates/CODEBASE_AUDIT_TEMPLATE.md](../templates/CODEBASE_AUDIT_TEMPLATE.md) must be saved into `docs/shared/AUDIT_<TOPIC>.md` with active ISO 8601 timestamps.
+- Formal milestone or pre-merge audit reports generated from [.agents/templates/CODEBASE_AUDIT_TEMPLATE.md](../templates/CODEBASE_AUDIT_TEMPLATE.md) must be saved into `docs/shared/AUDIT_<TOPIC>.md` with active ISO 8601 timestamps.
 
 ### 5.2 Individual Finding Resolution Status Vocabulary
 

@@ -39,7 +39,7 @@
 | **Document** | `BUG_TEMPLATE.md` |
 | **Purpose** | Standardized skeleton for documenting runtime failures, root causes, remediations, and verification |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/MD_CONVENTION.md` |
+| **Integrated Source** | `.agents/rules/MD_CONVENTION.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -72,7 +72,7 @@
 - **Purpose**: Provide a structured template for capturing bug symptoms, root causes, remediations, and verification tests.
 - **Overview Pipeline**: Copy this skeleton into `docs/bugs/BUG_<NN>_<SHORT_NAME>.md` when diagnosing any non-trivial issue.
 - **Detailed Plan**: §1 Symptom & Traceback; §2 Root Cause Analysis; §3 Solution & Code Changes; §4 Verification Evidence; §5 Related Links.
-- **References**: `agents/rules/MD_CONVENTION.md`.
+- **References**: `.agents/rules/MD_CONVENTION.md`.
 - **Created**: YYYY-MM-DDTHH:MM:SS±HH:MM
 - **Last Updated**: YYYY-MM-DDTHH:MM:SS±HH:MM
 
@@ -146,7 +146,7 @@ pytest tests/test_<module>.py -v
 
 ## 🧭 5. RELATED LINKS
 
-- Bug Directory Index: [`docs/bugs/README.md`](README.md)
+- Bug Directory Index: [`docs/bugs/`](../../docs/bugs/)
 - Related Modules: [`src/...`](...)
 
 ---

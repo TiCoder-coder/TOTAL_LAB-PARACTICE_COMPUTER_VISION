@@ -39,7 +39,7 @@
 | **Document** | `SMOKE_TEST_CHECKLIST.md` |
 | **Purpose** | Behavior rule — Pre-execution verification checklist |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/rules/AGENT_AI.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md` |
+| **Integrated Source** | `.agents/rules/AGENT_AI.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -66,9 +66,9 @@
 - **Purpose**: Define strict smoke test criteria that every data, model, and training script must satisfy prior to full-budget execution.
 - **Overview Pipeline**: Executed locally on CPU or dev GPU before triggering heavy jobs.
 - **Detailed Plan**: §1 Definition of Smoke Tests; §2 Minimum Acceptance Criteria; §3 Hard Agent Enforcement Rule; §4 Exemptions.
-- **References**: `agents/rules/AGENT_AI.md`, `agents/rules/LOGGING_CHECKPOINT_RULES.md`.
+- **References**: `.agents/rules/AGENT_AI.md`, `.agents/rules/LOGGING_CHECKPOINT_RULES.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ### 1.1 Smoke Test by Script Category
 

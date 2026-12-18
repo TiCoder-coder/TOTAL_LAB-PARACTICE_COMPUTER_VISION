@@ -67,9 +67,9 @@
 - **Purpose**: Define strict naming rules for Python files, modules, classes, functions, notebooks, configs, and experiment runs.
 - **Overview Pipeline**: Applied whenever creating or refactoring files in the repository.
 - **Detailed Plan**: §1 File & Directory Naming; §2 Code Identifiers; §3 Experiment & Run Identifiers; §4 Prohibited Practices.
-- **References**: `agents/rules/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`.
+- **References**: `.agents/templates/CREATE_FOLDER_STRUCTURE_TEMPLATE.md`.
 - **Created**: 2026-07-25T00:00:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 | Object | Naming Rule | Example |
 |---|---|---|

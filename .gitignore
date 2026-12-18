@@ -40,8 +40,6 @@ venv.bak/
 # Pipeline Datasets & Storage (Crucial for UAV)
 # ==========================================
 # Dung lượng lớn, nhãn raw và dữ liệu thử nghiệm
-.data/
-data/
 raw_data/
 temp/
 *.rar

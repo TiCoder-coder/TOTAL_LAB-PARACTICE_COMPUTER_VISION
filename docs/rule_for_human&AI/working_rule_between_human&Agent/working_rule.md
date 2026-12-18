@@ -40,8 +40,9 @@
 | **Document** | `working_rule.md` |
 | **Purpose** | Project-wide Human ↔ AI collaboration and engineering governance |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `SECTION 2 AI WORKFLOW AND CICD IN TYPESCRIPT.pdf` |
+| **Integrated Source** | `SECTION 2 AI WORKFLOW AND CICD IN TYPESCRIPT.pdf` (section 2 gốc) + bổ sung cho môi trường Computer Vision (Python/PyTorch) |
 | **Source Integration Date** | 2026-10-08 |
+| **Last Updated** | 2026-12-18T22:45:00+07:00 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
 
@@ -926,25 +927,27 @@ Mỗi model/approach phải kèm:
 
 ## 🐍 21. DOMAIN & TECH STACK RULES
 
-Tech stack chính:
+Tech stack chính của repository Computer Vision này:
 
 <ul>
-  <li><b>Python</b> cho data processing, AI/ML pipeline, scripting.</li>
-  <li><b>Backend / API</b> theo RESTful API design principles.</li>
-  <li><b>Database</b> cần chú ý data consistency, indexing, query safety.</li>
-  <li><b>ML/DL</b> cần chú ý dataset quality, metric, validation, reproducibility.</li>
+  <li><b>Python</b> là ngôn ngữ chính cho data processing, Computer Vision pipeline, AI/ML, notebook và scripting.</li>
+  <li><b>PyTorch</b> (+ <b>torchvision</b>) cho model, training loop và inference; tuân thủ <a href="../../../.agents/rules/PYTORCH_FRAMEWORK_RULES.md">.agents/rules/PYTORCH_FRAMEWORK_RULES.md</a>.</li>
+  <li><b>OpenCV</b> / <b>Pillow</b> / <b>NumPy</b> cho đọc ảnh, tiền xử lý và augmentation; tuân thủ <a href="../../../.agents/rules/COMPUTER_VISION_RULES.md">.agents/rules/COMPUTER_VISION_RULES.md</a>.</li>
+  <li><b>Jupyter Notebook</b> chỉ cho thử nghiệm, trực quan hoá và phân tích; training loop phải là script trong <code>src/</code>.</li>
+  <li><b>pytest</b> cho test suite dưới <code>tests/</code> và <code>__tests__/</code> của từng track.</li>
 </ul>
 
 Khi thiết kế solution, AI phải cân nhắc:
 
 <ul>
   <li>Scalability.</li>
-  <li>Latency.</li>
-  <li>Data consistency.</li>
+  <li>Latency (đo ms/image khi có claim real-time).</li>
+  <li>Data consistency và tính bất biến của <code>data/raw/</code>.</li>
   <li>Maintainability.</li>
-  <li>Security.</li>
-  <li>Explainability.</li>
-  <li>Cost and complexity.</li>
+  <li>Security (không hardcode secrets; <code>weights_only=True</code> khi <code>torch.load</code>).</li>
+  <li>Explainability (visual evidence, metric kèm 5W1H).</li>
+  <li>Reproducibility (seed, split manifest, checkpoint đầy đủ).</li>
+  <li>Cost and complexity (VRAM budget, thiết bị CPU fallback).</li>
 </ul>
 
 ---

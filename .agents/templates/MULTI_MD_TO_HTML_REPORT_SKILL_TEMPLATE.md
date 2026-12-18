@@ -39,7 +39,7 @@
 | **Document** | `MULTI_MD_TO_HTML_REPORT_SKILL_TEMPLATE.md` |
 | **Purpose** | Skill template — Universal multi-Markdown to standalone executive HTML report builder |
 | **Primary Language** | Vietnamese; technical terminology remains in English where appropriate |
-| **Integrated Source** | `agents/templates/EXPERIMENT_TEMPLATE.md`, `agents/templates/PHASE_DOC_TEMPLATE.md` |
+| **Integrated Source** | `.agents/templates/EXPERIMENT_TEMPLATE.md`, `.agents/templates/PHASE_DOC_TEMPLATE.md` |
 | **Source Integration Date** | 2026-10-08 |
 | **Visual Strategy** | Markdown-native + renderer-safe HTML; no embedded stylesheet blocks or JavaScript |
 | **Decision Authority** | Human / Project Owner |
@@ -72,9 +72,9 @@
   3. *Executive Narrative Structuring*: Organize findings into a 7-stage narrative (Executive KPIs -> Architecture Topology -> Compute/Memory Footprint -> Standardized Workload Runtime -> Quantitative Benchmarks -> Qualitative Diffs -> Strategic Roadmap).
   4. *CSS Token & Component Engine*: Apply a dual-theme design system with explicit light-mode overrides to eliminate hardcoded dark residue.
   5. *Automated Compilation*: Run a parameterized Python script (`build_executive_report.py`) with built-in HTML tree validation.
-- **References**: `agents/templates/EXPERIMENT_TEMPLATE.md`, `agents/templates/PHASE_DOC_TEMPLATE.md`.
+- **References**: `.agents/templates/EXPERIMENT_TEMPLATE.md`, `.agents/templates/PHASE_DOC_TEMPLATE.md`.
 - **Created**: 2026-09-19T11:58:00+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ### 1.1 Single-File Self-Containment (Zero External Asset Dependencies)
 

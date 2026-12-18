@@ -15,7 +15,7 @@ description: Find and add Nx plugins. USE WHEN user wants to discover available 
 <img src="https://img.shields.io/badge/Scope-nx--plugins-111827?style=for-the-badge&logo=nrwl&logoColor=FFFFFF" alt="Scope: nx-plugins" />
 <img src="https://img.shields.io/badge/Engine-Nx%20Plugins-0B1220?style=for-the-badge&logo=nrwl&logoColor=FFFFFF" alt="Engine: Nx Plugins" />
 <img src="https://img.shields.io/badge/Initial_Signature-2026--10--07-0B1220?style=for-the-badge&logo=git&logoColor=FFFFFF" alt="Initial Signature: 2026-10-07" />
-<img src="https://img.shields.io/badge/Last_Updated-2026--10--08-0B1220?style=for-the-badge&logo=clock&logoColor=FFFFFF" alt="Last Updated: 2026-10-08" />
+<img src="https://img.shields.io/badge/Last_Updated-2026--12--18-0B1220?style=for-the-badge&logo=clock&logoColor=FFFFFF" alt="Last Updated: 2026-12-18" />
 
 </div>
 
@@ -67,9 +67,9 @@ description: Find and add Nx plugins. USE WHEN user wants to discover available 
 - **Purpose**: Ghi nhận người đại diện, phạm vi đọc và cam kết áp dụng; bảo toàn nội dung nguồn bên dưới.
 - **Overview Pipeline**: Kiểm kê → đọc theo phạm vi → review → phổ biến → ký tuần tự → kiểm chứng.
 - **Detailed Plan**: Nội dung nguồn (nếu có); xác nhận; manifest và cách áp dụng tại bản xác nhận dùng chung.
-- **References**: [working_rule.md](../../../working_rule.md)
+- **References**: [working_rule.md](../../../docs/rule_for_human&AI/working_rule_between_human&Agent/working_rule.md)
 - **Created**: 2026-10-07T15:52:38+07:00
-- **Last Updated**: 2026-10-08T05:18:00+07:00
+- **Last Updated**: 2026-12-18T21:00:00+07:00
 
 ---
 

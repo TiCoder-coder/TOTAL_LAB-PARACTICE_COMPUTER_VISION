@@ -26,9 +26,9 @@
 | **Default uncertain-state behavior** | `STOP — VERIFY — REPORT — WAIT FOR USER APPROVAL` |
 | **Execution mode** | `STRICTLY SEQUENTIAL` |
 | **Automatic execution without an approved pre-process plan** | `FORBIDDEN` |
-| **Reference rule source** | [`working_rule.md`](working_rule.md) |
+| **Reference rule source** | [`working_rule.md`](../working_rule_between_human&Agent/working_rule.md) |
 | **Created** | `2026-10-07T15:52:38+07:00` |
-| **Last source update** | `2026-10-07T15:52:38+07:00` |
+| **Last source update** | `2026-12-18T22:45:00+07:00` |
 
 > [!CAUTION]
 > **No approved plan means no execution. No validation evidence means no completion. Any rule conflict or uncertainty requires the workflow to stop and return to verification.**
