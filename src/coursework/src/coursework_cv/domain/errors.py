@@ -22,6 +22,13 @@ class ErrorCode(str, Enum):
     APPROVAL_REQUIRED = "APPROVAL_REQUIRED"
     NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
     PATH_ESCAPE = "PATH_ESCAPE"
+    TRAINING_ERROR = "TRAINING_ERROR"
+    CHECKPOINT_ERROR = "CHECKPOINT_ERROR"
+    RESUME_ERROR = "RESUME_ERROR"
+    RETRAINING_ERROR = "RETRAINING_ERROR"
+    LINEAGE_ERROR = "LINEAGE_ERROR"
+    DEVICE_ERROR = "DEVICE_ERROR"
+    RUN_LOCK_ERROR = "RUN_LOCK_ERROR"
 
 
 class CourseworkError(Exception):
@@ -91,15 +98,64 @@ class PathEscapeError(DataIntegrityError):
     code = ErrorCode.PATH_ESCAPE
 
 
+class TrainingError(StageError):
+    """The training engine could not complete a run."""
+
+    code = ErrorCode.TRAINING_ERROR
+
+
+class CheckpointError(DataIntegrityError):
+    """A checkpoint is missing, corrupted, unexpected or incompatible."""
+
+    code = ErrorCode.CHECKPOINT_ERROR
+
+
+class ResumeError(ProtocolError):
+    """A resume request violates the full-state recovery contract."""
+
+    code = ErrorCode.RESUME_ERROR
+
+
+class RetrainingError(ProtocolError):
+    """A retraining request is invalid (bad mode, parent or initialization)."""
+
+    code = ErrorCode.RETRAINING_ERROR
+
+
+class LineageError(ProtocolError):
+    """Parent-child run lineage is missing, inconsistent or forged."""
+
+    code = ErrorCode.LINEAGE_ERROR
+
+
+class DeviceError(StageError):
+    """The requested compute backend is unavailable or failed."""
+
+    code = ErrorCode.DEVICE_ERROR
+
+
+class RunLockError(StageError):
+    """A run is already locked by another process or session."""
+
+    code = ErrorCode.RUN_LOCK_ERROR
+
+
 __all__ = [
     "ApprovalRequiredError",
+    "CheckpointError",
     "ConfigError",
     "CourseworkError",
     "DataIntegrityError",
+    "DeviceError",
     "ErrorCode",
     "LeakageError",
+    "LineageError",
     "NotImplementedError_",
     "PathEscapeError",
     "ProtocolError",
+    "ResumeError",
+    "RetrainingError",
+    "RunLockError",
     "StageError",
+    "TrainingError",
 ]

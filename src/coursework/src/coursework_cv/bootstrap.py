@@ -21,6 +21,10 @@ from .domain.policies import ExecutionMode
 from .infrastructure.datasets.pipeline import BronzePipeline
 from .infrastructure.settings import Settings, load_settings
 from .infrastructure.storage.paths import PathResolver
+from .infrastructure.storage.run_store import FileSystemRunStore
+from .infrastructure.training.checkpoints import TorchCheckpointStore
+from .infrastructure.training.device import TorchDeviceResolver
+from .infrastructure.training.trainer import TorchTrainingEngine
 from .presentation.notebook_api import NotebookSession
 
 VALID_EXECUTION_MODES = frozenset(mode.value for mode in ExecutionMode)
@@ -62,12 +66,22 @@ def build_session(
         raise ConfigError("configuration directory escapes the coursework root")
 
     bronze_backend = BronzePipeline(settings.root, settings)
+    runs_root = PathResolver(settings.root).artifact_path("runs")
+    run_store = FileSystemRunStore(runs_root)
+    checkpoint_store = TorchCheckpointStore(run_store.run_dir)
+    device_resolver = TorchDeviceResolver()
+    experiment_pipeline = ExperimentPipeline(
+        run_store=run_store,
+        checkpoints=checkpoint_store,
+        device=device_resolver,
+        engine=TorchTrainingEngine(device_resolver, checkpoint_store),
+    )
     return NotebookSession(
         settings,
         execution_mode=mode,
         approval_id=approval_id,
         data_pipeline=DataPipeline(bronze_backend),
-        experiment_pipeline=ExperimentPipeline(),
+        experiment_pipeline=experiment_pipeline,
         evaluation_pipeline=EvaluationPipeline(),
         scene_pipeline=ScenePipeline(),
     )

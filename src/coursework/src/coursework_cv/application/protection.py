@@ -57,4 +57,37 @@ def ensure_final_test_access(approval_id: str | None, *, model_locked: bool) -> 
         raise LeakageError("final test access requires an approval ID")
 
 
-__all__ = ["TRAIN_ONLY_STAGES", "ensure_final_test_access", "ensure_train_only"]
+_TEST_SEGMENTS = frozenset({"test", "final_test", "holdout"})
+
+
+def ensure_gold_train_only(gold_ref: str, *, declared_split: str | None = None) -> None:
+    """Reject a Gold reference that points at protected test data.
+
+    This is a fail-closed guard used before every training, resume and
+    retraining session. It rejects path segments that denote the protected
+    test partition and an explicit non-train split declaration.
+
+    Raises:
+        LeakageError: when the reference targets the protected test set.
+    """
+
+    parts = {part.lower() for part in gold_ref.replace("\\", "/").split("/") if part}
+    offenders = parts & _TEST_SEGMENTS
+    if offenders:
+        raise LeakageError(
+            f"gold reference points at protected test data: {gold_ref}",
+            context={"gold_ref": gold_ref, "segments": sorted(offenders)},
+        )
+    if declared_split is not None and declared_split != Split.TRAIN.value:
+        raise LeakageError(
+            f"training requires split 'train', got {declared_split!r}",
+            context={"declared_split": declared_split},
+        )
+
+
+__all__ = [
+    "TRAIN_ONLY_STAGES",
+    "ensure_final_test_access",
+    "ensure_gold_train_only",
+    "ensure_train_only",
+]

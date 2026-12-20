@@ -43,6 +43,7 @@ venv.bak/
 raw_data/
 temp/
 src/coursework/data/
+.data_store/
 *.rar
 *.zip
 *.tar

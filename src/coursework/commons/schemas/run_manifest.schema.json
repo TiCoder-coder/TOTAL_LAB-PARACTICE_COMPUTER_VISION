@@ -44,7 +44,42 @@
     },
     "started_at": { "type": "string", "format": "date-time" },
     "finished_at": { "type": ["string", "null"], "format": "date-time" },
-    "elapsed_seconds": { "type": ["number", "null"], "minimum": 0 }
+    "elapsed_seconds": { "type": ["number", "null"], "minimum": 0 },
+    "training_mode": {
+      "type": "string",
+      "enum": ["INITIAL_TRAINING", "RESUME_TRAINING", "RETRAIN_FROM_SCRATCH", "RETRAIN_FROM_PRETRAINED", "WARM_START_RETRAINING", "FINE_TUNING"]
+    },
+    "run_status": {
+      "type": "string",
+      "enum": ["CREATED", "READY", "RUNNING", "INTERRUPTED", "FAILED", "BLOCKED", "COMPLETED", "LOCKED"]
+    },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "model_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": ["string", "null"] },
+    "dataset_version": { "type": "string" },
+    "gold_ref": { "type": "string" },
+    "split_version": { "type": "string" },
+    "lineage": { "$ref": "#/$defs/lineage" }
+  },
+  "$defs": {
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialization_mode"],
+      "properties": {
+        "parent_run_id": { "type": ["string", "null"] },
+        "parent_experiment_id": { "type": ["string", "null"] },
+        "source_checkpoint_ref": { "type": ["string", "null"] },
+        "source_checkpoint_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "initialization_mode": { "type": "string", "enum": ["scratch", "pretrained", "checkpoint"] },
+        "retrain_reason": { "type": ["string", "null"] },
+        "previous_config_hash": { "type": ["string", "null"] },
+        "current_config_hash": { "type": ["string", "null"] },
+        "previous_dataset_version": { "type": ["string", "null"] },
+        "current_dataset_version": { "type": ["string", "null"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
   },
   "allOf": [
     {

@@ -122,15 +122,102 @@ class SceneFusionPort(Protocol):
         """Return class statistics and a deterministic scene summary."""
 
 
+@runtime_checkable
+class DeviceResolverPort(Protocol):
+    """Resolve the requested compute backend without silent fallback."""
+
+    def resolve(self, requested: str) -> dict[str, object]:
+        """Return the effective device description or raise on failure."""
+
+
+@runtime_checkable
+class ModelFactoryPort(Protocol):
+    """Build a trainable model from a registered specification."""
+
+    def build(self, model_id: str, task: str, *, seed: int) -> object:
+        """Return a fresh model instance (no implicit weight download)."""
+
+
+@runtime_checkable
+class TrainingEnginePort(Protocol):
+    """Execute one training session for a run and return its stage result."""
+
+    def execute(self, request: object) -> StageResult:
+        """Run (or resume) training without ever touching the final test."""
+
+
+@runtime_checkable
+class RunStorePort(Protocol):
+    """Persist run manifests, lineage, status and locks."""
+
+    def create_run(self, manifest: object) -> Path:
+        """Create a new run directory and write its manifest (fails if it exists)."""
+
+    def read_manifest(self, run_id: str) -> dict[str, object]:
+        """Read a run manifest by run ID."""
+
+    def write_status(self, run_id: str, status: str) -> None:
+        """Atomically persist the run lifecycle status."""
+
+    def read_status(self, run_id: str) -> str:
+        """Return the persisted run lifecycle status."""
+
+    def list_runs(self, experiment_id: str | None = None) -> Sequence[str]:
+        """List run IDs, optionally filtered by experiment."""
+
+    def acquire_lock(self, run_id: str, session_id: str) -> Path:
+        """Take an exclusive run lock or fail if another owner holds it."""
+
+    def release_lock(self, run_id: str) -> None:
+        """Release the run lock held by this process."""
+
+    def run_dir(self, run_id: str) -> Path:
+        """Return the run directory path."""
+
+
+@runtime_checkable
+class CheckpointStorePort(Protocol):
+    """Persist and load complete training checkpoints."""
+
+    def save(self, run_id: str, state: object, *, kind: str) -> object:
+        """Atomically publish a checkpoint and return its reference."""
+
+    def load(self, run_id: str, selector: str) -> object:
+        """Load and verify a checkpoint by selector (``last``/``best``/``epoch_N``)."""
+
+    def list(self, run_id: str) -> Sequence[object]:
+        """List available checkpoint references."""
+
+
+@runtime_checkable
+class MetricsLoggerPort(Protocol):
+    """Persist metrics durably and append-only."""
+
+    def log_step(self, run_id: str, record: object) -> None:
+        """Append one metric record."""
+
+    def log_epoch(self, run_id: str, record: object) -> None:
+        """Append one epoch-level record."""
+
+    def read_history(self, run_id: str) -> Sequence[dict[str, object]]:
+        """Return the committed metric history for reconciliation."""
+
+
 __all__ = [
     "ArtifactStore",
+    "CheckpointStorePort",
     "DataQuality",
     "DatasetSource",
+    "DeviceResolverPort",
     "EDAService",
     "EvaluatorPort",
+    "MetricsLoggerPort",
+    "ModelFactoryPort",
     "ModelRuntime",
     "Processor",
+    "RunStorePort",
     "SceneFusionPort",
     "SplitEngine",
     "TrainerPort",
+    "TrainingEnginePort",
 ]

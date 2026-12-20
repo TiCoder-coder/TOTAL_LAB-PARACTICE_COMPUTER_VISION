@@ -172,13 +172,43 @@ class NotebookSession:
             raise ApprovalRequiredError("experiment pipeline is not wired in this session")
         return self._experiment.prepare(experiment_id, gold_ref, execute=execute)
 
-    def train(self, run_id: str, *, execute: bool = False) -> StageResult:
-        """Train a reserved run (deferred to WP09)."""
+    def train(self, request, *, execute: bool = False) -> StageResult:
+        """Train a reserved run with a fully-resolved training request."""
 
         self._guard_execution(execute)
         if self._experiment is None:
             raise ApprovalRequiredError("experiment pipeline is not wired in this session")
-        return self._experiment.train(run_id, execute=execute)
+        return self._experiment.train(request, execute=execute)
+
+    def resume(self, spec, request, *, execute: bool = False) -> StageResult:
+        """Resume an existing run from a committed checkpoint."""
+
+        self._guard_execution(execute)
+        if self._experiment is None:
+            raise ApprovalRequiredError("experiment pipeline is not wired in this session")
+        return self._experiment.resume(spec, request, execute=execute)
+
+    def retrain(self, spec, request, *, execute: bool = False) -> StageResult:
+        """Create a new run derived from a parent run and train it."""
+
+        self._guard_execution(execute)
+        if self._experiment is None:
+            raise ApprovalRequiredError("experiment pipeline is not wired in this session")
+        return self._experiment.retrain(spec, request, execute=execute)
+
+    def inspect_run(self, run_id: str) -> dict[str, object]:
+        """Read-only view of a run's manifest, status and lineage."""
+
+        if self._experiment is None:
+            raise ApprovalRequiredError("experiment pipeline is not wired in this session")
+        return self._experiment.inspect_run(run_id)
+
+    def compare_runs(self, left: str, right: str) -> dict[str, object]:
+        """Compare two runs (read-only)."""
+
+        if self._experiment is None:
+            raise ApprovalRequiredError("experiment pipeline is not wired in this session")
+        return self._experiment.compare_runs((left, right))
 
     def lock(self, run_id: str, validation_report_ref: ArtifactRef, approval_id: str, *, execute: bool = False) -> StageResult:
         """Lock a validated checkpoint (deferred to WP09)."""

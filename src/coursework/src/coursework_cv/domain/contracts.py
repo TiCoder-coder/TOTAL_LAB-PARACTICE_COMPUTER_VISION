@@ -12,7 +12,17 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from .errors import ProtocolError
-from .policies import DepthKind, Stage, StageStatus, Task, validate_transition
+from .policies import (
+    DepthKind,
+    InitializationMode,
+    Stage,
+    StageStatus,
+    Task,
+    TrainingMode,
+    validate_device_kind,
+    validate_initialization_mode,
+    validate_transition,
+)
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.:-]*$")
@@ -229,12 +239,223 @@ class StageResult:
         return self.status is StageStatus.SUCCESS
 
 
+@dataclass(frozen=True, slots=True)
+class ExperimentSpec:
+    """Immutable description of one experiment configuration."""
+
+    experiment_id: str
+    model_id: str
+    task: Task
+    strategy: str
+    config_sha256: str
+    dataset_id: str
+    data_version: str
+    gold_ref: str
+    split_version: str
+    seed: int = 42
+    hyperparameters: Mapping[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        _validate_id(self.experiment_id, "experiment_id")
+        _validate_id(self.model_id, "model_id")
+        _require(bool(self.strategy), "strategy must not be empty")
+        _validate_sha256(self.config_sha256, "config_sha256")
+        _validate_id(self.dataset_id, "dataset_id")
+        _require(bool(self.data_version), "data_version must not be empty")
+        _validate_relative_path(self.gold_ref, "gold_ref")
+        _require(bool(self.split_version), "split_version must not be empty")
+        _require(self.seed >= 0, "seed must be non-negative")
+
+
+@dataclass(frozen=True, slots=True)
+class CheckpointRef:
+    """Immutable reference to one checkpoint file with its digest."""
+
+    run_id: str
+    kind: str
+    relative_path: str
+    sha256: str
+    epoch: int
+    global_step: int
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+    def __post_init__(self) -> None:
+        _validate_id(self.run_id, "run_id")
+        _validate_id(self.kind, "kind")
+        _validate_relative_path(self.relative_path, "relative_path")
+        _validate_sha256(self.sha256, "sha256")
+        _require(self.epoch >= 0, "epoch must be non-negative")
+        _require(self.global_step >= 0, "global_step must be non-negative")
+
+
+@dataclass(frozen=True, slots=True)
+class RunLineage:
+    """Parent-child relationship of a run (weights or specification only)."""
+
+    parent_run_id: str | None
+    parent_experiment_id: str | None
+    source_checkpoint_ref: str | None
+    source_checkpoint_sha256: str | None
+    initialization_mode: str
+    retrain_reason: str | None = None
+    previous_config_hash: str | None = None
+    current_config_hash: str | None = None
+    previous_dataset_version: str | None = None
+    current_dataset_version: str | None = None
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+    def __post_init__(self) -> None:
+        validate_initialization_mode(self.initialization_mode)
+        if self.parent_run_id is not None:
+            _validate_id(self.parent_run_id, "parent_run_id")
+        if self.source_checkpoint_sha256 is not None:
+            _validate_sha256(self.source_checkpoint_sha256, "source_checkpoint_sha256")
+        if self.initialization_mode != "scratch":
+            _require(bool(self.source_checkpoint_ref), "non-scratch lineage requires a source checkpoint")
+
+    @property
+    def weight_inheritance(self) -> bool:
+        """Return whether the child inherits weights from the parent."""
+
+        return self.initialization_mode in {"checkpoint", "pretrained"}
+
+
+@dataclass(frozen=True, slots=True)
+class RunManifest:
+    """Persisted identity and state of a run."""
+
+    run_id: str
+    experiment_id: str
+    model_id: str
+    task: Task
+    training_mode: TrainingMode
+    dataset_id: str
+    data_version: str
+    gold_ref: str
+    split_version: str
+    config_sha256: str
+    code_version: str
+    lineage: RunLineage
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+    def __post_init__(self) -> None:
+        _validate_id(self.run_id, "run_id")
+        _validate_id(self.experiment_id, "experiment_id")
+        _validate_id(self.model_id, "model_id")
+        _validate_sha256(self.config_sha256, "config_sha256")
+        _require(bool(self.code_version), "code_version must not be empty")
+        _validate_relative_path(self.gold_ref, "gold_ref")
+        if self.training_mode is TrainingMode.RESUME_TRAINING:
+            _require(self.lineage.parent_run_id == self.run_id, "resume lineage must point at the same run")
+
+
+@dataclass(frozen=True, slots=True)
+class TrainingState:
+    """Complete, restorable training state stored in a full checkpoint."""
+
+    epoch: int
+    global_step: int
+    best_metric: float
+    epochs_without_improvement: int
+    validation_history: tuple[float, ...] = ()
+    train_loss_history: tuple[float, ...] = ()
+
+    def __post_init__(self) -> None:
+        _require(self.epoch >= 0, "epoch must be non-negative")
+        _require(self.global_step >= 0, "global_step must be non-negative")
+        _require(self.epochs_without_improvement >= 0, "early-stopping counter must be non-negative")
+
+
+@dataclass(frozen=True, slots=True)
+class MetricRecord:
+    """One persisted metric observation."""
+
+    epoch: int
+    step: int
+    name: str
+    value: float
+    split: str = "train"
+
+    def __post_init__(self) -> None:
+        _require(bool(self.name), "metric name must not be empty")
+        _require(self.epoch >= 0 and self.step >= 0, "epoch/step must be non-negative")
+
+
+@dataclass(frozen=True, slots=True)
+class ResumeSpec:
+    """Instruction for resuming an existing run."""
+
+    run_id: str
+    checkpoint: str = "last"
+
+    def __post_init__(self) -> None:
+        _validate_id(self.run_id, "run_id")
+        _require(bool(self.checkpoint), "checkpoint selector must not be empty")
+
+
+@dataclass(frozen=True, slots=True)
+class RetrainingSpec:
+    """Instruction for creating a new run derived from a parent run."""
+
+    parent_run_id: str
+    initialization_mode: InitializationMode
+    experiment_id: str
+    checkpoint: str = "best"
+    retrain_reason: str | None = None
+    gold_ref: str | None = None
+    config_overrides: Mapping[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        _validate_id(self.parent_run_id, "parent_run_id")
+        _validate_id(self.experiment_id, "experiment_id")
+        _require(bool(self.checkpoint), "checkpoint selector must not be empty")
+        if self.initialization_mode is not InitializationMode.SCRATCH:
+            _require(bool(self.checkpoint), "non-scratch retraining needs a checkpoint selector")
+
+
+@dataclass(frozen=True, slots=True)
+class TrainingRequest:
+    """Fully-resolved instruction for one training session."""
+
+    run_id: str
+    training_mode: TrainingMode
+    epochs: int
+    batch_size: int
+    learning_rate: float
+    device: str = "auto"
+    seed: int = 42
+    checkpoint_selector: str | None = None
+    initialization_mode: InitializationMode = InitializationMode.SCRATCH
+    source_run_id: str | None = None
+    source_checkpoint: str | None = None
+    config: Mapping[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        _validate_id(self.run_id, "run_id")
+        _require(self.epochs > 0, "epochs must be positive")
+        _require(self.batch_size > 0, "batch_size must be positive")
+        _require(self.learning_rate > 0, "learning_rate must be positive")
+        _require(self.seed >= 0, "seed must be non-negative")
+        validate_device_kind(self.device)
+        if self.training_mode in {TrainingMode.RESUME_TRAINING, TrainingMode.WARM_START_RETRAINING, TrainingMode.FINE_TUNING}:
+            _require(bool(self.checkpoint_selector), f"{self.training_mode.value} requires a checkpoint selector")
+
+
 __all__ = [
     "ArtifactRef",
+    "CheckpointRef",
+    "ExperimentSpec",
+    "MetricRecord",
     "ModelSpec",
     "PredictionMeta",
+    "ResumeSpec",
+    "RetrainingSpec",
+    "RunLineage",
+    "RunManifest",
     "SampleRecord",
     "SplitAssignment",
     "StageResult",
+    "TrainingRequest",
+    "TrainingState",
     "TransformTrace",
 ]

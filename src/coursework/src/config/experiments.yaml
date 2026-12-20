@@ -69,3 +69,24 @@ epochs: unset
 scheduler: unset
 early_stopping_patience: unset
 mixed_precision: unset
+
+# Training lifecycle (device, checkpointing, resume, retraining).
+# Values are defaults for the CLI; every execution still requires an approval ID.
+training_lifecycle:
+  device: auto                  # auto | mps | cuda | cpu (no silent CPU fallback)
+  precision: float32            # AMP stays disabled until verified per backend
+  selection_metric: validation_loss_min
+  checkpoint_policy:
+    save_last: true
+    save_best: true
+    periodic_every: 0
+  resume:
+    selector: last              # resume from the latest committed checkpoint
+    reconcile_metrics: true
+  retraining:
+    require_new_run_id: true
+    verify_source_checkpoint: true
+    partial_weight_loading: false
+    modes: [scratch, checkpoint, pretrained]
+  early_stopping_patience: 0
+

@@ -122,6 +122,109 @@ def validate_split_assignment(split: str) -> Split:
         raise ProtocolError(f"unknown split label: {split!r}") from exc
 
 
+class RunStatus(str, Enum):
+    """Lifecycle status of a training run."""
+
+    CREATED = "CREATED"
+    READY = "READY"
+    RUNNING = "RUNNING"
+    INTERRUPTED = "INTERRUPTED"
+    FAILED = "FAILED"
+    BLOCKED = "BLOCKED"
+    COMPLETED = "COMPLETED"
+    LOCKED = "LOCKED"
+
+
+class TrainingMode(str, Enum):
+    """How a training session was started."""
+
+    INITIAL_TRAINING = "INITIAL_TRAINING"
+    RESUME_TRAINING = "RESUME_TRAINING"
+    RETRAIN_FROM_SCRATCH = "RETRAIN_FROM_SCRATCH"
+    RETRAIN_FROM_PRETRAINED = "RETRAIN_FROM_PRETRAINED"
+    WARM_START_RETRAINING = "WARM_START_RETRAINING"
+    FINE_TUNING = "FINE_TUNING"
+
+
+class InitializationMode(str, Enum):
+    """Where the initial weights come from."""
+
+    SCRATCH = "scratch"
+    PRETRAINED = "pretrained"
+    CHECKPOINT = "checkpoint"
+
+
+class DeviceKind(str, Enum):
+    """Requested compute backend; ``auto`` resolves at runtime."""
+
+    AUTO = "auto"
+    MPS = "mps"
+    CUDA = "cuda"
+    CPU = "cpu"
+
+
+_RUN_TRANSITIONS: dict[RunStatus, frozenset[RunStatus]] = {
+    RunStatus.CREATED: frozenset({RunStatus.READY, RunStatus.BLOCKED}),
+    RunStatus.READY: frozenset({RunStatus.RUNNING, RunStatus.BLOCKED}),
+    RunStatus.RUNNING: frozenset({RunStatus.COMPLETED, RunStatus.INTERRUPTED, RunStatus.FAILED}),
+    RunStatus.INTERRUPTED: frozenset({RunStatus.RUNNING, RunStatus.FAILED}),
+    RunStatus.FAILED: frozenset({RunStatus.RUNNING}),
+    RunStatus.BLOCKED: frozenset({RunStatus.READY}),
+    RunStatus.COMPLETED: frozenset({RunStatus.LOCKED}),
+    RunStatus.LOCKED: frozenset(),
+}
+
+RETRAINING_MODES = frozenset(
+    {
+        TrainingMode.RETRAIN_FROM_SCRATCH,
+        TrainingMode.RETRAIN_FROM_PRETRAINED,
+        TrainingMode.WARM_START_RETRAINING,
+        TrainingMode.FINE_TUNING,
+    }
+)
+
+
+def validate_run_transition(current: RunStatus, target: RunStatus) -> RunStatus:
+    """Validate a run lifecycle transition.
+
+    Raises:
+        ProtocolError: when the transition is not allowed.
+    """
+
+    if target not in _RUN_TRANSITIONS[current]:
+        raise ProtocolError(
+            f"invalid run transition {current.value} -> {target.value}",
+            context={"current": current.value, "target": target.value},
+        )
+    return target
+
+
+def validate_initialization_mode(mode: str) -> InitializationMode:
+    """Validate an initialization mode string.
+
+    Raises:
+        ProtocolError: when the mode is unknown.
+    """
+
+    try:
+        return InitializationMode(mode)
+    except ValueError as exc:
+        raise ProtocolError(f"unknown initialization mode: {mode!r}") from exc
+
+
+def validate_device_kind(kind: str) -> DeviceKind:
+    """Validate a requested device string.
+
+    Raises:
+        ProtocolError: when the device is unknown.
+    """
+
+    try:
+        return DeviceKind(kind)
+    except ValueError as exc:
+        raise ProtocolError(f"unknown device: {kind!r}") from exc
+
+
 def validate_segmentation_id(label_id: int) -> int:
     """Validate a train-ID segmentation label (0..18 or ignore 255)."""
 
@@ -156,16 +259,24 @@ class CityscapesTrainId(IntEnum):
 
 __all__ = [
     "IGNORE_LABEL",
+    "RETRAINING_MODES",
     "SEGMENTATION_CLASS_COUNT",
     "VALID_SEGMENTATION_IDS",
     "CityscapesTrainId",
     "DepthKind",
+    "DeviceKind",
     "ExecutionMode",
+    "InitializationMode",
+    "RunStatus",
     "Split",
     "Stage",
     "StageStatus",
     "Task",
+    "TrainingMode",
     "is_terminal",
+    "validate_device_kind",
+    "validate_initialization_mode",
+    "validate_run_transition",
     "validate_segmentation_id",
     "validate_split_assignment",
     "validate_transition",

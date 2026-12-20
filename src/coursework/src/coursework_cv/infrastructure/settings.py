@@ -197,6 +197,26 @@ def _validate_experiments(name: str, data: dict[str, Any]) -> None:
         strategy = _string(f"{name}.experiments.{experiment_id}.strategy", entry["strategy"])
         if strategy not in allowed_strategies:
             raise ConfigError(f"{name}.experiments.{experiment_id}.strategy is unsupported: {strategy}")
+    lifecycle = data.get("training_lifecycle")
+    if lifecycle is not None:
+        lifecycle = _as_mapping(f"{name}.training_lifecycle", lifecycle)
+        device = _string(f"{name}.training_lifecycle.device", lifecycle.get("device", "auto"))
+        if device not in {"auto", "mps", "cuda", "cpu"}:
+            raise ConfigError(f"{name}.training_lifecycle.device must be auto, mps, cuda or cpu")
+        policy = _as_mapping(f"{name}.training_lifecycle.checkpoint_policy", lifecycle.get("checkpoint_policy", {}))
+        for key in ("save_last", "save_best"):
+            if not isinstance(policy.get(key, True), bool):
+                raise ConfigError(f"{name}.training_lifecycle.checkpoint_policy.{key} must be a boolean")
+        if _integer(f"{name}.training_lifecycle.checkpoint_policy.periodic_every", policy.get("periodic_every", 0)) < 0:
+            raise ConfigError(f"{name}.training_lifecycle.checkpoint_policy.periodic_every must be non-negative")
+        retraining = _as_mapping(f"{name}.training_lifecycle.retraining", lifecycle.get("retraining", {}))
+        modes = retraining.get("modes", [])
+        if not isinstance(modes, list) or any(mode not in {"scratch", "checkpoint", "pretrained"} for mode in modes):
+            raise ConfigError(f"{name}.training_lifecycle.retraining.modes must list scratch/checkpoint/pretrained")
+        if retraining.get("require_new_run_id") is not True:
+            raise ConfigError(f"{name}.training_lifecycle.retraining.require_new_run_id must be true")
+        if retraining.get("partial_weight_loading") is not False:
+            raise ConfigError(f"{name}.training_lifecycle.retraining.partial_weight_loading must be false by default")
 
 
 def _validate_evaluation(name: str, data: dict[str, Any]) -> None:
