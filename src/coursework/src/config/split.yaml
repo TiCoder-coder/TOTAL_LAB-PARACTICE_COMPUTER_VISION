@@ -1,0 +1,26 @@
+# Data splitting and leakage prevention.
+#
+# owner_decision: CONFIRM 03 (80:20, group-aware, protected test set).
+# Updated baseline (MASTER IMPLEMENTATION PROMPT 02): no top-level validation
+# split. Internal validation inside the train split is a future-stage concern.
+owner_decision: CONFIRM 03
+decision_status: approved
+
+train_ratio: 0.8
+test_ratio: 0.2
+seed: 42
+
+split_version: split_v001
+
+group_strategy:
+  cityscapes: city
+  kitti: drive
+
+duplicate_closure: true
+synchronized_frame_closure: true
+
+# A deviation from the 80:20 target must be documented and approved.
+acceptable_ratio_deviation: 0.02
+ratio_deviation_requires_approval: true
+
+final_test_protected: true

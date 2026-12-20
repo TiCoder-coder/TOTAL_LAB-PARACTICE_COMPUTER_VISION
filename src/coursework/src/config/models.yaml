@@ -1,0 +1,84 @@
+# Model registry.
+#
+# owner_decision: CONFIRM 04 (semantic models) and CONFIRM 05 (depth models).
+# Checkpoint URLs/hashes are NOT recorded yet: they must be verified at
+# acquisition time (WP07). 'output_kind' is required for depth models.
+owner_decision: CONFIRM 04, CONFIRM 05
+decision_status: pending
+
+models:
+  seg_unet_r34:
+    task: segmentation
+    provider: segmentation-models-pytorch
+    revision: unverified
+    checkpoint_id: smp-hub/resnet34.imagenet
+    output_kind: class_logits
+    class_count: 19
+    input_policy: {divisible_by: 32, normalization: imagenet}
+    provenance_status: encoder_imagenet
+
+  seg_deeplabv3plus_r34:
+    task: segmentation
+    provider: segmentation-models-pytorch
+    revision: unverified
+    checkpoint_id: smp-hub/resnet34.imagenet
+    output_kind: class_logits
+    class_count: 19
+    input_policy: {divisible_by: 16, normalization: imagenet, output_stride: 16}
+    provenance_status: encoder_imagenet
+
+  seg_segformer_b0:
+    task: segmentation
+    provider: transformers
+    revision: unverified
+    checkpoint_id: nvidia/mit-b0
+    output_kind: class_logits
+    class_count: 19
+    input_policy: {normalization: segformer}
+    provenance_status: encoder_imagenet
+
+  seg_segformer_b0_cs:
+    task: segmentation
+    provider: transformers
+    revision: unverified
+    checkpoint_id: nvidia/segformer-b0-finetuned-cityscapes-1024-1024
+    output_kind: class_logits
+    class_count: 19
+    input_policy: {normalization: segformer}
+    provenance_status: cityscapes_finetuned_diagnostic
+
+  depth_midas_swin2_tiny:
+    task: depth
+    provider: isl-org/MiDaS
+    revision: unverified
+    checkpoint_id: dpt_swin2_tiny_256.pt
+    output_kind: relative_inverse
+    input_policy: {nominal_size: 256}
+    provenance_status: kitti_exposure_audit_required
+
+  depth_dav2_relative_small:
+    task: depth
+    provider: depth-anything/Depth-Anything-V2-Small
+    revision: unverified
+    checkpoint_id: Depth-Anything-V2-Small
+    output_kind: relative_inverse
+    input_policy: {nominal_size: 518, aspect_ratio: true}
+    provenance_status: audit_required
+
+  depth_dav2_metric_vkitti_small:
+    task: depth
+    provider: depth-anything/Depth-Anything-V2-Metric-VKITTI-Small
+    revision: unverified
+    checkpoint_id: Depth-Anything-V2-Metric-VKITTI-Small
+    output_kind: metric_m
+    input_policy: {nominal_size: 518, max_depth_m: 80.0}
+    provenance_status: vkitti_overlap_audit_required
+
+  depth_metric3d_v2_small:
+    task: depth
+    provider: YvanYin/Metric3D
+    revision: unverified
+    checkpoint_id: metric_depth_vit_small_800k.pth
+    output_kind: metric_m
+    input_policy: {nominal_size: [616, 1064], requires_camera: true}
+    provenance_status: audit_required

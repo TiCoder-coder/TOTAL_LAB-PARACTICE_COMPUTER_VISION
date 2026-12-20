@@ -94,7 +94,7 @@ graph TD
 
     CW --> CWCOM["commons/"]
     CW --> CWNOTE["notebook/"]
-    CW --> CWSRC["src/  anti_deep_fake · make_fake_data"]
+    CW --> CWSRC["src/coursework_cv/  domain · application · infrastructure · presentation"]
 
     PRE --> PRECOM["commons/"]
 
@@ -153,15 +153,17 @@ src/lab/lab_N/
 
 ### 3.2 Coursework structure
 
-`src/coursework/` hiện chứa hai nhánh:
+`src/coursework/` là bài tập lớn Computer Vision (hiểu ngữ cảnh giao thông) và hiện đã có
+implementation riêng theo kiến trúc Clean Architecture + Medallion:
 
 | Nhánh | Mục đích |
 |---|---|
-| `src/anti_deep_fake/` | Pipeline phát hiện deepfake (modules, src) |
-| `src/make_fake_data/` | Sinh dữ liệu giả lập phục vụ kiểm thử / demo (bao gồm third-party `Deep-Live-Cam`) |
+| `src/coursework/src/coursework_cv/` | Package Python của coursework (domain / application / infrastructure / presentation) |
+| `src/coursework/data/` | Dữ liệu Medallion (bronze / silver / gold) — không commit vào Git |
+| `src/coursework/notebook/` | Notebook trình bày của coursework |
 
-Third-party code trong `make_fake_data/Deep-Live-Cam/` được giữ nguyên upstream; mọi tuỳ biến
-của repo phải nằm ngoài thư mục đó.
+Subproject `coursework` được thiết kế độc lập với các lab; mọi thay đổi của nó nằm trong
+`src/coursework/`.
 
 ---
 

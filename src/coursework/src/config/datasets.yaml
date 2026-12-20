@@ -1,0 +1,73 @@
+# Dataset sources and metadata.
+#
+# owner_decision: CONFIRM 01 (Cityscapes Fine + KITTI Depth Prediction).
+# Baseline confirmed by the owner in MASTER IMPLEMENTATION PROMPT 02.
+#
+# Only official endpoints are registered. URLs are verified against the
+# official websites before use; a missing URL means the package must be
+# fetched through the official portal (login) and imported locally.
+owner_decision: CONFIRM 01
+decision_status: approved
+
+datasets:
+  cityscapes:
+    version: cityscapes_fine_v001
+    task: segmentation
+    source: https://www.cityscapes-dataset.com/
+    documentation: https://www.cityscapes-dataset.com/dataset-overview/
+    license: https://www.cityscapes-dataset.com/license/
+    license_status: research_non_commercial_account_required
+    access: official_portal_login_required
+    components:
+      - leftImg8bit
+      - gtFine
+    label_strategy: label_ids_to_train_ids
+    group_strategy: city
+    raw_subdir: cityscapes
+    packages:
+      - package_id: leftimg8bit_trainvaltest
+        filename: leftImg8bit_trainvaltest.zip
+        role: rgb_images
+        official_portal: https://www.cityscapes-dataset.com/downloads/
+        url: null
+        requires_auth: true
+        verified: false
+      - package_id: gtfine_trainvaltest
+        filename: gtFine_trainvaltest.zip
+        role: fine_annotations
+        official_portal: https://www.cityscapes-dataset.com/downloads/
+        url: null
+        requires_auth: true
+        verified: false
+  kitti:
+    version: kitti_dp_left_v001
+    task: depth
+    source: https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction
+    documentation: https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction
+    license: https://creativecommons.org/licenses/by-nc-sa/3.0/
+    license_status: cc_by_nc_sa_3_0
+    access: public_official_endpoint
+    components:
+      - depth_annotations
+      - raw_rgb_image_02
+      - calibration
+    camera_priority: image_02
+    depth_decode_divisor: 256
+    group_strategy: drive
+    raw_subdir: kitti
+    packages:
+      - package_id: data_depth_annotated
+        filename: data_depth_annotated.zip
+        role: depth_ground_truth
+        url: https://s3.eu-central-1.amazonaws.com/avg-kitti/data_depth_annotated.zip
+        requires_auth: false
+        verified: true
+      - package_id: raw_drive_sync
+        filename: "{drive}_sync.zip"
+        role: rgb_and_calibration
+        url: "https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/{drive}/{drive}_sync.zip"
+        requires_auth: false
+        verified: true
+
+evaluation_classes: 19
+ignore_label: 255

@@ -23,7 +23,7 @@
 
 <p>Thiết kế cốt lõi: <strong>mỗi lab là một package Python tự chứa</strong> với cùng một khung thư mục (<code>config/</code>, <code>src/</code>, <code>notebook/</code>, <code>__tests__/</code>), nhờ vậy một quy trình <em>triển khai – kiểm thử – chạy notebook – nghiệm thu</em> có thể áp dụng lặp lại cho mọi lab.</p>
 
-<p>Trạng thái hiện tại: <strong>Lab 1 đã triển khai đầy đủ và được xác minh</strong>; Lab 2–4 đã có khung thư mục chờ triển khai; <code>coursework</code> chứa mã tham khảo cho bài tập lớn (tạo dữ liệu giả và phát hiện deepfake).</p>
+<p>Trạng thái hiện tại: <strong>Lab 1 đã triển khai đầy đủ và được xác minh</strong>; Lab 2–4 đã có khung thư mục chờ triển khai; <code>coursework</code> đang triển khai bài toán hiểu ngữ cảnh giao thông (semantic segmentation + monocular depth estimation) trên Cityscapes và KITTI.</p>
 
 <hr />
 
@@ -53,7 +53,7 @@
   <tbody>
     <tr><td>1</td><td>🧪 <strong>Lab 1 · Xử lý ảnh cơ bản</strong></td><td>Đọc/hiển thị ảnh, xuất đa định dạng, Gray/HSV/CIELAB, crop theo tỷ lệ, resize, vẽ hình &amp; chữ, xuất thành phẩm. <strong>Đã hoàn thành</strong> (78 test, notebook 18/18 cells).</td></tr>
     <tr><td>2</td><td>📚 Lab 2–4</td><td>Khung package sẵn sàng (<code>config/</code>, <code>src/</code>, <code>notebook/</code>, <code>__tests__/</code>) chờ triển khai từng chủ đề.</td></tr>
-    <tr><td>3</td><td>🎓 <code>coursework</code></td><td>Bài tập lớn: <code>make_fake_data</code> (Deep-Live-Cam) tạo dữ liệu giả, <code>anti_deep_fake</code> hướng phát hiện deepfake.</td></tr>
+    <tr><td>3</td><td>🎓 <code>coursework</code></td><td>Bài tập lớn: hiểu ngữ cảnh giao thông qua phân đoạn ngữ nghĩa và ước lượng độ sâu đơn mắt (Cityscapes + KITTI, kiến trúc Medallion &amp; Clean Architecture).</td></tr>
     <tr><td>4</td><td>🎤 <code>presentation</code></td><td>Tài liệu và phần trình bày của khóa học.</td></tr>
     <tr><td>5</td><td>📦 <code>libs/shared</code></td><td>Thư viện dùng chung giữa các lab.</td></tr>
     <tr><td>6</td><td>🤖 <code>.agents</code> governance</td><td>Rules cho AI agent: CV data integrity, PyTorch, logging/checkpoint, naming, commit, MD convention, results reporting + templates.</td></tr>
@@ -166,10 +166,10 @@
 │   │   ├── lab_2/ · lab_3/ · lab_4/   🧩 Khung chờ triển khai
 │   │   └── commons/
 │   ├── coursework/                   🎓 Bài tập lớn
-│   │   ├── commons/ · notebook/ · __tests__/
-│   │   └── src/
-│   │       ├── anti_deep_fake/ (modules/ · src/)
-│   │       └── make_fake_data/Deep-Live-Cam/   (mã tham khảo open-source)
+│   │   ├── commons/ · notebook/ · __tests__/ · scripts/
+│   │   ├── data/                     💾 Medallion dataset (không commit)
+│   │   └── src/coursework_cv/
+│   │       ├── domain/ · application/ · infrastructure/ · presentation/
 │   └── presentation/                 🎤 Trình bày
 │       ├── README.md · commons/
 │       └── __tests__/
@@ -241,7 +241,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
     <tr><td>Lab 1 · notebook</td><td><code>notebook_lab1.ipynb</code></td><td>18/18 code cells · 0 lỗi · 11 hình · 13 bảng HTML</td></tr>
     <tr><td>Lab 1 · test</td><td>pytest 4 thư mục <code>__tests__</code></td><td><strong>78 passed</strong></td></tr>
     <tr><td>Lab 2–4</td><td>Khung thư mục</td><td>README + <code>.gitkeep</code> chờ triển khai</td></tr>
-    <tr><td>Coursework</td><td>Deep-Live-Cam, anti_deep_fake</td><td>Mã tham khảo + thư mục chờ phát triển</td></tr>
+    <tr><td>Coursework</td><td>Traffic scene understanding (segmentation + depth)</td><td>WP02: Bronze KITTI + protected 80:20 split; Cityscapes pending owner download</td></tr>
   </tbody>
 </table>
 
@@ -263,7 +263,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
 
 <ul>
   <li>🧩 Lab 2–4, <code>presentation</code>, <code>libs/shared</code> mới có khung thư mục (README + <code>.gitkeep</code>), chưa có mã triển khai.</li>
-  <li>🎓 <code>anti_deep_fake</code> mới có thư mục <code>modules/</code> và <code>src/</code> rỗng; <code>make_fake_data</code> chứa mã tham khảo Deep-Live-Cam (chollet-style vendored), chưa tích hợp vào pipeline của repo.</li>
+  <li>🎓 <code>coursework</code> đang ở giai đoạn WP02: đã có dữ liệu Bronze (KITTI) và split 80:20 được cô lập; Cityscapes chờ tải qua portal chính thức; chưa có EDA, preprocessing hay training.</li>
   <li>📦 <code>libs/shared</code> chưa có module dùng chung thực tế.</li>
   <li>🐍 Chỉ mới xác minh trên macOS (darwin) với Python 3.10.11; chưa kiểm trên Linux/Windows.</li>
   <li>💾 Một số codec ảnh thiếu bộ ghi trong môi trường (<code>.heic</code>, <code>.heif</code>, <code>.jxl</code>, <code>.exr</code>) → ghi nhận SKIP thay vì đạt.</li>
@@ -275,7 +275,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
 
 <ul>
   <li>📚 Triển khai Lab 2–4 theo cùng khung của Lab 1 (config → src → notebook → tests).</li>
-  <li>🧠 Hoàn thiện pipeline deepfake detection trong <code>anti_deep_fake</code> và tái lập dữ liệu bằng <code>make_fake_data</code>.</li>
+  <li>🧠 Hoàn thiện pipeline segmentation + depth estimation trong <code>coursework</code> (Cityscapes &amp; KITTI) theo các work package của Plan Detail.</li>
   <li>📦 Đưa các tiện ích lặp lại (đọc ảnh, bảng HTML, đo sai số) vào <code>libs/shared</code> để dùng chung.</li>
   <li>⚙️ Thêm CI (GitHub Actions) chạy pytest + kiểm tra notebook trên mọi lab.</li>
   <li>🧪 Bổ sung test cấp repo trong <code>tests/</code> cho toàn bộ source tree.</li>

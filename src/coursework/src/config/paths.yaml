@@ -1,0 +1,24 @@
+# Root-relative path conventions. Never store absolute machine paths here.
+project_id: computer_vision_coursework
+schema_version: 1
+decision_status: approved
+
+bronze_root: data/bronze
+silver_root: data/silver
+gold_root: data/gold
+artifacts_root: artifacts
+commons_root: commons
+notebook_root: notebook
+config_root: src/config
+
+artifact_kinds:
+  - acquired_weights
+  - data_reports
+  - runs
+  - evaluations
+  - demos
+
+data_layers:
+  - bronze
+  - silver
+  - gold

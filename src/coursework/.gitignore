@@ -1,0 +1,23 @@
+# Coursework-local ignores (the repository .gitignore applies as well).
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Raw datasets, model weights and generated artifacts never enter version control.
+# Directory structure is preserved via .gitkeep markers.
+data/**
+!data/**/
+!data/**/.gitkeep
+artifacts/**
+!artifacts/**/
+!artifacts/**/.gitkeep
+
+# Local secrets and environment overrides.
+.env
+.env.*
+
+# Notebook execution outputs and local logs.
+*.log

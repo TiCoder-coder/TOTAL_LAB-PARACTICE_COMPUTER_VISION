@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>{{ css }}</style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  {% if subtitle is defined and subtitle %}<p>{{ subtitle }}</p>{% endif %}
+
+  <h2>Status</h2>
+  <table>
+    <thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead>
+    <tbody>
+      <tr><td>Status</td><td>{{ status }}</td></tr>
+      {% if artifact_id is defined and artifact_id %}<tr><td>Artifact</td><td>{{ artifact_id }}</td></tr>{% endif %}
+      {% if protocol_id is defined and protocol_id %}<tr><td>Protocol</td><td>{{ protocol_id }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+
+  {% for section in sections %}
+  <h2>{{ section.title | e }}</h2>
+  {% if section.description %}<p>{{ section.description | e }}</p>{% endif %}
+  <div>{{ section.content }}</div>
+  {% endfor %}
+
+  <div class="provenance">
+    {% if generated_at is defined and generated_at %}<p>Generated (UTC): {{ generated_at }}</p>{% endif %}
+    {% if config_sha256 is defined and config_sha256 %}<p>Config SHA-256: {{ config_sha256 }}</p>{% endif %}
+    {% if provenance is defined and provenance %}<p>Provenance: {{ provenance }}</p>{% endif %}
+    <p>Report template v{{ schema_version | default('1.0.0') }}. Missing data is shown as NOT_RUN, never as a fabricated value.</p>
+  </div>
+</body>
+</html>

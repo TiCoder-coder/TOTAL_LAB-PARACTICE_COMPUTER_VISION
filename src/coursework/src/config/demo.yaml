@@ -1,0 +1,24 @@
+# Demo and semantic-depth fusion configuration.
+#
+# owner_decision: CONFIRM 07 (integration) and CONFIRM 10 (notebook demo).
+owner_decision: CONFIRM 07, CONFIRM 10
+decision_status: pending
+
+class_count: 19
+ignore_label: 255
+output_dir: artifacts/demos
+overlay_alpha: 0.5
+
+depth_display:
+  relative_colorbar: relative inverse depth
+  metric_colorbar: meters
+  explicit_range: true
+
+class_statistics:
+  min_support_pixels: 100
+  quantiles: [0.25, 0.5, 0.75]
+
+scene_summary:
+  deterministic_template: true
+  allow_object_instances: false
+  allow_collision_claims: false

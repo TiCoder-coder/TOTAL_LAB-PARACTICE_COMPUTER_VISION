@@ -1,0 +1,30 @@
+# Silver/Gold processing and model-specific transforms.
+#
+# owner_decision: CONFIRM 02 (Bronze-Silver-Gold) and processing policies.
+owner_decision: CONFIRM 02
+decision_status: pending
+
+ignore_id: 255
+depth_decode_divisor: 256
+max_gt_depth_m: 80.0
+
+annotation_representation: train_ids
+valid_mask_policy: preserve_measurements
+hole_filling: false
+
+normalization_profile: pinned_pretrained_encoder
+segmentation_interpolation: nearest_for_masks
+image_interpolation: bilinear
+resize_policy: deterministic
+
+train_only_fit_statistics: true
+augmentation_train_only: true
+
+transform_trace_fields:
+  - origin_hw
+  - resized_hw
+  - crop_box
+  - padding_ltrb
+  - flip
+  - affine
+  - camera_k

@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coursework-cv"
+version = "0.1.0"
+description = "Traffic scene understanding via semantic segmentation and monocular depth estimation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary coursework" }
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.18",
+  "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+core = [
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "opencv-python-headless>=4.9",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+]
+ml = [
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "segmentation-models-pytorch>=0.3",
+  "transformers>=4.40",
+]
+notebook = [
+  "jupyterlab>=4.0",
+  "ipykernel>=6.29",
+  "IPython>=8.20",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "nbformat>=5.9",
+  "nbclient>=0.10",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+coursework-cv = "coursework_cv.presentation.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["coursework_cv*"]
+exclude = ["config*"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "src/__tests__",
+  "src/config/__tests__",
+  "commons/__tests__",
+  "notebook/__tests__",
+  "__tests__",
+]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+  "requires_data: needs an acquired dataset (not run by default)",
+  "requires_weights: needs approved local model weights (not run by default)",
+  "requires_backend: needs an ML backend such as MPS or CUDA (not run by default)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]

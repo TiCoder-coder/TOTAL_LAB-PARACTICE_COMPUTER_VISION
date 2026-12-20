@@ -126,7 +126,7 @@ A single accuracy number is not a CV result. Report the metric family that match
 
 | Task | Required metrics |
 |---|---|
-| Image classification (incl. deepfake / real-fake) | Accuracy, macro-F1, per-class precision/recall, confusion matrix, and AUC if scores are available. |
+| Image classification | Accuracy, macro-F1, per-class precision/recall, confusion matrix, and AUC if scores are available. |
 | Binary detection (face / liveness / spoof) | Precision, Recall, F1, ROC-AUC, and EER or the operating threshold with its FAR/FRR. |
 | Object detection | mAP@0.5, mAP@0.5:0.95, per-class AP, and inference latency. |
 | Segmentation | IoU (per class + mean), Dice, pixel accuracy, and boundary quality notes. |

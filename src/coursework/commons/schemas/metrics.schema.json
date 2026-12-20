@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coursework.local/schemas/metrics.schema.json",
+  "title": "Coursework Evaluation Metrics",
+  "description": "Task-level metrics for one evaluation. Absent values are null, never fabricated zeros.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "protocol_id", "task", "status", "sample_count", "metrics"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "task": { "type": "string", "enum": ["segmentation", "depth_metric", "depth_relative", "fusion"] },
+    "status": { "type": "string", "enum": ["NOT_RUN", "SUCCESS", "FAILED", "BLOCKED"] },
+    "sample_count": { "type": "integer", "minimum": 0 },
+    "valid_pixel_count": { "type": ["integer", "null"], "minimum": 0 },
+    "ignored_pixel_count": { "type": ["integer", "null"], "minimum": 0 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": ["number", "null"] },
+      "properties": {
+        "mIoU": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "pixel_accuracy": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "mean_pixel_accuracy": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "AbsRel": { "type": ["number", "null"], "minimum": 0 },
+        "RMSE": { "type": ["number", "null"], "minimum": 0 },
+        "delta1": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "SILog": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "per_class": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["class_id", "class_name", "iou"],
+        "properties": {
+          "class_id": { "type": "integer", "minimum": 0, "maximum": 18 },
+          "class_name": { "type": "string" },
+          "iou": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "latency_ms": {
+      "type": ["object", "null"],
+      "properties": {
+        "median": { "type": "number", "minimum": 0 },
+        "p95": { "type": "number", "minimum": 0 }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

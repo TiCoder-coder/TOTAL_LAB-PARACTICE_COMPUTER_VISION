@@ -1,0 +1,71 @@
+# Training strategies and experimental parameters.
+#
+# owner_decision: CONFIRM 06 (strategies) and CONFIRM 09 (hardware budget).
+# Hyperparameters (lr, batch, epochs) are intentionally absent until a pilot
+# and the hardware budget are approved. Required keys fail validation when a
+# stage is executed.
+owner_decision: CONFIRM 06, CONFIRM 09
+decision_status: pending
+
+strategies:
+  - EXP-A
+  - EXP-B
+  - EXP-C
+  - EXP-D
+  - EXP-E
+
+experiments:
+  seg_unet_r34_exp_b:
+    task: segmentation
+    model_id: seg_unet_r34
+    strategy: EXP-B
+    status: proposed
+  seg_unet_r34_exp_c:
+    task: segmentation
+    model_id: seg_unet_r34
+    strategy: EXP-C
+    status: proposed
+  seg_unet_r34_exp_d:
+    task: segmentation
+    model_id: seg_unet_r34
+    strategy: EXP-D
+    status: proposed
+  seg_deeplabv3plus_r34_exp_b:
+    task: segmentation
+    model_id: seg_deeplabv3plus_r34
+    strategy: EXP-B
+    status: proposed
+  seg_segformer_b0_exp_b:
+    task: segmentation
+    model_id: seg_segformer_b0
+    strategy: EXP-B
+    status: proposed
+  depth_dav2_metric_vkitti_small_exp_b:
+    task: depth
+    model_id: depth_dav2_metric_vkitti_small
+    strategy: EXP-B
+    status: proposed
+  depth_dav2_relative_small_exp_a:
+    task: depth
+    model_id: depth_dav2_relative_small
+    strategy: EXP-A
+    status: proposed
+
+training_seeds:
+  - 42
+  - 43
+  - 44
+
+selection_metric:
+  segmentation: validation_mIoU_max
+  depth_metric: validation_AbsRel_min
+  depth_relative: validation_aligned_AbsRel_min
+
+# Unset until approved: optimizer, learning_rate, batch_size, epochs, scheduler.
+optimizer: unset
+learning_rate: unset
+batch_size: unset
+epochs: unset
+scheduler: unset
+early_stopping_patience: unset
+mixed_precision: unset

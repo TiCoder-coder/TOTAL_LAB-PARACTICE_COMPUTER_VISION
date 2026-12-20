@@ -1,0 +1,36 @@
+# Evaluation protocols.
+#
+# owner_decision: CONFIRM 08 (metric depth primary; custom max-depth protocol).
+owner_decision: CONFIRM 08
+decision_status: pending
+
+ignore_label: 255
+max_gt_depth_m: 80.0
+metric_scale_alignment: false
+final_test_requires_approval: true
+
+segmentation:
+  primary_metric: mIoU
+  confusion_matrix: global
+  absent_class_policy: exclude_from_mean_and_report
+  aggregation: global_accumulator
+
+depth_metric:
+  primary_metric: AbsRel
+  metrics: [AbsRel, SqRel, RMSE, RMSE_log, delta1, delta2, delta3, SILog]
+  native_grid: true
+  extra_crop: false
+  invalid_prediction_policy: fail_evaluation
+
+depth_relative:
+  alignment: per_image_affine_inverse
+  ordinal_evaluation: true
+  report_as: aligned_diagnostic
+
+latency:
+  batch_size: 1
+  warmup_runs: 5
+  measured_runs: 20
+
+# This custom protocol is not an official benchmark result.
+official_benchmark: false

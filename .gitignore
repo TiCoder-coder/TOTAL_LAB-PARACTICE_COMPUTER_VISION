@@ -42,6 +42,7 @@ venv.bak/
 # Dung lượng lớn, nhãn raw và dữ liệu thử nghiệm
 raw_data/
 temp/
+src/coursework/data/
 *.rar
 *.zip
 *.tar
