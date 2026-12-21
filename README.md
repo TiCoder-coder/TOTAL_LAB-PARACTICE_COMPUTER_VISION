@@ -241,7 +241,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
     <tr><td>Lab 1 · notebook</td><td><code>notebook_lab1.ipynb</code></td><td>18/18 code cells · 0 lỗi · 11 hình · 13 bảng HTML</td></tr>
     <tr><td>Lab 1 · test</td><td>pytest 4 thư mục <code>__tests__</code></td><td><strong>78 passed</strong></td></tr>
     <tr><td>Lab 2–4</td><td>Khung thư mục</td><td>README + <code>.gitkeep</code> chờ triển khai</td></tr>
-    <tr><td>Coursework</td><td>Traffic scene understanding (segmentation + depth)</td><td>WP02: Bronze KITTI + protected 80:20 split; Cityscapes pending owner download</td></tr>
+    <tr><td>Coursework</td><td>Traffic scene understanding (segmentation + depth)</td><td>Bronze và protected split đã có; EDA train-only Cityscapes và KITTI đã chạy. Xem <a href="src/coursework/README.md">README coursework</a>.</td></tr>
   </tbody>
 </table>
 
@@ -253,6 +253,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
   <li>✅ <strong>Lab 1 hoàn thành và xác minh:</strong> 78/78 test pytest đạt; notebook chạy sạch từ kernel mới.</li>
   <li>✅ <strong>Kiến trúc đồng nhất:</strong> 4 lab dùng chung một khung package, dễ mở rộng.</li>
   <li>✅ <strong>Dữ liệu toàn vẹn:</strong> ảnh nguồn Lab 1 không đổi (SHA-256 giữ nguyên); output tách khỏi mã nguồn.</li>
+  <li>✅ <strong>Coursework EDA:</strong> Cityscapes official train 2.975 cặp, hai notebook ảnh/nhãn; KITTI coursework train 7.976 cặp, một notebook depth. Xem <a href="src/coursework/artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/report.html">report Cityscapes</a> và <a href="src/coursework/artifacts/data_reports/kitti/kitti-coursework-train-full53-v1-20261221/report.html">report KITTI</a> trên máy có artifacts.</li>
   <li>✅ <strong>Governance đầy đủ:</strong> rules + templates cho agent trong <code>.agents</code>, tài liệu quy trình trong <code>docs/rule_for_human&amp;AI</code>.</li>
   <li>✅ <strong>Môi trường tái lập:</strong> <code>venv</code> Python 3.10.11, OpenCV 5.1.0, Pillow 12.3.0, NumPy 2.2.6, Matplotlib 3.10.9.</li>
 </ul>
@@ -263,7 +264,7 @@ python3 -m pytest -q --import-mode=importlib lab_1/config/__tests__ lab_1/src/__
 
 <ul>
   <li>🧩 Lab 2–4, <code>presentation</code>, <code>libs/shared</code> mới có khung thư mục (README + <code>.gitkeep</code>), chưa có mã triển khai.</li>
-  <li>🎓 <code>coursework</code> đang ở giai đoạn WP02: đã có dữ liệu Bronze (KITTI) và split 80:20 được cô lập; Cityscapes chờ tải qua portal chính thức; chưa có EDA, preprocessing hay training.</li>
+  <li>🎓 <code>coursework</code> đã hoàn tất EDA mô tả trên train của cả Cityscapes và KITTI; preprocessing, processing, huấn luyện mô hình thực và đánh giá test chưa chạy. EDA Cityscapes official train có 893 mẫu được gán coursework test, nên thống kê mô tả này không dùng để fit hoặc tuning mô hình coursework. Artifacts nằm ngoài Git và phải chia sẻ riêng.</li>
   <li>📦 <code>libs/shared</code> chưa có module dùng chung thực tế.</li>
   <li>🐍 Chỉ mới xác minh trên macOS (darwin) với Python 3.10.11; chưa kiểm trên Linux/Windows.</li>
   <li>💾 Một số codec ảnh thiếu bộ ghi trong môi trường (<code>.heic</code>, <code>.heif</code>, <code>.jxl</code>, <code>.exr</code>) → ghi nhận SKIP thay vì đạt.</li>

@@ -121,12 +121,19 @@ class NotebookSession:
             raise ApprovalRequiredError("data pipeline is not wired in this session")
         return self._data.audit(dataset_id, bronze_ref, execute=execute)
 
-    def eda(self, audit_ref: ArtifactRef, *, scope: str = "inventory", split_ref: ArtifactRef | None = None) -> StageResult:
-        """Summarize inventory or training metadata (deferred to WP03)."""
-
+    def eda(self, audit_ref: ArtifactRef | None = None, *, scope: str = "inventory",
+            split_ref: ArtifactRef | None = None, dataset_id: str = "cityscapes",
+            run_id: str | None = None, execute: bool = False) -> StageResult:
+        self._guard_execution(execute)
         if self._data is None:
             raise ApprovalRequiredError("data pipeline is not wired in this session")
-        return self._data.eda(audit_ref, scope=scope, split_ref=split_ref)
+        return self._data.eda(audit_ref, scope=scope, split_ref=split_ref, dataset_id=dataset_id,
+                              run_id=run_id, execute=execute, approval_id=self._approval_id)
+
+    def eda_report(self, run_id: str) -> dict[str, object]:
+        if self._data is None:
+            raise ApprovalRequiredError("data pipeline is not wired in this session")
+        return self._data.eda_report(run_id)
 
     def split(self, audit_ref: ArtifactRef | None, split_config: dict[str, object], *, execute: bool = False) -> StageResult:
         """Generate and freeze the protected split."""

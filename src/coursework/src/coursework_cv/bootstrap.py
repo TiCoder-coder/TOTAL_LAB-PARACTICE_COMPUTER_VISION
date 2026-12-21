@@ -19,6 +19,9 @@ from .application.scene_pipeline import ScenePipeline
 from .domain.errors import ApprovalRequiredError, ConfigError
 from .domain.policies import ExecutionMode
 from .infrastructure.datasets.pipeline import BronzePipeline
+from .infrastructure.eda.cityscapes.adapter import CityscapesEDA
+from .infrastructure.eda.kitti.adapter import KittiEDA
+from .infrastructure.eda.router import EDARouter
 from .infrastructure.settings import Settings, load_settings
 from .infrastructure.storage.paths import PathResolver
 from .infrastructure.storage.run_store import FileSystemRunStore
@@ -80,7 +83,7 @@ def build_session(
         settings,
         execution_mode=mode,
         approval_id=approval_id,
-        data_pipeline=DataPipeline(bronze_backend),
+        data_pipeline=DataPipeline(bronze_backend, EDARouter(CityscapesEDA(settings.root), KittiEDA(settings.root))),
         experiment_pipeline=experiment_pipeline,
         evaluation_pipeline=EvaluationPipeline(),
         scene_pipeline=ScenePipeline(),

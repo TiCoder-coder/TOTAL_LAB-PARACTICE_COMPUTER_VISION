@@ -1,0 +1,13 @@
+schema_version: 1
+dataset_id: cityscapes
+scope: official_train
+image_root: data/bronze/cityscapes/raw/leftImg8bit/train
+annotation_root: data/bronze/cityscapes/raw/gtFine/train
+output_root: artifacts/data_reports/cityscapes
+expected_width: 2048
+expected_height: 1024
+example_count: 6
+rare_class_rank_count: 4
+display_width: 640
+overlay_alpha: 0.45
+mapping_source: https://github.com/mcordts/cityscapesScripts/blob/9f0aa8d3fa937c42bd5f21e0180a6546f077539f/cityscapesscripts/helpers/labels.py

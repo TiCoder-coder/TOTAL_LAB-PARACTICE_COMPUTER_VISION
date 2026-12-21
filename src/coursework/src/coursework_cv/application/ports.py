@@ -12,6 +12,13 @@ from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from ..domain.contracts import ArtifactRef, SampleRecord, SplitAssignment, StageResult
+from ..domain.eda import EDARequest
+
+
+class OfficialTrainEDA(Protocol):
+    def run(self, request: EDARequest, *, execute: bool = False, approval_id: str | None = None) -> dict[str, object]: ...
+
+    def read_report(self, run_id: str) -> dict[str, object]: ...
 
 
 @runtime_checkable

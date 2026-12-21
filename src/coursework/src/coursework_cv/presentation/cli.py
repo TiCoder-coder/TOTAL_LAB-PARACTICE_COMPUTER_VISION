@@ -24,7 +24,6 @@ EXIT_BLOCKED = 4
 EXIT_USAGE = 5
 
 FUTURE_COMMANDS = {
-    "eda": "WP03",
     "silver": "WP05",
     "gold": "WP06",
     "prepare": "WP08",
@@ -51,6 +50,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
     subparsers.add_parser("status", help="Show configuration and stage readiness.")
     subparsers.add_parser("config", help="Validate and print the effective configuration digest.")
+
+    eda = subparsers.add_parser("eda", help="Descriptive EDA on the approved train scope.")
+    eda.add_argument("--dataset", default="cityscapes", choices=["cityscapes", "kitti"])
+    eda.add_argument("--scope", default=None, choices=["official_train", "coursework_train"])
+    eda.add_argument("--run-id", default=None)
+    eda.add_argument("--execute", action="store_true")
+    eda.add_argument("--approval", dest="command_approval", default=None)
 
     device = subparsers.add_parser("device", help="Inspect the requested compute backend.")
     device.add_argument("--device", default="auto", choices=["auto", "mps", "cuda", "cpu"])
@@ -290,6 +296,21 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command in TRAINING_COMMANDS:
         return _run_training(session, args, execution_enabled=bool(args.execute and args.approval))
+
+    if args.command == "eda":
+        approval = args.command_approval or args.approval
+        try:
+            if args.execute and approval:
+                session = build_session(args.root, config_dir=args.config_dir,
+                                        execution_mode=ExecutionMode.APPROVED, approval_id=approval)
+            scope = args.scope or ("coursework_train" if args.dataset == "kitti" else "official_train")
+            result = session.eda(scope=scope, dataset_id=args.dataset, run_id=args.run_id, execute=args.execute)
+            print(json.dumps({"status": result.status.value, "run_id": result.run_id,
+                              "outputs": [ref.relative_path for ref in result.output_refs]}, indent=2))
+            return EXIT_OK
+        except CourseworkError as exc:
+            print(f"BLOCKED: {exc.message}")
+            return EXIT_BLOCKED
 
     work_package = FUTURE_COMMANDS[args.command]
     try:

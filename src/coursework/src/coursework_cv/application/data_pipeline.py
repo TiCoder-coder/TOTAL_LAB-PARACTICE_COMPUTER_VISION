@@ -13,8 +13,10 @@ from __future__ import annotations
 from typing import Protocol
 
 from ..domain.contracts import ArtifactRef, StageResult
+from ..domain.eda import EDARequest
 from ..domain.errors import NotImplementedError_
 from ..domain.policies import Stage, StageStatus
+from .ports import OfficialTrainEDA
 
 
 class BronzeBackend(Protocol):
@@ -44,8 +46,9 @@ class DataPipeline:
 
     stage = Stage.ACQUIRE
 
-    def __init__(self, backend: BronzeBackend | None = None) -> None:
+    def __init__(self, backend: BronzeBackend | None = None, eda_backend: OfficialTrainEDA | None = None) -> None:
         self._backend = backend
+        self._eda_backend = eda_backend
 
     def _require_backend(self) -> BronzeBackend:
         if self._backend is None:
@@ -87,10 +90,25 @@ class DataPipeline:
         self._require_backend().audit(dataset_id)
         return StageResult(status=StageStatus.SUCCESS, stage=Stage.AUDIT, run_id=f"audit-{dataset_id}")
 
-    def eda(self, audit_ref: ArtifactRef, *, scope: str = "inventory", split_ref: ArtifactRef | None = None) -> StageResult:
-        """Summarize inventory or training-only metadata (deferred to WP03)."""
+    def eda(self, audit_ref: ArtifactRef | None = None, *, scope: str = "inventory",
+            split_ref: ArtifactRef | None = None, dataset_id: str = "cityscapes",
+            run_id: str | None = None, execute: bool = False, approval_id: str | None = None) -> StageResult:
+        if self._eda_backend is None:
+            raise NotImplementedError_("eda backend", "WP03")
+        request = EDARequest(dataset_id, scope, run_id)
+        report = self._eda_backend.run(request, execute=execute, approval_id=approval_id)
+        refs = ()
+        if execute:
+            refs = (ArtifactRef("eda", str(report["run_id"]), "1.0.0",
+                                str(report["relative_path"]), str(report["sha256"])),)
+        return StageResult(status=StageStatus.SUCCESS if execute else StageStatus.NOT_RUN,
+                           stage=Stage.EDA, run_id=str(report.get("run_id", run_id or "eda-preview")),
+                           output_refs=refs, warnings=(f"{dataset_id}/{scope} descriptive EDA",))
 
-        raise NotImplementedError_("eda", "WP03")
+    def eda_report(self, run_id: str) -> dict[str, object]:
+        if self._eda_backend is None:
+            raise NotImplementedError_("eda report", "WP03")
+        return self._eda_backend.read_report(run_id)
 
     def split(self, audit_ref: ArtifactRef | None, split_config: dict[str, object] | None, *, execute: bool = False) -> StageResult:
         """Create the frozen group-aware split."""

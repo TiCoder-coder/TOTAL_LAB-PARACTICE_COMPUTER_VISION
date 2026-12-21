@@ -1,12 +1,22 @@
 # Coursework — Traffic Scene Understanding
 
+- **Motivation/Background**: Coordinate the coursework data pipeline, analysis and training infrastructure.
+- **Purpose**: Describe the implemented features, setup, execution and verified results.
+- **Overview Pipeline**: Bronze audit/split → EDA → Silver/Gold → training → evaluation.
+- **Detailed Plan**: Overview; architecture; setup; CLI; results; limitations; troubleshooting.
+- **References**: [Cityscapes EDA V2 plan](../../docs/plan/plan_before_process/coursework/eda/cityscapes/plan_cityscapes_eda_v2_advanced_gtfine.md), [execution log](../../docs/save_log_agents/coursework/14_cityscapes_advanced_execution_20261221.md), [notebook guide](notebook/eda/cityscapes/README.md).
+- **Created**: 2026-12-21T17:41:21+07:00
+- **Last Updated**: 2026-12-21T20:52:00+07:00
+
+---
+
 **English:** Traffic Scene Understanding via Semantic Segmentation and Monocular Depth Estimation
 **Vietnamese:** Hiểu ngữ cảnh giao thông thông qua phân đoạn ngữ nghĩa và ước lượng độ sâu đơn mắt.
 
 Methodology: **CRISP-DM** · **Clean Architecture** · **Medallion (Bronze–Silver–Gold)** · PyTorch training on terminal/GPU.
 
 > **Current state:** WP00–WP02 implemented and tested (architecture foundation, bronze acquisition, integrity audit, protected 80:20 Train/Test split). Training lifecycle infrastructure (device management, shared trainer, full checkpoints, resume, retraining, lineage) is implemented and verified with **synthetic** models only.
-> No EDA, preprocessing, processing, real model training, retraining or final-test evaluation has run.
+> Cityscapes EDA was executed on 2,975 official-train pairs; KITTI EDA was executed on 7,976 coursework-train pairs. Their notebooks and input integrity were verified. Preprocessing, processing, real model training and final-test evaluation have not run.
 > Owner decisions CONFIRM 01 and CONFIRM 03 are approved; the remaining decisions are pending.
 
 ---
@@ -150,7 +160,7 @@ src/coursework/
         │   ├── models/          # registry
         │   ├── training/        # device, trainer, losses, strategies, optimizers, checkpoints,
         │   │                    # resume, retraining, metrics_logger, callbacks, synthetic
-        │   ├── eda/             # placeholder (WP03)
+        │   ├── eda/             # Cityscapes and KITTI EDA implemented
         │   ├── preprocessing/   # placeholder (WP05, Silver)
         │   ├── processing/      # placeholder (WP06, Gold)
         │   ├── evaluation/      # placeholder (WP10)
@@ -303,9 +313,32 @@ CLI state:
 | `status`, `config`, `device`, `status-run`, `checkpoints`, `compare` | Implemented (read-only) |
 | `acquire`, `extract`, `inventory`, `audit`, `split`, `verify-split` | Implemented (approval gated) |
 | `train`, `retrain` | Implemented (preview by default; `--execute --approval` to run) |
-| `eda`, `silver`, `gold`, `prepare`, `lock`, `evaluate`, `demo`, `report` | Registered; exit code 3 (NOT_IMPLEMENTED) with the owning work package |
+| `eda` | Cityscapes `official_train` and KITTI `coursework_train` implemented; preview by default; execution approval gated |
+| `silver`, `gold`, `prepare`, `lock`, `evaluate`, `demo`, `report` | Registered; exit code 3 (NOT_IMPLEMENTED) with the owning work package |
 
 Exit codes: `0` ok · `2` configuration error · `3` not implemented · `4` blocked / approval required · `5` usage.
+
+Cityscapes EDA, from the coursework root with the environment active:
+
+```bash
+python -m coursework_cv --root . eda --dataset cityscapes --scope official_train
+# Choose a new run ID for each execution; V1, V2 and brightness V3 already exist.
+python -m coursework_cv --root . eda --dataset cityscapes --scope official_train --run-id cityscapes-official-train-advanced-next --execute --approval cityscapes-brightness-plan-v3-vien
+python scripts/execute_cityscapes_eda_notebooks.py --root . --run-id cityscapes-official-train-advanced-next
+```
+
+Read the [two-notebook guide](notebook/eda/cityscapes/README.md), [brightness V3 report](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/report.html), [advanced V2 report](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v2-20261221/report.html), or [V1 report](artifacts/data_reports/cityscapes/cityscapes-official-train-v1-20261221/report.html). The official-train scope includes 893 coursework-test assignments; these descriptive runs do not supply fitting/tuning statistics for coursework training.
+
+KITTI EDA reads the frozen train manifest and resolves RGB/depth from raw; it does not scan all raw images into the analysis:
+
+```bash
+python -m coursework_cv --root . eda --dataset kitti --scope coursework_train
+# Use a fresh run ID for a new execution; V1–V3 and full53-v1 already exist locally.
+python -m coursework_cv --root . eda --dataset kitti --scope coursework_train --run-id kitti-coursework-train-full53-next --execute --approval kitti-full53-plan-v2-vien
+python scripts/execute_kitti_eda_notebook.py --root . --run-id kitti-coursework-train-full53-next
+```
+
+See the [KITTI notebook guide](notebook/eda/kitti/README.md), [completed §5.3 report](artifacts/data_reports/kitti/kitti-coursework-train-full53-v1-20261221/report.html), and [V3 report](artifacts/data_reports/kitti/kitti-coursework-train-v3-20261221/report.html).
 
 ### 6.4 Test
 
@@ -382,6 +415,12 @@ No real model results exist yet. Nothing below is a benchmark claim.
 | Data pipeline (acquire → inventory → audit → split → verify) | VERIFIED on pruned datasets | `verify-split` passes for the frozen manifests |
 | KITTI working subset | ~9,970 samples (41 drives) after size optimization | split manifests, 80:20 |
 | Cityscapes working subset | 4,500 samples (3,607 train / 893 test) | split manifests, 80:20 |
+| Cityscapes official-train EDA V2 | SUCCESS: 2,975 pairs, 18 cities; 56,525 class × image rows, 342 class × city rows | [Report](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v2-20261221/report.html), [execution log](../../docs/save_log_agents/coursework/14_cityscapes_advanced_execution_20261221.md) |
+| Cityscapes EDA V2 validation | 167 scoped tests passed (including notebook smoke); 18/18 notebook code cells; 14,878 input files unchanged | [Integrity](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v2-20261221/integrity_report.json), [notebook execution](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v2-20261221/notebook_execution.json) |
+| Cityscapes official-train EDA V3 brightness examples | SUCCESS: 2,975 pairs; three RGB examples at lowest / median / highest mean luminance | [Gallery](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/leftimg8bit/brightness_examples.html), [report](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/report.html) |
+| Cityscapes EDA V3 notebook and integrity | 19/19 notebook code cells; 14,878 input files unchanged | [Notebook execution](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/notebook_execution.json), [integrity](artifacts/data_reports/cityscapes/cityscapes-official-train-advanced-v3-20261221/integrity_report.json) |
+| KITTI coursework-train EDA §5.3 | SUCCESS: 7,976 pairs, 28 drives, 15.6549% native valid depth; 581,161,453 pixels at 0–80 m | [Report](artifacts/data_reports/kitti/kitti-coursework-train-full53-v1-20261221/report.html), [integrity](artifacts/data_reports/kitti/kitti-coursework-train-full53-v1-20261221/integrity_report.json) |
+| KITTI §5.3 validation | 15,957 input files unchanged; 32×16 spatial counts reconcile with per-image totals | [Notebook execution](artifacts/data_reports/kitti/kitti-coursework-train-full53-v1-20261221/notebook_execution.json), [execution log](../../docs/save_log_agents/coursework/12_kitti_eda_full53_execution_20261221.md) |
 | Semantic segmentation metrics (mIoU, …) | NOT_RUN | no trained model |
 | Depth metrics (AbsRel, RMSE, SILog, δ) | NOT_RUN | no trained model |
 | Training infrastructure | VERIFIED (synthetic only) | 213 tests in `src/__tests__`, 27 in the other scopes |
@@ -395,7 +434,8 @@ No real model results exist yet. Nothing below is a benchmark claim.
 
 ## 9. Limitations
 
-- No real dataset EDA, preprocessing, processing or model training has been executed.
+- KITTI EDA is descriptive on coursework train; preprocessing, processing and real model training have not been executed.
+- Cityscapes descriptive EDA covers official train, including 893 coursework-test assignments. Preserve this observed-holdout lineage; do not reuse its statistics automatically for training/tuning. Local reports and executed notebook copies are gitignored artifacts and must be shared separately.
 - Real model adapters (SMP, transformers, MiDaS, Depth-Anything) are not wired; only a synthetic MLP exists for infrastructure verification.
 - Checkpoint revisions and hashes of pretrained models remain `unverified` until WP07.
 - Resume is epoch-boundary only; exact mid-epoch resume (batch position, worker/sampler state) is not implemented.
@@ -404,7 +444,7 @@ No real model results exist yet. Nothing below is a benchmark claim.
 - The project virtualenv may not include PyTorch; install the `ml` extra or use an interpreter that has it. PyTorch is a hard requirement to run training.
 - Lock files are not resolved yet; dependency pins await owner approval.
 - Cityscapes official download requires an owner account; the shared Drive copy avoids it.
-- Near-duplicate detection beyond exact duplicates is not implemented.
+- KITTI pHash near-duplicate diagnostic covers train images only and flags candidates for review; it cannot establish absence of similar test images.
 - Only manual, CLI-triggered retraining exists; no scheduled or automatic retraining.
 
 ---
@@ -412,7 +452,7 @@ No real model results exist yet. Nothing below is a benchmark claim.
 ## 10. Future improvements
 
 - Implement Silver/Gold adapters (`infrastructure/preprocessing`, `infrastructure/processing`) and wire `DataPipeline`.
-- Implement EDA adapters under `infrastructure/eda` and expose them read-only in notebooks.
+- Review the KITTI near-duplicate candidates and per-drive coverage differences before deciding whether any downstream filtering is warranted.
 - Wire real model adapters and the model registry into the trainer (WP07/WP09).
 - Add task metrics (mIoU, per-class IoU, AbsRel, SILog, δ) to the metrics logger.
 - Add TensorBoard event logging and HTML training reports.

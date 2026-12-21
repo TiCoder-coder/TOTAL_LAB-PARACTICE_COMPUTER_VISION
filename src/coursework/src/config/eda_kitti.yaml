@@ -1,0 +1,17 @@
+schema_version: 1
+dataset_id: kitti
+scope: coursework_train
+manifest: data/bronze/kitti/splits/train/manifest.csv
+test_manifest: data/bronze/kitti/splits/test/manifest.csv
+raw_root: data/bronze/kitti/raw
+output_root: artifacts/data_reports/kitti
+camera: image_02
+depth_decode_divisor: 256
+valid_depth_rule: gt_zero
+histogram_bin_meters: 1
+example_count: 6
+display_width: 640
+coverage_grid_width: 32
+coverage_grid_height: 16
+diagnostic_max_depth_m: 80
+phash_distance_threshold: 4

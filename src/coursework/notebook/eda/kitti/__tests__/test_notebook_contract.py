@@ -8,7 +8,7 @@ import pytest
 
 nbformat = pytest.importorskip("nbformat")
 
-NOTEBOOK = Path(__file__).resolve().parents[1] / "notebook_coursework.ipynb"
+NOTEBOOK = Path(__file__).resolve().parents[1] / "eda_kitti_dataset.ipynb"
 
 HEAVY_CALLS = ("train(", "acquire(", "final_test(", "analyze_scene(", "execute=True")
 
