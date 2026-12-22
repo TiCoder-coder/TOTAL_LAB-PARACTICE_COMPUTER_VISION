@@ -127,6 +127,11 @@ def test_kitti_train_only_depth_contract(fixture_root: Path) -> None:
     assert report["integrity"]["passed"]
     assert report["summary"]["scope"] == "coursework_train"
     assert result["full_5_3"] is True
+    split_integrity = (fixture_root / "artifacts/data_reports/kitti/fixture-kitti/split_integrity.json").read_text()
+    source_split_metadata = (fixture_root / "artifacts/data_reports/kitti/fixture-kitti/source_split_metadata.json").read_text()
+    assert '"validation_created_by_eda": false' in split_integrity
+    assert "not a coursework validation split" in source_split_metadata
+    assert not (fixture_root / "artifacts/data_reports/kitti/fixture-kitti/validation_manifest.csv").exists()
     assert result["within_80m_pixels"] == 4
     assert result["above_80m_pixels"] == 0
     assert result["camera_calibrations"] == 1

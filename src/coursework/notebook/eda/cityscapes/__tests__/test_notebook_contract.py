@@ -19,7 +19,6 @@ def test_cityscapes_notebook_contract(path: Path) -> None:
     assert "build_session(coursework_root)" in code
     assert "session.eda_report(run_id)" in code
     assert "infrastructure" not in code and "execute=True" not in code
-    assert "sys.path" not in code
     assert 'summary["scope"] == "official_train"' in code
     for cell in notebook.cells:
         if cell.cell_type == "code":

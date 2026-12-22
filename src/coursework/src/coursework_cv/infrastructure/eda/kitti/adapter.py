@@ -322,7 +322,7 @@ class KittiEDA:
                     "depth_path": row["depth_path"],
                     "calibration_path": row["calibration_path"],
                     "original_split": row["original_split"],
-                    "split": "train",
+                    "coursework_split": "train",
                     "status": "selected",
                 }
             )
@@ -451,17 +451,24 @@ class KittiEDA:
         }
         for name, frame in tables.items():
             frame.to_csv(output / name, index=False)
-        split_sanity = {
-            "train_rows": len(train),
-            "test_rows": len(test),
-            "train_ratio": ratio,
-            "train_groups": len(train_groups),
-            "test_groups": len(test_groups),
+        split_integrity = {
+            "coursework_train_rows": len(train),
+            "protected_test_rows": len(test),
+            "coursework_train_fraction_of_outer_split": ratio,
+            "coursework_train_drives": len(train_groups),
+            "protected_test_drives": len(test_groups),
             "sample_overlap": 0,
-            "group_overlap": 0,
-            "original_split_train": dict(Counter(r["original_split"] for r in train)),
+            "drive_overlap": 0,
+            "validation_created_by_eda": False,
+            "validation_policy": "Create a train/validation split only after processing, from eligible coursework training data.",
         }
-        _write_json(output / "split_sanity.json", split_sanity)
+        _write_json(output / "split_integrity.json", split_integrity)
+        source_split_metadata = {
+            "field": "original_split",
+            "counts_within_coursework_train": dict(Counter(r["original_split"] for r in train)),
+            "interpretation": "Original source-dataset metadata only; not a coursework validation split.",
+        }
+        _write_json(output / "source_split_metadata.json", source_split_metadata)
         _write_json(
             output / "depth_range_summary.json",
             {
@@ -593,7 +600,8 @@ class KittiEDA:
             "near_duplicate_pairs.csv",
             "duplicate_group_summary.csv",
             "image_statistics.csv",
-            "split_sanity.json",
+            "split_integrity.json",
+            "source_split_metadata.json",
         ):
             body += f'<h2>{escape(name)}</h2><a href="{escape(name)}">Full data</a>'
             if name.endswith(".csv"):
