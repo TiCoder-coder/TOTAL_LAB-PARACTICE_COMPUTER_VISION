@@ -5,49 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cityscapes leftImg8bit/train — Kế hoạch Tổng quan Tiền xử lý (Bronze → Silver)</title>
   <style>
-    :root{--navy:#0f2742;--navy2:#163b60;--ink:#1b2b3d;--muted:#51667d;--line:#d7e2ec;--paper:#f4f7fa;--white:#fff;--blue:#12628f;--teal:#0f766e;--tealbg:#e7f6f2;--amber:#9a5b08;--amberbg:#fdf4e3;--red:#a62626;--redbg:#fdecec;--sidebar:285px}
+    :root{--navy:#0b1e34;--navy2:#133355;--ink:#0f172a;--muted:#334155;--line:#cbd5e1;--paper:#f1f5f9;--white:#fff;--blue:#0c527a;--teal:#0b5d56;--tealbg:#d9f3ec;--amber:#7c4704;--amberbg:#fef0d6;--red:#8f1d1d;--redbg:#fde2e2;--sidebar:285px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
     body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
     a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
-    code{background:#eaf0f6;padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-    pre{background:#13263c;color:#e8f1fa;padding:14px 16px;border-radius:8px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
-    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#dce9f5;overflow-y:auto;padding:18px 14px 60px;z-index:20;border-right:1px solid #0a1c30}
+    code{background:#dde7f2;color:#0b1e34;border:1px solid #c3d3e4;padding:1px 6px;border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+    pre{background:#0f2033;color:#f1f5f9;padding:14px 16px;border-radius:8px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#e2edf8;overflow-y:auto;padding:18px 14px 60px;z-index:20;border-right:1px solid #0a1c30}
     .sidebar h1{font-size:16px;line-height:1.35;margin:0 0 2px;color:#fff}
-    .sidebar .sub{font-size:11.5px;color:#9fb8d0;margin-bottom:12px}
-    .tocsearch{width:100%;padding:7px 9px;border-radius:6px;border:1px solid #355575;background:#0b2036;color:#fff;font-size:12.5px;margin-bottom:10px}
-    .tocgroup{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#82a2c2;margin:12px 0 4px}
-    .sidebar a{display:block;color:#cfe1f2;padding:4px 7px;border-radius:5px;font-size:12.5px;line-height:1.4;margin:1px 0}
+    .sidebar .sub{font-size:11.5px;color:#b6cbe0;margin-bottom:12px}
+    .tocsearch{width:100%;padding:7px 9px;border-radius:6px;border:1px solid #486b8f;background:#081626;color:#fff;font-size:12.5px;margin-bottom:10px}
+    .tocgroup{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#9ab6d4;margin:12px 0 4px}
+    .sidebar a{display:block;color:#e2edf8;padding:4px 7px;border-radius:5px;font-size:12.5px;line-height:1.4;margin:1px 0}
     .sidebar a:hover,.sidebar a.active{background:#1c4269;color:#fff;text-decoration:none}
     .sidebar a.hide{display:none}
     .main{margin-left:var(--sidebar);padding:0 34px 80px;max-width:calc(100% - var(--sidebar))}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(244,247,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
-    .pill-amber{background:var(--amberbg);color:var(--amber);border:1px solid #f0d7a3}
-    .pill-teal{background:var(--tealbg);color:var(--teal);border:1px solid #b5e3d8}
-    .pill-red{background:var(--redbg);color:var(--red);border:1px solid #f3b8b8}
-    .pill-navy{background:#e5edf6;color:var(--navy);border:1px solid #c3d5e8}
-    .hero{background:linear-gradient(120deg,#0f2742,#163b60 72%,#0f766e);color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:24px;box-shadow:0 8px 24px rgba(15,39,66,.12)}
-    .hero h1{margin:6px 0 8px;font-size:25px;line-height:1.25}
-    .hero p{margin:0;color:#d8e7f5;max-width:920px}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(241,245,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .pill-amber{background:var(--amberbg);color:#78350f;border:1px solid #e6b86a}
+    .pill-teal{background:var(--tealbg);color:#064e3b;border:1px solid #7cd1bd}
+    .pill-red{background:var(--redbg);color:#7f1d1d;border:1px solid #eba1a1}
+    .pill-navy{background:#dbe7f4;color:#0b1e34;border:1px solid #9eb8d4}
+    .hero{background:linear-gradient(120deg,#0b1e34,#123354 72%,#0b5d56);color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:24px;box-shadow:0 8px 24px rgba(15,39,66,.16)}
+    .hero h1{margin:8px 0 8px;font-size:25px;line-height:1.25;color:#fff}
+    .hero p{margin:0;color:#eef6fc;max-width:920px}
+    .hero code{background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.32)}
+    .hero .pill-teal{background:#094741;color:#ffffff;border:1px solid #5eead4}
     .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px}
-    .meta span{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
+    .meta span{background:rgba(0,0,0,.32);color:#f8fafc;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.28)}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0 24px}
     .kpi{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
     .kpi .val{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
-    .kpi .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+    .kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
     section{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:20px}
-    section h2{margin:0 0 12px;font-size:19px;color:var(--navy);border-bottom:2px solid #edf2f7;padding-bottom:8px}
+    section h2{margin:0 0 12px;font-size:19px;color:var(--navy);border-bottom:2px solid #e2e8f0;padding-bottom:8px}
     section h3{margin:16px 0 8px;font-size:15.5px;color:var(--navy2)}
     table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
-    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
-    th{background:#f0f5fa;color:var(--navy);font-weight:650}
-    tr:nth-child(even) td{background:#fafcfe}
-    .callout{border-left:4px solid var(--blue);background:#f1f7fc;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
-    .callout.warn{border-left-color:var(--amber);background:var(--amberbg)}
-    .callout.danger{border-left-color:var(--red);background:var(--redbg)}
-    .callout.ok{border-left-color:var(--teal);background:var(--tealbg)}
+    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;color:var(--ink)}
+    th{background:#e2ecf5;color:#0b1e34;font-weight:700}
+    tr:nth-child(even) td{background:#f8fafc}
+    .callout{border-left:4px solid var(--blue);background:#e8f2fa;color:#0f172a;padding:13px 15px;border-radius:0 8px 8px 0;margin:12px 0}
+    .callout.warn{border-left-color:#b45309;background:#fef3c7;color:#1e293b}
+    .callout.danger{border-left-color:#b91c1c;background:#fee2e2;color:#1e293b}
+    .callout.ok{border-left-color:#0f766e;background:#d1fae5;color:#0f172a}
     .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-    .node{background:#f0f5fa;border:1px solid #c5d6e6;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--navy)}
+    .node{background:#e6eff7;border:1px solid #9db7d0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;color:#0b1e34}
     .arrow{color:var(--muted);font-weight:700}
     @media (max-width:920px){.sidebar{position:static;width:100%;height:auto}.main{margin-left:0;max-width:100%;padding:16px}}
   </style>
@@ -65,10 +67,9 @@
     <a href="#ch04">CH04 · Phạm vi: Làm gì &amp; Không làm gì</a>
     <a href="#ch05">CH05 · Bảng chi tiết các bước (Tại sao &amp; Làm thế nào)</a>
     <a href="#ch06">CH06 · Chiến lược lưu trữ (Tránh tốn ổ cứng)</a>
-    <div class="tocgroup">3. Kết quả, Rủi ro &amp; Duyệt</div>
+    <div class="tocgroup">3. Kết quả &amp; Rủi ro</div>
     <a href="#ch07">CH07 · Đầu ra sau khi chạy xong</a>
     <a href="#ch08">CH08 · Rủi ro &amp; Cách kiểm tra đạt chuẩn</a>
-    <a href="#ch09">CH09 · Bảng câu hỏi chốt (CONFIRM 02)</a>
   </aside>
 
   <main class="main">
@@ -201,7 +202,7 @@
       <h2>CH04 · Phạm vi: Bước này LÀM GÌ và KHÔNG LÀM GÌ?</h2>
       <table>
         <thead>
-          <tr><th>Việc NÊN LÀM ở bước Silver (Tiền xử lý)</th><th>Việc KHÔNG LÀM ở bước Silver (đẩy sang Gold / Training)</th></tr>
+          <tr><th>Việc PHẢI LÀM ở bước Silver (Tiền xử lý)</th><th>Việc KHÔNG ĐƯỢC LÀM ở bước Silver (đẩy sang Gold / Training)</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -366,22 +367,6 @@
       </table>
     </section>
 
-    <section id="ch09">
-      <h2>CH09 · Bảng câu hỏi chốt với Nhóm trưởng / Owner (<code>CONFIRM 02</code>)</h2>
-      <table>
-        <thead>
-          <tr><th>Mã</th><th>Nội dung cần chốt trước khi code</th><th>Đề xuất của nhóm</th><th>Trạng thái</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>CF01</td><td>Phạm vi ảnh đưa vào Silver cho <code>leftImg8bit/train</code></td><td>Chỉ lấy đúng <strong>2.082 ảnh</strong> thuộc <code>splits/train/manifest.csv</code> (bỏ 893 ảnh Test).</td><td>Chờ duyệt</td></tr>
-          <tr><td>CF02</td><td>Cách lưu ảnh RGB ở Silver</td><td>Lưu đường dẫn tham chiếu + SHA-256 (<code>reference_bronze</code>), không copy file ảnh.</td><td>Chờ duyệt</td></tr>
-          <tr><td>CF03</td><td>Chốt cấu hình trong <code>processing.yaml</code></td><td>Giữ nguyên chính sách: không resize ở Silver, không chỉnh sửa ảnh gốc, tính thống kê chỉ trên tập Train.</td><td>Chờ duyệt</td></tr>
-        </tbody>
-      </table>
-      <div class="callout warn">
-        <strong>Điểm dừng kiểm duyệt:</strong> Hiện tại mới hoàn thành bước lập kế hoạch (Plan Overview &amp; Plan Detail). Chưa chỉnh sửa code hay tạo dữ liệu Silver. Sau khi được duyệt các mục ở CH09, nhóm sẽ tiến hành viết code và chạy kiểm thử.
-      </div>
-    </section>
   </main>
 
   <script>
