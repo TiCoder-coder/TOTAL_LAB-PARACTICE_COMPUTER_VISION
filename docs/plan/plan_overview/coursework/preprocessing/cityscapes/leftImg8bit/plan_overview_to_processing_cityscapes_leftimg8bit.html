@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cityscapes leftImg8bit/train — Kế hoạch Tổng quan Tiền xử lý (Bronze → Silver)</title>
+  <style>
+    :root{--navy:#0f2742;--navy2:#163b60;--ink:#1b2b3d;--muted:#51667d;--line:#d7e2ec;--paper:#f4f7fa;--white:#fff;--blue:#12628f;--teal:#0f766e;--tealbg:#e7f6f2;--amber:#9a5b08;--amberbg:#fdf4e3;--red:#a62626;--redbg:#fdecec;--sidebar:285px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+    a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+    code{background:#eaf0f6;padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+    pre{background:#13263c;color:#e8f1fa;padding:14px 16px;border-radius:8px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#dce9f5;overflow-y:auto;padding:18px 14px 60px;z-index:20;border-right:1px solid #0a1c30}
+    .sidebar h1{font-size:16px;line-height:1.35;margin:0 0 2px;color:#fff}
+    .sidebar .sub{font-size:11.5px;color:#9fb8d0;margin-bottom:12px}
+    .tocsearch{width:100%;padding:7px 9px;border-radius:6px;border:1px solid #355575;background:#0b2036;color:#fff;font-size:12.5px;margin-bottom:10px}
+    .tocgroup{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#82a2c2;margin:12px 0 4px}
+    .sidebar a{display:block;color:#cfe1f2;padding:4px 7px;border-radius:5px;font-size:12.5px;line-height:1.4;margin:1px 0}
+    .sidebar a:hover,.sidebar a.active{background:#1c4269;color:#fff;text-decoration:none}
+    .sidebar a.hide{display:none}
+    .main{margin-left:var(--sidebar);padding:0 34px 80px;max-width:calc(100% - var(--sidebar))}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(244,247,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .pill-amber{background:var(--amberbg);color:var(--amber);border:1px solid #f0d7a3}
+    .pill-teal{background:var(--tealbg);color:var(--teal);border:1px solid #b5e3d8}
+    .pill-red{background:var(--redbg);color:var(--red);border:1px solid #f3b8b8}
+    .pill-navy{background:#e5edf6;color:var(--navy);border:1px solid #c3d5e8}
+    .hero{background:linear-gradient(120deg,#0f2742,#163b60 72%,#0f766e);color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:24px;box-shadow:0 8px 24px rgba(15,39,66,.12)}
+    .hero h1{margin:6px 0 8px;font-size:25px;line-height:1.25}
+    .hero p{margin:0;color:#d8e7f5;max-width:920px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px}
+    .meta span{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0 24px}
+    .kpi{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+    .kpi .val{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+    .kpi .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+    section{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:20px}
+    section h2{margin:0 0 12px;font-size:19px;color:var(--navy);border-bottom:2px solid #edf2f7;padding-bottom:8px}
+    section h3{margin:16px 0 8px;font-size:15.5px;color:var(--navy2)}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+    th{background:#f0f5fa;color:var(--navy);font-weight:650}
+    tr:nth-child(even) td{background:#fafcfe}
+    .callout{border-left:4px solid var(--blue);background:#f1f7fc;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+    .callout.warn{border-left-color:var(--amber);background:var(--amberbg)}
+    .callout.danger{border-left-color:var(--red);background:var(--redbg)}
+    .callout.ok{border-left-color:var(--teal);background:var(--tealbg)}
+    .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+    .node{background:#f0f5fa;border:1px solid #c5d6e6;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--navy)}
+    .arrow{color:var(--muted);font-weight:700}
+    @media (max-width:920px){.sidebar{position:static;width:100%;height:auto}.main{margin-left:0;max-width:100%;padding:16px}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>Cityscapes leftImg8bit</h1>
+    <div class="sub">Plan Overview · Tiền xử lý (Bronze → Silver)</div>
+    <input id="tocSearch" class="tocsearch" type="search" placeholder="Tìm nhanh trong plan..." aria-label="Tìm mục" />
+    <div class="tocgroup">1. Hiểu bài toán &amp; Dữ liệu</div>
+    <a href="#ch01">CH01 · Tóm tắt dễ hiểu</a>
+    <a href="#ch02">CH02 · Dữ liệu hiện có gì? (Từ EDA)</a>
+    <a href="#ch03">CH03 · Dữ liệu đang bị vấn đề gì?</a>
+    <div class="tocgroup">2. Kế hoạch Tiền xử lý</div>
+    <a href="#ch04">CH04 · Phạm vi: Làm gì &amp; Không làm gì</a>
+    <a href="#ch05">CH05 · Bảng chi tiết các bước (Tại sao &amp; Làm thế nào)</a>
+    <a href="#ch06">CH06 · Chiến lược lưu trữ (Tránh tốn ổ cứng)</a>
+    <div class="tocgroup">3. Kết quả, Rủi ro &amp; Duyệt</div>
+    <a href="#ch07">CH07 · Đầu ra sau khi chạy xong</a>
+    <a href="#ch08">CH08 · Rủi ro &amp; Cách kiểm tra đạt chuẩn</a>
+    <a href="#ch09">CH09 · Bảng câu hỏi chốt (CONFIRM 02)</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="pill pill-amber">CHỜ DUYỆT · CHƯA VIẾT CODE</span>
+        <span class="pill pill-navy">Bronze → Silver · Chỉ xử lý ảnh RGB</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted)">
+        Nguồn EDA đã đọc: <code>eda_cityscapes_leftimg8bit_train.ipynb</code>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="pill pill-teal">Coursework · Nhận diện cảnh giao thông · Nhánh ảnh RGB Cityscapes</div>
+      <h1>Kế hoạch Tổng quan Tiền xử lý: Cityscapes <code>leftImg8bit/train</code></h1>
+      <p>Tài liệu giải thích rõ bằng tiếng Việt dễ hiểu: từ kết quả khám phá dữ liệu (EDA) đã chạy, bộ ảnh gốc <code>leftImg8bit/train</code> đang có gì, gặp vấn đề gì, và ở bước tiền xử lý (Bronze → Silver) chúng ta cần làm những bước nào, tại sao phải làm như vậy.</p>
+      <div class="meta">
+        <span>Ngày lập: 2026-12-23</span>
+        <span>Dữ liệu nguồn: <code>src/coursework/data/bronze/cityscapes/raw/leftImg8bit/train</code></span>
+        <span>Đầu ra dự kiến: <code>src/coursework/data/silver/cityscapes/cityscapes_fine_v001/prep_v001/</code></span>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="val">2.975</div><div class="lbl">Tổng ảnh hợp lệ trong <code>leftImg8bit/train</code></div></div>
+      <div class="kpi"><div class="val">2.082</div><div class="lbl">Ảnh thuộc tập <strong>Train</strong> (được phép dùng)</div></div>
+      <div class="kpi"><div class="val">893</div><div class="lbl">Ảnh thuộc tập <strong>Test</strong> (cấm đụng tới)</div></div>
+      <div class="kpi"><div class="val">2048×1024</div><div class="lbl">100% ảnh đúng chuẩn RGB · 8-bit · Không mờ/hỏng</div></div>
+      <div class="kpi"><div class="val">18</div><div class="lbl">Số thành phố (phân bố không đều: 85–365 ảnh)</div></div>
+    </div>
+
+    <section id="ch01">
+      <h2>CH01 · Tóm tắt dễ hiểu: Bước này làm gì?</h2>
+      <p>Nói ngắn gọn, bước <strong>Tiền xử lý (Preprocessing: Bronze → Silver)</strong> giống như bước <strong>“kiểm tra hàng hóa, lọc bỏ hàng cấm, dán nhãn kiểm định và lập danh sách chuẩn”</strong> trước khi đưa ảnh vào huấn luyện mô hình AI.</p>
+      <div class="callout ok">
+        <strong>Tóm tắt 3 ý chính cho tập ảnh RGB <code>leftImg8bit/train</code>:</strong>
+        <ol>
+          <li><strong>Ảnh gốc đã rất sạch:</strong> Qua kiểm tra EDA, toàn bộ 2.975 ảnh đều đúng kích thước <code>2048×1024</code>, đúng 3 kênh màu RGB, không bị hỏng file, không bị trùng ảnh.</li>
+          <li><strong>Vấn đề lớn nhất là “lẫn đề thi”:</strong> Thư mục gốc đang chứa chung <strong>893 ảnh thuộc tập Test</strong> (cùng 2.082 ảnh Train). Bước tiền xử lý bắt buộc phải <strong>lọc bỏ 893 ảnh Test</strong> này ra, chỉ giữ đúng <strong>2.082 ảnh Train</strong>.</li>
+          <li><strong>Chưa biến đổi ảnh, chỉ kiểm tra và lập danh sách chuẩn:</strong> Không cắt, không thu nhỏ (resize), không tăng độ sáng hay chỉnh màu ở bước này. Chỉ kiểm tra từng ảnh xem có mở được không, khớp với file nhãn không, rồi ghi thông tin vào bảng <code>silver_manifest.csv</code> để bước sau (Gold) dùng.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ch02">
+      <h2>CH02 · Dữ liệu hiện có gì? (Đọc từ notebook EDA <code>eda_cityscapes_leftimg8bit_train.ipynb</code>)</h2>
+      <p>Từ kết quả chạy thực tế trong notebook EDA (Run ID: <code>cityscapes-official-train-notebook-v1-20261222</code> và <code>advanced-v3-20261221</code>), bộ dữ liệu ảnh RGB hiện có các đặc điểm sau:</p>
+      <table>
+        <thead>
+          <tr><th>Hạng mục kiểm tra trong EDA</th><th>Kết quả thực tế đo được</th><th>Ý nghĩa dễ hiểu</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Số lượng ảnh gốc</strong></td>
+            <td>2.975 ảnh hợp lệ (18 thành phố, 1.885 chuỗi cảnh <em>sequence</em>).</td>
+            <td>Trong đó <strong>2.082 ảnh</strong> thuộc tập Train của nhóm, <strong>893 ảnh</strong> thuộc tập Test (5 thành phố giữ kín).</td>
+          </tr>
+          <tr>
+            <td><strong>Kích thước &amp; hệ màu</strong></td>
+            <td>100% ảnh có kích thước <code>2048 × 1024</code>, 3 kênh màu <code>RGB</code>, kiểu số <code>uint8</code> (0–255).</td>
+            <td>Kích thước đồng nhất tuyệt đối, không có ảnh bị méo size hay ảnh đen trắng (grayscale) lẫn vào.</td>
+          </tr>
+          <tr>
+            <td><strong>Kiểm tra toàn vẹn file</strong></td>
+            <td>Kiểm tra 14.877 file đầu vào, mã SHA-256 trước và sau giống nhau 100%, 0 ảnh hỏng.</td>
+            <td>File ảnh trên ổ cứng nguyên vẹn, đọc được bình thường; riêng run trước có ghi nhận 1 file tên lỗi <code>hamburg_000000_100300_leftImg8bit(1).png</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Phân bố theo thành phố</strong></td>
+            <td>Nhiều nhất: <code>strasbourg</code> (365), <code>bremen</code> (316), <code>hamburg</code> (248).<br/>Ít nhất: <code>darmstadt</code> (85), <code>monchengladbach</code> (94), <code>ulm</code> (95).</td>
+            <td>Số lượng ảnh giữa các thành phố chênh lệch tới hơn 4 lần.</td>
+          </tr>
+          <tr>
+            <td><strong>Độ sáng &amp; màu sắc RGB</strong></td>
+            <td>Mean RGB (0–255): <code>[73.16, 82.91, 72.39]</code> · Std: <code>[47.68, 48.49, 47.74]</code>.<br/>Độ sáng (Rec.601): tối nhất <code>25.53</code> (bochum), trung vị <code>80.34</code> (hamburg), sáng nhất <code>125.60</code> (ulm).</td>
+            <td>Ảnh chụp ngoài trời có độ sáng tối khác nhau khá rõ (từ trời tối/bóng râm tới trời nắng sáng).</td>
+          </tr>
+          <tr>
+            <td><strong>Ảnh trùng nội dung</strong></td>
+            <td>0 cặp trùng nội dung pixel hoàn toàn.</td>
+            <td>Không có 2 ảnh nào giống hệt nhau 100% trong tập này.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch03">
+      <h2>CH03 · Dữ liệu đang bị vấn đề gì? Tại sao không dùng thẳng mà phải Tiền xử lý?</h2>
+      <table>
+        <thead>
+          <tr><th>STT</th><th>Vấn đề phát hiện từ EDA</th><th>Hậu quả nếu bỏ qua (không tiền xử lý)</th><th>Cách xử lý ở bước Silver</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VĐ-01</strong></td>
+            <td><strong>Lẫn 893 ảnh Test trong cùng thư mục Train</strong><br/>(EDA ghi rõ <code>coursework_test_overlap = 893</code>, <code>fit_for_coursework_training = False</code>)</td>
+            <td>Model sẽ học luôn cả đề thi (lộ dữ liệu Test), làm kết quả đánh giá sau này sai sự thật và vi phạm quy tắc bài tập lớn.</td>
+            <td><strong>Lọc cứng qua danh sách <code>splits/train/manifest.csv</code></strong>, viết code khóa (guard) báo lỗi ngay nếu phát hiện bất kỳ ảnh Test nào lọt vào.</td>
+          </tr>
+          <tr>
+            <td><strong>VĐ-02</strong></td>
+            <td><strong>Thống kê màu RGB của EDA bị “nhiễm” tập Test</strong><br/>(Mean/Std của EDA đang tính trên cả 2.975 ảnh)</td>
+            <td>Nếu lấy số Mean/Std đó để chuẩn hóa ảnh khi train thì vẫn bị tính là dùng thông tin từ tập Test.</td>
+            <td>Khi chạy Silver, <strong>tính lại Mean/Std RGB chỉ trên đúng 2.082 ảnh Train</strong> để làm số liệu sạch.</td>
+          </tr>
+          <tr>
+            <td><strong>VĐ-03</strong></td>
+            <td><strong>Có file tên lạ không đúng chuẩn</strong><br/>(<code>hamburg_000000_100300_leftImg8bit(1).png</code>)</td>
+            <td>Code đọc ảnh theo mẫu tên chuẩn có thể bị lỗi hoặc ghép nhầm với file nhãn.</td>
+            <td>Kiểm tra đúng mẫu tên <code>*_leftImg8bit.png</code>; file nào sai mẫu thì ghi vào <code>rejected_records.csv</code> và loại ra rõ ràng.</td>
+          </tr>
+          <tr>
+            <td><strong>VĐ-04</strong></td>
+            <td><strong>Số lượng ảnh mỗi thành phố lệch nhau &amp; nhiều ảnh cùng sequence</strong></td>
+            <td>Nếu bước sau chia ngẫu nhiên từng ảnh vào Train/Val thì hai ảnh chụp cách nhau 1 giây ở cùng thành phố sẽ nằm ở 2 tập khác nhau.</td>
+            <td>Silver lưu đầy đủ cột <code>city</code> và <code>sequence</code> vào bảng chuẩn để bước sau (Gold) chia Train/Val theo từng thành phố.</td>
+          </tr>
+          <tr>
+            <td><strong>VĐ-05</strong></td>
+            <td><strong>2.082 ảnh phân giải cao (2048×1024) rất nặng</strong></td>
+            <td>Nếu copy toàn bộ ảnh sang thư mục Silver sẽ tốn thêm vài GB ổ cứng mà nội dung ảnh không hề thay đổi.</td>
+            <td>Kiểm tra ảnh gốc đạt chuẩn xong thì <strong>giữ nguyên ảnh ở Bronze</strong>, Silver chỉ lưu đường dẫn + mã SHA-256 kiểm chứng.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch04">
+      <h2>CH04 · Phạm vi: Bước này LÀM GÌ và KHÔNG LÀM GÌ?</h2>
+      <table>
+        <thead>
+          <tr><th>Việc NÊN LÀM ở bước Silver (Tiền xử lý)</th><th>Việc KHÔNG LÀM ở bước Silver (đẩy sang Gold / Training)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>Lọc đúng <strong>2.082 ảnh</strong> thuộc <code>splits/train/manifest.csv</code>.</li>
+                <li>Mở kiểm tra từng ảnh xem có hỏng file, sai màu (không phải RGB), hay sai kích thước (không phải 2048×1024) không.</li>
+                <li>Kiểm tra ảnh RGB có khớp 1-1 với file nhãn <code>gtFine</code> tương ứng không.</li>
+                <li>Tính lại Mean/Std RGB sạch trên riêng 2.082 ảnh Train.</li>
+                <li>Tạo bảng danh sách chuẩn <code>silver_manifest.csv</code> và báo cáo chất lượng.</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li><strong>Không</strong> đụng vào 893 ảnh Test hay thư mục <code>leftImg8bit/test</code>.</li>
+                <li><strong>Không</strong> thu nhỏ hay cắt ảnh (resize/crop cho model U-Net sẽ làm ở tầng Gold).</li>
+                <li><strong>Không</strong> chỉnh độ sáng, lật ảnh, xoay ảnh (augmentation làm khi train).</li>
+                <li><strong>Không</strong> chuẩn hóa pixel về <code>[0, 1]</code> hay trừ Mean/Std (làm ở Gold).</li>
+                <li><strong>Không</strong> sửa hay xóa bất kỳ file nào trong thư mục gốc <code>data/bronze/</code>.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch05">
+      <h2>CH05 · Bảng chi tiết từng bước thực hiện (Làm gì · Tại sao · Làm như thế nào)</h2>
+      <p>Dưới đây là quy trình 8 bước chi tiết sẽ triển khai cho nhánh <code>leftImg8bit/train</code>:</p>
+      <table>
+        <thead>
+          <tr><th>Bước</th><th>Tên bước (Làm gì?)</th><th>Tại sao phải làm bước này?</th><th>Làm như thế nào? (Cách thực hiện)</th><th>Kết quả đầu ra</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B1</strong></td>
+            <td><strong>Đọc cấu hình &amp; kiểm tra lệnh duyệt</strong></td>
+            <td>Đảm bảo mọi tham số (kích thước kỳ vọng, cách lưu ảnh, phiên bản) được khóa cố định, không chạy bừa khi chủ dự án chưa chốt.</td>
+            <td>Đọc file <code>processing.yaml</code>, <code>paths.yaml</code>, <code>split.yaml</code>; kiểm tra cờ xác nhận <code>CONFIRM 02</code>.</td>
+            <td>File <code>config</code> snapshot + mã hash cấu hình.</td>
+          </tr>
+          <tr>
+            <td><strong>B2</strong></td>
+            <td><strong>Lọc danh sách Train &amp; chặn Test</strong></td>
+            <td>Để chắc chắn 100% không có ảnh nào trong 893 ảnh Test lọt vào dữ liệu học.</td>
+            <td>Đọc <code>splits/train/manifest.csv</code>, lọc các dòng có ảnh nằm trong <code>raw/leftImg8bit/train/</code> (đúng 2.082 dòng). Đối chiếu với <code>splits/test/manifest.csv</code> để đảm bảo 0 ảnh trùng.</td>
+            <td>Danh sách 2.082 đường dẫn ảnh hợp lệ.</td>
+          </tr>
+          <tr>
+            <td><strong>B3</strong></td>
+            <td><strong>Kiểm tra an toàn đường dẫn &amp; tên file</strong></td>
+            <td>Tránh lỗi đọc nhầm file lạ bên ngoài thư mục dữ liệu gốc hoặc file trùng tên như <code>...(1).png</code>.</td>
+            <td>Kiểm tra mọi đường dẫn phải nằm gọn trong <code>data/bronze/cityscapes/</code> và tên file kết thúc bằng <code>_leftImg8bit.png</code>.</td>
+            <td>Danh sách sạch; file sai tên ghi vào <code>rejected_records.csv</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>B4</strong></td>
+            <td><strong>Chụp mã kiểm tra (SHA-256) dữ liệu gốc trước khi chạy</strong></td>
+            <td>Để làm bằng chứng sau khi chạy xong rằng bước tiền xử lý không hề làm thay đổi hay hỏng dữ liệu gốc Bronze.</td>
+            <td>Tính mã hash SHA-256 của file manifest và toàn bộ 2.082 file ảnh đầu vào.</td>
+            <td>File <code>inputs_before.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>B5</strong></td>
+            <td><strong>Kiểm tra từng ảnh RGB (Streaming)</strong></td>
+            <td>Đảm bảo mọi ảnh đều mở được, đúng 3 kênh màu RGB (không bị đảo sang BGR của OpenCV), đúng kích thước <code>2048×1024</code> và kiểu <code>uint8</code>.</td>
+            <td>Dùng thư viện Pillow đọc lần lượt từng ảnh một (để không tốn RAM), kiểm tra <code>mode == "RGB"</code>, <code>size == (2048, 1024)</code>. Nếu lỗi thì ghi vào bảng loại trừ.</td>
+            <td>Trạng thái đạt/lỗi cho từng ảnh.</td>
+          </tr>
+          <tr>
+            <td><strong>B6</strong></td>
+            <td><strong>Kiểm tra ghép cặp với nhãn (<code>gtFine</code>) &amp; tính Mean/Std sạch</strong></td>
+            <td>Ảnh đầu vào phải khớp kích thước 1-1 với nhãn phân vùng; đồng thời có bộ Mean/Std RGB sạch chỉ tính trên 2.082 ảnh Train.</td>
+            <td>Kiểm tra file nhãn tương ứng có tồn tại và có kích thước <code>2048×1024</code> không. Cộng dồn tổng và bình phương pixel (dùng <code>float64</code>) để ra Mean/Std chính xác.</td>
+            <td>Bảng thống kê sạch trong <code>annotation_report.csv</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>B7</strong></td>
+            <td><strong>Ghi danh sách chuẩn Silver &amp; đối chiếu mã hash sau khi chạy</strong></td>
+            <td>Tạo đầu ra chính thức cho bước Gold dùng và chứng minh dữ liệu Bronze không bị đụng chạm.</td>
+            <td>Ghi bảng <code>silver_manifest.csv</code> (chứa đường dẫn tham chiếu về Bronze + SHA-256), sau đó tính lại SHA-256 đầu vào so sánh với Bước 4.</td>
+            <td><code>silver_manifest.csv</code>, <code>inputs_after.json</code>, <code>stage_manifest.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>B8</strong></td>
+            <td><strong>Kiểm thử tự động &amp; chạy Notebook báo cáo</strong></td>
+            <td>Đảm bảo code chạy đúng, không có bug ẩn, và hiển thị kết quả trực quan lên notebook cho nhóm trưởng kiểm tra.</td>
+            <td>Chạy bộ test (unit test, test chặn ảnh Test, test chạy nháp) rồi chạy notebook <code>preprocessing_cityscapes_dataset.ipynb</code> bằng kernel sạch.</td>
+            <td>Test PASS 100%, Notebook chạy không lỗi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch06">
+      <h2>CH06 · Chiến lược lưu trữ: Tại sao chỉ lưu tham chiếu mà không copy ảnh?</h2>
+      <div class="callout">
+        <strong>Nguyên tắc từ kiến trúc chuẩn (<code>plan_detail.html §7.1</code>):</strong> <em>“Khi RGB raw đúng chuẩn, Silver lưu đường dẫn tham chiếu tới Bronze thay vì nhân bản; chỉ ghi file ảnh mới khi cần chuyển đổi định dạng.”</em>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Phương án</th><th>Ưu điểm</th><th>Nhược điểm</th><th>Lựa chọn</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lưu đường dẫn tham chiếu (<code>reference_bronze</code>)</strong></td>
+            <td>Không tốn thêm vài GB ổ cứng, chạy rất nhanh, vẫn đảm bảo kiểm tra toàn vẹn nhờ lưu kèm mã SHA-256 của từng ảnh.</td>
+            <td>Phụ thuộc vào thư mục <code>data/bronze/</code> không bị xóa/di chuyển.</td>
+            <td><span class="pill pill-teal">ĐỀ XUẤT CHỌN (Mặc định)</span></td>
+          </tr>
+          <tr>
+            <td>Copy toàn bộ 2.082 ảnh sang <code>data/silver/</code></td>
+            <td>Độc lập hoàn toàn khỏi Bronze.</td>
+            <td>Tốn gấp đôi dung lượng ổ đĩa (~vài GB) cho ảnh giống hệt nhau 100%.</td>
+            <td>Chỉ bật cờ <code>copy_canonical_rgb: true</code> nếu sau này cần.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch07">
+      <h2>CH07 · Đầu ra sau khi chạy xong (Silver Output)</h2>
+      <p>Toàn bộ kết quả của nhánh <code>leftImg8bit/train</code> sẽ được ghi gọn gàng vào 2 thư mục (tách biệt hoàn toàn khỏi <code>data/bronze/</code>):</p>
+      <pre>src/coursework/data/silver/
+├── cityscapes/
+│   └── cityscapes_fine_v001/
+│       └── prep_v001/
+│           ├── silver_manifest.csv          # Bảng danh sách 2.082 ảnh train đạt chuẩn (kèm đường dẫn, SHA-256, city, sequence)
+│           └── stage_manifest.json          # Thông tin lần chạy (thời gian, mã config, tổng ảnh đạt/loại, trạng thái SUCCESS)
+└── quality_reports/
+    └── cityscapes/
+        └── cityscapes_fine_v001/
+            └── prep_v001/
+                ├── preprocessing_report.json # Báo cáo tổng hợp chất lượng &amp; Mean/Std RGB sạch của 2.082 ảnh train
+                ├── annotation_report.csv     # Bảng thống kê chi tiết từng ảnh
+                └── rejected_records.csv      # Danh sách ảnh bị loại kèm lý do (nếu có)</pre>
+    </section>
+
+    <section id="ch08">
+      <h2>CH08 · Rủi ro cần tránh &amp; Tiêu chí nghiệm thu (Gate G04)</h2>
+      <table>
+        <thead>
+          <tr><th>Rủi ro có thể gặp</th><th>Cách phòng tránh</th><th>Tiêu chí kiểm tra đạt chuẩn (Gate G04)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lỡ đưa 1 trong 893 ảnh Test vào Silver</td>
+            <td>Code kiểm tra chéo với <code>splits/test/manifest.csv</code>, có bài test tự động cố tình nhét ảnh Test để chứng minh hệ thống chặn được.</td>
+            <td><strong>0 ảnh Test</strong> xuất hiện trong <code>silver_manifest.csv</code>.</td>
+          </tr>
+          <tr>
+            <td>Đọc ảnh bị ngược kênh màu BGR ↔ RGB</td>
+            <td>Dùng chuẩn <code>PIL.Image.open(...).convert("RGB")</code> và kiểm tra trực quan ảnh mẫu trên notebook.</td>
+            <td>Ảnh mẫu hiển thị đúng màu tự nhiên, không bị ám xanh/đỏ ngược.</td>
+          </tr>
+          <tr>
+            <td>Chạy thử làm ghi đè hoặc hỏng dữ liệu gốc</td>
+            <td>Hỗ trợ chế độ chạy nháp (<code>execute=False</code>) không ghi file; so sánh SHA-256 trước và sau khi chạy thật.</td>
+            <td><code>inputs_before.json == inputs_after.json</code> (khớp 100%).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ch09">
+      <h2>CH09 · Bảng câu hỏi chốt với Nhóm trưởng / Owner (<code>CONFIRM 02</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Mã</th><th>Nội dung cần chốt trước khi code</th><th>Đề xuất của nhóm</th><th>Trạng thái</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CF01</td><td>Phạm vi ảnh đưa vào Silver cho <code>leftImg8bit/train</code></td><td>Chỉ lấy đúng <strong>2.082 ảnh</strong> thuộc <code>splits/train/manifest.csv</code> (bỏ 893 ảnh Test).</td><td>Chờ duyệt</td></tr>
+          <tr><td>CF02</td><td>Cách lưu ảnh RGB ở Silver</td><td>Lưu đường dẫn tham chiếu + SHA-256 (<code>reference_bronze</code>), không copy file ảnh.</td><td>Chờ duyệt</td></tr>
+          <tr><td>CF03</td><td>Chốt cấu hình trong <code>processing.yaml</code></td><td>Giữ nguyên chính sách: không resize ở Silver, không chỉnh sửa ảnh gốc, tính thống kê chỉ trên tập Train.</td><td>Chờ duyệt</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>Điểm dừng kiểm duyệt:</strong> Hiện tại mới hoàn thành bước lập kế hoạch (Plan Overview &amp; Plan Detail). Chưa chỉnh sửa code hay tạo dữ liệu Silver. Sau khi được duyệt các mục ở CH09, nhóm sẽ tiến hành viết code và chạy kiểm thử.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById('tocSearch');
+    const links = Array.from(document.querySelectorAll('.sidebar a'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      links.forEach(a => a.classList.toggle('hide', q && !a.textContent.toLowerCase().includes(q)));
+    });
+  </script>
+</body>
+</html>

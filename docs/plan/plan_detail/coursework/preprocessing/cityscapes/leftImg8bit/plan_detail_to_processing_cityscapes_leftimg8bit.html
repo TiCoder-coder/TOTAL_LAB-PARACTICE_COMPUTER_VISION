@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cityscapes leftImg8bit/train — Kế hoạch Chi tiết Tiền xử lý (Plan Detail)</title>
+  <style>
+    :root{--navy:#102a43;--navy2:#0a2035;--ink:#182b3a;--muted:#526777;--blue:#176c9c;--teal:#137568;--line:#dce6ed;--paper:#f3f6f9;--white:#fff;--amber:#8c560d;--amberbg:#fdf4e3;--red:#a62626;--redbg:#fdecec;--tealbg:#e7f6f2;--sidebar:275px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.7}
+    a{color:#086a9c;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+    code{background:#eaf0f6;padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+    pre{background:#102336;color:#e8f1fa;padding:14px 16px;border-radius:8px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy2);color:#bccbd9;display:flex;flex-direction:column;padding:22px 15px;overflow:auto;z-index:10}
+    .brand{padding:0 10px 16px;border-bottom:1px solid #ffffff23;margin:0 0 14px}
+    .brand strong{color:#fff;font-size:15px;display:block}
+    .brand span{font-size:12px;color:#9db8cb;display:block;margin-top:4px}
+    .nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:10px 10px 5px;color:#a7bfd1}
+    .sidebar nav a{display:flex;gap:8px;padding:6px 10px;color:#c7d6e3;font-size:12.7px;line-height:1.4;border-radius:5px;margin:1px 0}
+    .sidebar nav a:hover,.sidebar nav a.active{background:#214762;text-decoration:none;color:#fff}
+    .main{margin-left:var(--sidebar);max-width:calc(1220px + var(--sidebar));padding:28px 36px 70px}
+    .hero{padding:30px 34px;color:#fff;background:linear-gradient(120deg,#102d46,#114966 78%,#15716b);border-radius:14px;margin-bottom:22px}
+    .hero h1{margin:6px 0 8px;font-size:25px;line-height:1.25}
+    .hero p{margin:0;color:#d6e8f5}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+    .card h2{margin:0 0 12px;font-size:18.5px;color:var(--navy);border-bottom:2px solid #edf2f7;padding-bottom:8px}
+    .card h3{margin:16px 0 8px;font-size:15.5px;color:var(--blue)}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+    th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+    th{background:#f0f5fa;color:var(--navy);font-weight:650}
+    tr:nth-child(even) td{background:#fafcfe}
+    .callout{border-left:4px solid var(--blue);background:#f1f7fc;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+    .callout.warn{border-left-color:var(--amber);background:var(--amberbg)}
+    .callout.danger{border-left-color:var(--red);background:var(--redbg)}
+    .callout.ok{border-left-color:var(--teal);background:var(--tealbg)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#e5edf6;color:var(--navy)}
+    @media (max-width:920px){.sidebar{position:static;width:100%;height:auto}.main{margin-left:0;padding:16px}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <strong>Cityscapes leftImg8bit</strong>
+      <span>Plan Detail · Thiết kế triển khai V1.0</span>
+    </div>
+    <div class="nav-label">Nội dung chi tiết</div>
+    <nav>
+      <a href="#s01">01 · Thông tin kiểm soát</a>
+      <a href="#s02">02 · Sửa/tạo file nào ở đâu?</a>
+      <a href="#s03">03 · Quy tắc bảo vệ dữ liệu (Guard)</a>
+      <a href="#s04">04 · Thuật toán xử lý từng bước</a>
+      <a href="#s05">05 · Cấu hình &amp; Bảng dữ liệu đầu ra</a>
+      <a href="#s06">06 · Trình bày trên Notebook</a>
+      <a href="#s07">07 · Kế hoạch kiểm thử (Test Cases)</a>
+      <a href="#s08">08 · Thứ tự làm &amp; Điều kiện đạt</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <span class="badge">BẢN THIẾT KẾ CHI TIẾT · CHỜ DUYỆT TRƯỚC KHI CODE</span>
+      <h1>Cityscapes <code>leftImg8bit/train</code> — Plan Detail to Processing (V1.0)</h1>
+      <p>Hướng dẫn kỹ thuật chi tiết bằng tiếng Việt: sửa file nào trong project, viết hàm gì, quy tắc chặn rò rỉ dữ liệu Test, định dạng bảng kết quả và danh sách bài test cần vượt qua.</p>
+    </div>
+
+    <section id="s01" class="card">
+      <h2>01 · Thông tin kiểm soát &amp; Phạm vi kỹ thuật</h2>
+      <table>
+        <thead><tr><th>Mục</th><th>Chi tiết</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Plan Overview đi kèm</strong></td><td><code>docs/plan/plan_overview/coursework/preprocessing/cityscapes/leftImg8bit/plan_overview_to_processing_cityscapes_leftimg8bit.html</code></td></tr>
+          <tr><td><strong>Kiến trúc gốc tham chiếu</strong></td><td><code>docs/plan/plan_detail/coursework/plan_detail.html</code> (§7 Silver — Canonical Preprocessing)</td></tr>
+          <tr><td><strong>Nguồn EDA đầu vào</strong></td><td><code>src/coursework/notebook/eda/cityscapes/eda_cityscapes_leftimg8bit_train.ipynb</code> (xác nhận 2.975 ảnh <code>2048×1024</code> RGB, 893 mẫu trùng Test)</td></tr>
+          <tr><td><strong>Tập dữ liệu xử lý</strong></td><td><code>data/bronze/cityscapes/splits/train/manifest.csv</code> lọc đúng các mẫu thuộc <code>raw/leftImg8bit/train/</code> (<strong>2.082 ảnh</strong>).</td></tr>
+          <tr><td><strong>Tập khóa bảo vệ</strong></td><td><code>data/bronze/cityscapes/splits/test/manifest.csv</code> (<strong>893 ảnh</strong> — chỉ đọc tên ID để chặn, tuyệt đối không mở file ảnh).</td></tr>
+          <tr><td><strong>Điểm nối trong code hiện tại</strong></td><td>Hàm <code>DataPipeline.preprocess()</code> trong <code>src/coursework_cv/application/data_pipeline.py</code> (hiện đang báo <code>NotImplementedError_("silver", "WP05")</code>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s02" class="card">
+      <h2>02 · Sửa/tạo file nào ở đâu? (Theo Clean Architecture)</h2>
+      <p>Code trong <code>src/coursework/src/coursework_cv/</code> chia làm 4 tầng rõ ràng để không bị rối và dễ test. Bảng dưới đây chỉ rõ từng file sẽ làm gì và tại sao đặt ở đó:</p>
+      <table>
+        <thead><tr><th>Tầng</th><th>File dự kiến tạo / sửa</th><th>Làm gì?</th><th>Tại sao phải tách riêng như vậy?</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Domain</strong><br/>(Định nghĩa dữ liệu)</td>
+            <td><code>domain/preprocessing.py</code> (mới)<br/><code>domain/__init__.py</code></td>
+            <td>Tạo các cấu trúc dữ liệu thuần: <code>PreprocessingRequest</code>, <code>SilverSampleRecord</code>, <code>SilverSummary</code>.</td>
+            <td>Để các tầng khác nói chung một “ngôn ngữ dữ liệu”, không phụ thuộc thư viện ngoài.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Application</strong><br/>(Luật &amp; Bảo vệ)</td>
+            <td><code>application/ports.py</code><br/><code>application/data_pipeline.py</code><br/><code>application/protection.py</code></td>
+            <td>Định nghĩa cổng giao tiếp <code>SilverPreprocessor</code> và cài hàm <code>DataPipeline.preprocess()</code> kèm bộ chặn tập Test.</td>
+            <td>Đảm bảo dù gọi từ CLI hay Notebook đều bắt buộc đi qua lớp kiểm tra chống lộ đề Test.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Infrastructure</strong><br/>(Xử lý file ảnh thật)</td>
+            <td><code>infrastructure/preprocessing/cityscapes/</code>:<br/><code>config.py</code>, <code>inventory.py</code>, <code>rgb_processor.py</code>, <code>reporting.py</code>, <code>adapter.py</code></td>
+            <td>Đọc manifest, kiểm tra đường dẫn, tính SHA-256, mở kiểm tra từng ảnh RGB <code>2048×1024 uint8</code>, tính Mean/Std sạch, ghi báo cáo.</td>
+            <td>Tách phần đọc/ghi ổ cứng nặng nề ra khỏi logic nghiệp vụ, dễ thay đổi và dễ viết unit test giả lập.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Bootstrap</strong><br/>(Lắp ghép)</td>
+            <td><code>src/coursework_cv/bootstrap.py</code></td>
+            <td>Nối <code>CityscapesSilverAdapter</code> vào <code>DataPipeline</code> khi khởi chạy chương trình.</td>
+            <td>Giữ đúng 1 nơi duy nhất để lắp ghép các thành phần với nhau.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Presentation</strong><br/>(Giao diện người dùng)</td>
+            <td><code>presentation/cli.py</code><br/><code>presentation/notebook_api.py</code></td>
+            <td>Thêm lệnh chạy trên terminal (có chế độ chạy nháp / chạy thật) và hàm chỉ-đọc cho Notebook lấy báo cáo lên vẽ.</td>
+            <td>Notebook chỉ làm nhiệm vụ hiển thị đẹp, không tự viết lại code xử lý ảnh.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Notebook</strong></td>
+            <td><code>notebook/preprocessing/cityscapes/preprocessing_cityscapes_dataset.ipynb</code></td>
+            <td>Gọi facade trình bày bảng tổng hợp, kiểm tra màu sắc, kích thước, danh sách file lỗi (nếu có).</td>
+            <td>Giúp nhóm trưởng và giảng viên xem trực quan kết quả sau khi chạy xong.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Tests</strong></td>
+            <td><code>src/__tests__/test_cityscapes_preprocessing.py</code><br/><code>infrastructure/preprocessing/cityscapes/__tests__/</code><br/><code>notebook/preprocessing/cityscapes/__tests__/</code></td>
+            <td>Viết bài test tự động kiểm tra mọi trường hợp đúng, lỗi ảnh, lộ đề Test, chạy nháp và chạy notebook.</td>
+            <td>Có bằng chứng xác thực code chạy đúng 100% trước khi báo cáo hoàn thành.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s03" class="card">
+      <h2>03 · Quy tắc bảo vệ dữ liệu &amp; Hợp đồng xử lý (Guard)</h2>
+      <div class="callout danger">
+        <strong>4 Quy tắc “Bất khả xâm phạm” code bắt buộc phải kiểm tra:</strong>
+        <ol>
+          <li><strong>Chỉ nhận <code>scope == "coursework_train"</code>:</strong> Nếu truyền vào <code>official_train</code> hay <code>test</code> → báo lỗi dừng ngay lập tức.</li>
+          <li><strong>Không giao nhau với tập Test:</strong> Trước khi mở bất kỳ ảnh nào, kiểm tra tập <code>sample_id</code> và <code>city</code> phải không có phần tử nào nằm trong <code>splits/test/manifest.csv</code> (893 mẫu).</li>
+          <li><strong>Chế độ chạy nháp (<code>execute=False</code>):</strong> Chỉ kiểm tra danh sách và trả về số lượng dự kiến (<code>NOT_RUN</code>), tuyệt đối không tạo thư mục hay ghi file.</li>
+          <li><strong>Không thoát ra ngoài thư mục Bronze:</strong> Chặn đường dẫn kiểu <code>../</code> hoặc symlink trỏ ra ngoài <code>data/bronze/cityscapes/</code>.</li>
+        </ol>
+      </div>
+      <pre>@dataclass(frozen=True)
+class PreprocessingRequest:
+    dataset_id: str                  # "cityscapes"
+    prep_version: str                # "prep_v001"
+    scope: str = "coursework_train"  # Bắt buộc là coursework_train
+    copy_canonical_rgb: bool = False # Mặc định giữ link về Bronze, không copy</pre>
+    </section>
+
+    <section id="s04" class="card">
+      <h2>04 · Thuật toán xử lý chi tiết từng bước</h2>
+      <table>
+        <thead><tr><th>Bước</th><th>Thao tác xử lý cụ thể</th><th>Kiểm tra &amp; Xử lý nếu gặp lỗi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Nạp <code>processing.yaml</code>, <code>paths.yaml</code>, <code>datasets.yaml</code>.</td><td>Nếu <code>decision_status</code> vẫn là <code>pending</code> (chưa duyệt <code>CONFIRM 02</code>) → dừng lại yêu cầu xác nhận.</td></tr>
+          <tr><td><strong>2</strong></td><td>Đọc <code>splits/train/manifest.csv</code> và lọc các dòng có ảnh nằm trong <code>raw/leftImg8bit/train/</code>.</td><td>Kiểm tra đủ <strong>2.082</strong> mẫu; kiểm tra chéo với <code>splits/test/manifest.csv</code> (893 mẫu) phải có <strong>0</strong> trùng lặp.</td></tr>
+          <tr><td><strong>3</strong></td><td>Kiểm tra tên file phải đúng mẫu <code>*_leftImg8bit.png</code> và nằm trong <code>data/bronze/cityscapes/</code>.</td><td>Nếu có file tên lạ (như <code>*(1).png</code>) → ghi vào <code>rejected_records.csv</code>, không đưa vào tập sạch.</td></tr>
+          <tr><td><strong>4</strong></td><td>Tính SHA-256 của manifest, config và toàn bộ 2.082 file ảnh RGB.</td><td>Lưu vào <code>inputs_before.json</code> để đối chiếu sau khi chạy xong.</td></tr>
+          <tr><td><strong>5</strong></td><td>Duyệt tuần tự từng ảnh (sorted theo <code>sample_id</code>, xử lý từng ảnh để nhẹ RAM):<br/>• Mở bằng Pillow ở mode <code>RGB</code>.<br/>• Kiểm tra kích thước <code>(1024, 2048, 3)</code>, kiểu <code>uint8</code>.<br/>• Kiểm tra file nhãn <code>gtFine</code> tương ứng cũng có kích thước <code>(1024, 2048)</code>.</td><td>Nếu file hỏng không mở được, sai kênh màu (Grayscale/RGBA) hoặc lệch kích thước với nhãn → ghi rõ lý do vào <code>rejected_records.csv</code>.</td></tr>
+          <tr><td><strong>6</strong></td><td>Cộng dồn giá trị pixel (dạng <code>float64</code>) để tính Mean/Std RGB sạch chỉ trên 2.082 ảnh Train.</td><td>Lưu vào <code>preprocessing_report.json</code> và <code>annotation_report.csv</code>.</td></tr>
+          <tr><td><strong>7</strong></td><td>Nếu <code>copy_canonical_rgb=False</code>: ghi đường dẫn tương đối về Bronze + SHA-256.<br/>Nếu <code>True</code>: lưu PNG lossless vào Silver và đọc lại kiểm tra khớp 100%.</td><td>Xuất bảng <code>silver_manifest.csv</code>.</td></tr>
+          <tr><td><strong>8</strong></td><td>Tính lại SHA-256 toàn bộ dữ liệu gốc Bronze → <code>inputs_after.json</code>.</td><td>So sánh <code>inputs_before == inputs_after</code>. Chỉ đánh dấu <code>SUCCESS</code> khi khớp 100% và đạt Gate G04.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s05" class="card">
+      <h2>05 · Cấu hình bổ sung &amp; Cấu trúc bảng đầu ra</h2>
+      <h3>5.1. Tham số bổ sung vào <code>src/coursework/src/config/processing.yaml</code> (sau khi duyệt)</h3>
+      <pre>prep_version: prep_v001
+rgb_storage_mode: reference_bronze   # reference_bronze | copy_canonical
+expected_rgb_shape: [1024, 2048, 3]
+expected_rgb_dtype: uint8</pre>
+      <h3>5.2. Các cột trong bảng kết quả <code>silver_manifest.csv</code></h3>
+      <table>
+        <thead><tr><th>Tên cột</th><th>Ý nghĩa dễ hiểu</th><th>Ví dụ giá trị</th></tr></thead>
+        <tbody>
+          <tr><td><code>sample_id</code></td><td>Mã định danh duy nhất của bức ảnh</td><td><code>aachen_000000_000019</code></td></tr>
+          <tr><td><code>sample_key</code></td><td>Khóa an toàn dùng làm tên file (tránh ký tự đặc biệt)</td><td><code>aachen_000000_000019</code></td></tr>
+          <tr><td><code>city</code> / <code>sequence</code></td><td>Tên thành phố &amp; mã chuỗi chụp (dùng chia train/val sau này)</td><td><code>aachen</code> / <code>000000</code></td></tr>
+          <tr><td><code>rgb_path</code></td><td>Đường dẫn tương đối tới file ảnh gốc Bronze</td><td><code>data/bronze/cityscapes/raw/leftImg8bit/train/aachen/...png</code></td></tr>
+          <tr><td><code>rgb_sha256</code></td><td>Mã kiểm tra toàn vẹn của file ảnh</td><td><code>64 ký tự hex</code></td></tr>
+          <tr><td><code>height</code> / <code>width</code> / <code>channels</code> / <code>dtype</code></td><td>Kích thước và kiểu dữ liệu đã xác thực</td><td><code>1024</code> / <code>2048</code> / <code>3</code> / <code>uint8</code></td></tr>
+          <tr><td><code>storage_mode</code></td><td>Chế độ lưu (tham chiếu hay copy)</td><td><code>reference_bronze</code></td></tr>
+          <tr><td><code>split_version</code> / <code>prep_version</code></td><td>Phiên bản chia tập &amp; phiên bản tiền xử lý</td><td><code>split_v001</code> / <code>prep_v001</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s06" class="card">
+      <h2>06 · Trình bày trên Notebook Preprocessing</h2>
+      <table>
+        <thead><tr><th>Mục trong Notebook</th><th>Hiển thị nội dung gì?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>00 · Setup &amp; Phạm vi</strong></td><td>Mở kết nối chỉ-đọc qua <code>NotebookSession</code>, hiện thẻ KPI: 2.082 ảnh Train hợp lệ, 893 ảnh Test đã bị chặn.</td></tr>
+          <tr><td><strong>01 · Kiểm tra toàn vẹn</strong></td><td>Bảng so sánh SHA-256 trước/sau, số file bị loại (nếu có) từ <code>rejected_records.csv</code>.</td></tr>
+          <tr><td><strong>02 · Kiểm tra kích thước &amp; màu sắc</strong></td><td>Bảng xác nhận 100% ảnh <code>2048×1024 RGB uint8</code> và Mean/Std RGB sạch của riêng tập Train.</td></tr>
+          <tr><td><strong>03 · Ảnh mẫu đối chiếu</strong></td><td>Hiển thị vài ảnh RGB mẫu (chọn cố định theo thứ tự, không chọn tùy tiện) để mắt thường kiểm tra không bị ngược màu BGR/RGB.</td></tr>
+          <tr><td><strong>04 · Kết luận Gate G04</strong></td><td>Tóm tắt điều kiện đạt chuẩn để bàn giao sang bước chia tập nội bộ / tầng Gold.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s07" class="card">
+      <h2>07 · Kế hoạch kiểm thử (Test Cases bắt buộc)</h2>
+      <table>
+        <thead><tr><th>Nhóm Test</th><th>Các tình huống giả lập (Synthetic Fixtures) phải test</th><th>Kết quả kỳ vọng</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kiểm tra chuẩn ảnh</strong></td><td>Ảnh RGB <code>uint8</code> hợp lệ; ảnh đen trắng (1 kênh); ảnh 4 kênh (RGBA); ảnh sai kích thước; file PNG bị cắt hỏng; file tên <code>*(1).png</code>.</td><td>Ảnh chuẩn thì pass; các ảnh lỗi bị đưa vào <code>rejected_records.csv</code>, không làm sập pipeline.</td></tr>
+          <tr><td><strong>Chống lộ đề (Guard)</strong></td><td>Cố tình nhét 1 dòng từ tập Test vào đầu vào; gọi với <code>scope="official_train"</code>; dùng đường dẫn <code>../</code> thoát thư mục.</td><td>Hệ thống <strong>từ chối và báo lỗi ngay</strong> (fail-closed).</td></tr>
+          <tr><td><strong>Chạy nháp &amp; Toàn vẹn</strong></td><td>Gọi <code>execute=False</code>; gọi <code>execute=True</code> với cả chế độ tham chiếu và copy.</td><td>Chạy nháp không ghi bất kỳ file nào; chạy thật giữ nguyên SHA-256 của Bronze.</td></tr>
+          <tr><td><strong>Kiến trúc &amp; Notebook</strong></td><td>Kiểm tra import chéo giữa các tầng; chạy toàn bộ cell notebook từ kernel sạch.</td><td>0 vi phạm import boundary; notebook chạy sạch 0 lỗi.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s08" class="card">
+      <h2>08 · Thứ tự triển khai sau khi duyệt &amp; Điều kiện đạt (Gate G04)</h2>
+      <table>
+        <thead><tr><th>Giai đoạn</th><th>Việc cần làm</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bước 1</strong></td><td>Owner duyệt Plan + chốt <code>CONFIRM 02</code> trong <code>processing.yaml</code>.</td></tr>
+          <tr><td><strong>Bước 2</strong></td><td>Viết contract ở <code>domain/preprocessing.py</code>, nối <code>DataPipeline.preprocess()</code> và viết test chặn tập Test.</td></tr>
+          <tr><td><strong>Bước 3</strong></td><td>Viết các module xử lý ở <code>infrastructure/preprocessing/cityscapes/</code> và chạy unit test.</td></tr>
+          <tr><td><strong>Bước 4</strong></td><td>Nối <code>bootstrap.py</code>, CLI, Notebook facade và hoàn thiện notebook <code>preprocessing_cityscapes_dataset.ipynb</code>.</td></tr>
+          <tr><td><strong>Bước 5</strong></td><td>Chạy toàn bộ pytest, chạy Silver thật trên 2.082 ảnh, chạy notebook bằng kernel sạch, kiểm tra SHA-256 Bronze bất biến và ghi log thực thi.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout ok">
+        <strong>Điều kiện nghiệm thu (Gate G04):</strong> Đủ 2.082/2.082 ảnh <code>leftImg8bit/train ∩ coursework_train</code> được xác nhận hợp lệ; 0 ảnh Test lọt vào Silver; mã hash Bronze trước và sau khớp 100%; toàn bộ bài test và notebook chạy kernel sạch đạt PASS.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
