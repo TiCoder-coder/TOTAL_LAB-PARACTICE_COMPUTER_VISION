@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan Detail · Tiền xử lý Cityscapes gtFine/train</title>
+  <style>
+:root {
+  color-scheme: light;
+  --navy: #0f2742;
+  --navy-light: #173e62;
+  --ink: #1b2b3d;
+  --muted: #486078;
+  --line: #d5e1ec;
+  --paper: #f4f7fa;
+  --white: #fff;
+  --blue: #125f8c;
+  --teal: #126154;
+  --teal-bg: #e9f5f1;
+  --amber: #774205;
+  --amber-bg: #fff3db;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.66 "Segoe UI", system-ui, sans-serif; }
+.layout { display: grid; grid-template-columns: 258px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--navy); color: #dce9f5; padding: 26px 18px; align-self: start; position: sticky; top: 0; min-height: 100vh; max-height: 100vh; overflow-y: auto; }
+.sidebar .brand { margin: 0 0 20px; color: var(--white); font-size: 16px; font-weight: 700; letter-spacing: .015em; }
+.sidebar nav a { display: block; color: #dce9f5; padding: 7px 10px; border-radius: 5px; font-size: 14px; }
+.sidebar nav a:hover { background: #244b6d; color: #fff; }
+.sidebar p { margin: 0; }
+.sidebar .other { margin-top: 20px; padding: 10px; border-top: 1px solid #698299; }
+.sidebar .other a { color: #e0f0ff; font-weight: 600; }
+main { max-width: 1180px; width: 100%; margin: 0 auto; padding: clamp(16px, 3vw, 38px); }
+.hero { background: linear-gradient(116deg, var(--navy) 5%, var(--navy-light)); color: white; padding: clamp(24px, 5vw, 48px); border-radius: 12px; margin-bottom: 20px; }
+.hero .context { color: #cfe3f3; font-weight: 650; letter-spacing: .05em; font-size: 14px; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(30px, 5.5vw, 52px); line-height: 1.12; margin: 0 0 12px; max-width: 23ch; letter-spacing: -.025em; }
+.hero p { margin: 0; max-width: 72ch; }
+.hero code { background: #eaf2f8; color: #163454; }
+section { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: clamp(16px, 3vw, 28px); margin-bottom: 18px; }
+section > :last-child, .callout > :last-child { margin-bottom: 0; }
+h2, h3 { line-height: 1.28; color: var(--navy); }
+h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 29px); }
+h3 { margin: 22px 0 8px; font-size: 18px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 24px; }
+li + li { margin-top: 5px; }
+a { color: var(--blue); text-underline-offset: .13em; overflow-wrap: anywhere; }
+a:focus-visible, .table-wrap:focus-visible { outline: 3px solid #2998b3; outline-offset: 3px; }
+code { font: .9em/1.5 ui-monospace, Consolas, monospace; background: #ebf1f7; padding: .08em .28em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 12px 0; padding: 14px; background: var(--navy); color: white; border-radius: 7px; overflow-x: auto; font: .86em/1.55 ui-monospace, Consolas, monospace; }
+pre code { color: inherit; background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 7px; }
+table { border-collapse: collapse; width: 100%; font-size: .93em; }
+caption { caption-side: top; text-align: left; padding: 9px 12px; color: var(--muted); font-weight: 650; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: #eaf1f7; color: var(--navy); font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #f7fafc; }
+.callout { margin: 12px 0; padding: 12px 15px; border-left: 4px solid var(--teal); border-radius: 5px; background: var(--teal-bg); }
+.callout.warn { border-color: var(--amber); background: var(--amber-bg); }
+.note { color: var(--muted); font-size: .92em; }
+.flow { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0; padding: 0; }
+.flow li { margin: 0; flex: 1 1 150px; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: #edf4f9; }
+.flow strong { display: block; color: var(--navy); }
+.sources li { margin-bottom: 7px; }
+footer { color: var(--muted); padding: 2px 2px 10px; font-size: .92em; }
+@media (max-width: 790px) {
+  .layout { display: block; }
+  .sidebar { position: static; min-height: 0; max-height: none; }
+  .sidebar nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+}
+@media print {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  body, section { background: white; }
+  main { padding: 0; }
+  .hero { color: #162738; background: #edf3fa; }
+  .hero .context { color: #334c63; }
+  a { color: inherit; }
+  .table-wrap { overflow: visible; }
+  th, td { padding: 6px 8px; }
+  h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="brand">Cityscapes · Plan Detail</p>
+      <nav aria-label="Mục lục">
+        <a href="#contract">Hợp đồng và giới hạn</a>
+        <a href="#selection">D1 · Chọn cặp</a>
+        <a href="#transform">D2–D3 · Chuẩn hóa mask</a>
+        <a href="#modules">Module và đầu ra</a>
+        <a href="#qa">D4–D5 · Test và nghiệm thu</a>
+        <a href="#handoff">Triển khai và bàn giao</a>
+        <a href="#references">Bằng chứng và phiên bản</a>
+      </nav>
+      <p class="other"><a href="../../../../../plan_overview/coursework/preprocessing/cityscapes/gtFine/plan_overview_to_processing_cityscapes_gtFine_dataset.html">Mở Plan Overview</a></p>
+    </aside>
+    <main>
+      <header class="hero">
+        <p class="context">Computer Vision · Semantic segmentation · Plan Detail</p>
+        <h1>Tiền xử lý Cityscapes <code>gtFine/train</code></h1>
+        <p>Hợp đồng đầu vào, các bước chuẩn hóa nhãn, kiểm thử và bàn giao Silver.</p>
+      </header>
+
+      <section id="contract">
+        <h2>Hợp đồng và giới hạn</h2>
+        <p>Mỗi bản ghi Silver đại diện cho một cặp Cityscapes thuộc <code>gtFine/train</code> chính thức và train nội bộ của coursework. Đầu ra phục vụ segmentation gồm tham chiếu đến RGB Bronze, mask trainId một kênh và thông tin truy vết. Phạm vi triển khai dừng ở Silver. Resize, crop, chuẩn hóa cường độ, augmentation, loader và huấn luyện thuộc các bước sau.</p>
+        <div class="callout"><strong>Đầu vào đã đối chiếu.</strong> Notebook và báo cáo EDA mô tả đủ 2.975 cặp train chính thức. Snapshot <code>cityscapes_fine_v001 / split_v001</code> cho 2.082 ứng viên và 893 mẫu thuộc test nội bộ. Chỉ đọc metadata của test khi so danh sách. Dữ liệu đầu ra vẫn ở trạng thái <strong>chưa tạo</strong>.</div>
+        <p>Dùng bố cục theo KITTI Overview và hợp đồng Silver trong Plan Detail tổng. Mẫu KITTI Detail chưa tìm thấy ở đường dẫn được giao trong checkout.</p>
+        <div class="table-wrap"><table>
+          <caption>Đường dẫn tính từ src/coursework</caption>
+          <thead><tr><th scope="col">Thành phần</th><th scope="col">Đường dẫn hoặc định dạng</th><th scope="col">Yêu cầu</th></tr></thead>
+          <tbody>
+            <tr><td>RGB Bronze</td><td><code>data/bronze/cityscapes/raw/leftImg8bit/train/&lt;city&gt;/&lt;id&gt;_leftImg8bit.png</code></td><td>RGB 8 bit, cùng ID, thành phố và H×W với nhãn. Lưu tham chiếu trong Silver.</td></tr>
+            <tr><td>Nhãn Bronze</td><td><code>data/bronze/cityscapes/raw/gtFine/train/&lt;city&gt;/&lt;id&gt;_gtFine_labelIds.png</code></td><td>Ảnh ID một kênh, mảng 2D <code>uint8</code>. <code>color</code>, <code>instanceIds</code> và polygon là dữ liệu phụ.</td></tr>
+            <tr><td>Metadata</td><td><code>data/bronze/cityscapes/splits/{train,test}/manifest.csv</code>, <code>split_manifest.json</code>, <code>inventory.csv</code> của EDA</td><td>Khóa phiên bản, kiểm schema và hash. Phân biệt <code>original_split</code> với <code>split</code>.</td></tr>
+            <tr><td>Mask Silver</td><td><code>semantic_masks/&lt;city&gt;/&lt;id&gt;_trainIds.png</code> trong thư mục phiên bản</td><td>PNG 8 bit một kênh. Mảng H×W gốc chỉ chứa <code>0–18</code> và <code>255</code>.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="selection">
+        <h2>D1 · Chọn cặp và kiểm rò rỉ</h2>
+        <p>Đọc ba danh sách bằng <code>sample_id</code>. Giữ dòng từ inventory có <code>official_split=train</code> và <code>status=selected</code>, đồng thời có dòng train nội bộ với <code>original_split=train</code> và <code>split=train</code>. So cặp đường dẫn giữa hai nguồn trước khi đọc ảnh. Danh sách test nội bộ dùng để chặn ID và nhóm, chỉ cần các cột metadata.</p>
+        <ol>
+          <li>Kiểm schema, dataset/version, khóa duy nhất và không có ID trống. Chuẩn hóa đường dẫn tương đối, kiểm đường dẫn giải quyết thực tế vẫn nằm trong root được phép. Ghép chung ID <code>&lt;city&gt;_&lt;sequence&gt;_&lt;frame&gt;</code> và cùng thư mục thành phố.</li>
+          <li>Đối chiếu <code>train/manifest.csv</code> và <code>test/manifest.csv</code> với bản snapshot <code>train.csv</code> và <code>test.csv</code> trong artifacts. Nếu các bản bất nhất, báo mismatch và chờ data owner chốt manifest dùng chung.</li>
+          <li>So giao <code>sample_id</code>, <code>group_id</code> và <code>duplicate_group_id</code> có giá trị giữa ứng viên và test. Bất kỳ giao nào khác 0 đều chặn lần xuất. Báo riêng ID EDA chưa được phân vào hai tập nếu có.</li>
+          <li>Sắp thứ tự ổn định theo <code>sample_id</code>. Ghi count, hash và phiên bản của inventory, hai CSV split và manifest phiên bản. Danh sách dùng để chạy được khóa trước bước giải mã.</li>
+        </ol>
+        <div class="table-wrap"><table>
+          <caption>Đối chiếu chỉ đọc tại thời điểm soạn plan</caption>
+          <thead><tr><th scope="col">Kiểm tra</th><th scope="col">Quan sát</th><th scope="col">Ảnh hưởng tới thiết kế</th></tr></thead>
+          <tbody>
+            <tr><td>Inventory và split</td><td>2.975 ID inventory, 3.607 ID train nội bộ, 893 ID test nội bộ. Trong inventory có 2.082 ứng viên, 893 ID test và 0 ID chưa gán.</td><td>Phép giao được kiểm lại ở mỗi run. 1.525 dòng <code>original_split=test</code> trong train nội bộ nằm ngoài công việc này.</td></tr>
+            <tr><td>Rò rỉ theo metadata</td><td>Giao <code>sample_id</code> và giao <code>group_id</code> giữa 2.082 ứng viên Silver và 893 ID test nội bộ đều bằng 0. Đường dẫn ứng viên trong inventory và train nội bộ trùng nhau.</td><td>Cột <code>duplicate_group_id</code> trống ở cả hai tập, nên phép kiểm theo cột này chưa cung cấp bằng chứng về trùng nội dung. Giữ ranh giới group của split đã chốt. Trình data owner nếu có bằng chứng trùng mới.</td></tr>
+            <tr><td>Raw hiện diện</td><td>Đủ 2.975 RGB và 2.975 mask đúng hậu tố khớp inventory. Lần đối chiếu độc lập với snapshot <code>cityscapes_fine_v001 / split_v001</code> xác nhận 2.082/2.082 cặp RGB–<code>labelIds</code> tồn tại đúng đường dẫn trong manifest. Kiểm tra header PNG của các cặp này cho thấy kích thước 2048 × 1024, 8 bit, mask có color type 0 và RGB có color type 2.</td><td>D2–D5 gồm giải mã pixel ở D2 để phát hiện tệp hỏng, sai kiểu hoặc lệch khung, rồi ghi, đọc lại và nghiệm thu PNG Silver.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Silver canonical dùng phần đủ điều kiện trong outer train. Khi nhóm tạo validation nội bộ, giữ phân nhóm và ghi lại phiên bản chia mới. Chỉ phần fit của train nội bộ sau khi chia validation được dùng để tính chuẩn hóa, trọng số lớp hoặc chọn ngưỡng. <a href="#references">Bằng chứng đầu vào</a>.</p>
+      </section>
+
+      <section id="transform">
+        <h2>D2–D3 · Đọc, đổi ID và kiểm mask</h2>
+        <ol>
+          <li><strong>Giải mã.</strong> Đọc đầy đủ PNG nguồn ở chế độ đọc. Xác nhận RGB có dạng <code>H×W×3</code> và mask là <code>H×W</code>, cùng H và W. Kiểm tra kiểu <code>uint8</code>. Giữ nguyên ID lưu trong mask qua lần đọc.</li>
+          <li><strong>Ánh xạ.</strong> Áp dụng bảng dưới đây theo revision chính thức đã dùng trong EDA. Baseline của repo chấp nhận raw ID <code>0–33</code> và sentinel <code>255</code>. Các ID gốc đã biết ngoài 19 lớp chuyển sang <code>255</code>. ID ngoài hợp đồng là lỗi dữ liệu và cần có lý do trong báo cáo.</li>
+          <li><strong>Đếm pixel.</strong> Giữ pixel ignore, so tổng valid + ignore bằng <code>H×W</code>, và đối chiếu histogram mask với số đếm tính từ raw theo mapping. Với mask chỉ có ignore, ghi trạng thái lỗi cần xem lại trước khi chốt tập dữ liệu.</li>
+          <li><strong>Ghi và đọc lại.</strong> Ghi PNG lossless vào thư mục tạm. Đọc lại tệp, so kích thước, kiểu dữ liệu và từng pixel. Dùng palette trong overlay QA, còn PNG huấn luyện lưu giá trị ID.</li>
+        </ol>
+        <div class="table-wrap"><table>
+          <caption>Ánh xạ chuẩn cho Cityscapes semantic segmentation</caption>
+          <thead><tr><th scope="col">trainId</th><th scope="col">ID gốc</th><th scope="col">Lớp</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>7</td><td>road</td></tr>
+            <tr><td>1</td><td>8</td><td>sidewalk</td></tr>
+            <tr><td>2</td><td>11</td><td>building</td></tr>
+            <tr><td>3</td><td>12</td><td>wall</td></tr>
+            <tr><td>4</td><td>13</td><td>fence</td></tr>
+            <tr><td>5</td><td>17</td><td>pole</td></tr>
+            <tr><td>6</td><td>19</td><td>traffic light</td></tr>
+            <tr><td>7</td><td>20</td><td>traffic sign</td></tr>
+            <tr><td>8</td><td>21</td><td>vegetation</td></tr>
+            <tr><td>9</td><td>22</td><td>terrain</td></tr>
+            <tr><td>10</td><td>23</td><td>sky</td></tr>
+            <tr><td>11</td><td>24</td><td>person</td></tr>
+            <tr><td>12</td><td>25</td><td>rider</td></tr>
+            <tr><td>13</td><td>26</td><td>car</td></tr>
+            <tr><td>14</td><td>27</td><td>truck</td></tr>
+            <tr><td>15</td><td>28</td><td>bus</td></tr>
+            <tr><td>16</td><td>31</td><td>train (tàu hỏa)</td></tr>
+            <tr><td>17</td><td>32</td><td>motorcycle</td></tr>
+            <tr><td>18</td><td>33</td><td>bicycle</td></tr>
+            <tr><td>255</td><td>0–6, 9–10, 14–16, 18, 29–30 và sentinel 255</td><td>Ignore theo hợp đồng repo.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Ca thử tính tay.</strong> Với mask ID gốc <code>[[7, 26], [0, 23]]</code>, đầu ra là <code>[[0, 13], [255, 10]]</code>. Kiểm thêm raw ID ngoài hợp đồng như <code>34</code>, mask nhiều kênh, PNG bị hỏng và ảnh lệch kích thước. <a href="../../../../../../../src/coursework/src/coursework_cv/infrastructure/eda/cityscapes/labels.py">Mapping đang dùng trong EDA</a> · <a href="https://github.com/mcordts/cityscapesScripts/blob/9f0aa8d3fa937c42bd5f21e0180a6546f077539f/cityscapesscripts/helpers/labels.py">Định nghĩa nhãn đã ghim</a>.</p>
+      </section>
+
+      <section id="modules">
+        <h2>Module và hợp đồng bàn giao</h2>
+        <p>Đặt phần xử lý trong <code>src/coursework_cv/infrastructure/preprocessing/cityscapes/</code>, theo thư mục đã có dưới coursework. Dùng module truy cập dữ liệu hiện có khi phù hợp. Dùng chung định nghĩa mapping đã ghim để EDA và Silver thống nhất. Nếu cần chuyển phần mapping ra module dùng chung, kiểm tra các caller EDA và chạy hồi quy. Ở giai đoạn triển khai, dùng notebook hiện có để điều phối và hiển thị báo cáo theo hợp đồng này.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Trách nhiệm</th><th scope="col">Input → output</th><th scope="col">Thất bại cần báo</th></tr></thead>
+          <tbody>
+            <tr><td>Chọn cặp</td><td>Manifest và inventory → dãy ứng viên có ID, group, đường dẫn và phiên bản.</td><td>Schema/phiên bản sai, giao với test, thiếu đường dẫn hoặc ID trùng.</td></tr>
+            <tr><td>Giải mã và chuẩn hóa</td><td>Cặp RGB–labelIds và mapping → mask trainId và thống kê từng ảnh.</td><td>Thiếu tệp, giải mã lỗi, sai kiểu, lệch hình học, unknown ID, toàn ignore.</td></tr>
+            <tr><td>Ghi và kiểm xuất</td><td>Mask và record nguồn → PNG đã kiểm đọc lại, manifest và mã lỗi nếu có.</td><td>Ghi lỗi, trùng đích, đọc lại sai hoặc nội dung không khớp.</td></tr>
+            <tr><td>Báo cáo và nghiệm thu</td><td>Danh sách đầu vào, kết quả chạy và ảnh kiểm trực quan → đối soát số mẫu, tính toàn vẹn và nhật ký bàn giao.</td><td>Thiếu số đếm, hash gốc thay đổi, sai liên kết hoặc kết quả chưa tái lập.</td></tr>
+          </tbody>
+        </table></div>
+        <pre aria-label="Cây thư mục đầu ra Silver dự kiến"><code>data/silver/cityscapes/&lt;data_version&gt;/&lt;prep_version&gt;/
+  semantic_masks/&lt;city&gt;/&lt;id&gt;_trainIds.png
+  silver_manifest.csv
+  label_mapping.json
+  stage_manifest.json
+data/silver/quality_reports/cityscapes/&lt;data_version&gt;/&lt;prep_version&gt;/
+  preprocessing_report.json
+  annotation_report.csv
+  rejected_records.csv
+  examples/</code></pre>
+        <ul>
+          <li><code>silver_manifest.csv</code> gồm ID, city, sequence, group, original_split, split, phiên bản split và mapping, đường dẫn tương đối và SHA-256 của RGB Bronze, labelIds Bronze và mask Silver, H/W, dtype, tổng pixel, số pixel hợp lệ và ignore. Khóa <code>sample_id</code> duy nhất.</li>
+          <li><code>label_mapping.json</code> giữ mapping, revision nguồn, mã ignore và fingerprint. <code>stage_manifest.json</code> giữ ID lượt chạy, Git revision, data/prep version, fingerprint từng input manifest, cấu hình, số ứng viên, số xuất, số bị chặn và trạng thái.</li>
+          <li>Báo cáo gồm số đếm theo lớp, mẫu kiểm tra, log lỗi và lý do cho mỗi ID bị chặn. Các tệp dữ liệu sinh ra lưu trong vùng dữ liệu của coursework. Pipeline chạy sau khi được giao riêng.</li>
+        </ul>
+        <p class="note">Nếu tất cả 2.082 ứng viên đều hợp lệ, dung lượng pixel mask thô là 4.366.270.464 byte (khoảng 4,07 GiB) trước nén. Ghi theo từng cặp để giữ bộ nhớ ổn định. Dung lượng PNG thực tế cần đo trong lần chạy thử.</p>
+      </section>
+
+      <section id="qa">
+        <h2>D4–D5 · Test, nghiệm thu và chạy lại</h2>
+        <div class="table-wrap"><table>
+          <caption>Điều kiện để qua cổng Silver G04 trong kế hoạch tổng</caption>
+          <thead><tr><th scope="col">Gate</th><th scope="col">Cách kiểm</th><th scope="col">Điều kiện đạt</th></tr></thead>
+          <tbody>
+            <tr><td>G1 · Phạm vi</td><td>Fixture có mẫu hợp lệ, mẫu thuộc test nội bộ và dòng train nội bộ ngoài train chính thức. Kiểm giao ID/nhóm/duplicate.</td><td>Chỉ mẫu hợp lệ được chọn. Giao ứng viên với test bằng 0. Manifest được xác nhận và không đổi trong run.</td></tr>
+            <tr><td>G2 · Đồng bộ cặp</td><td>Kiểm file thiếu, sai hậu tố, ảnh hỏng, sai số kênh, sai kiểu và H×W lệch.</td><td>Mỗi cặp xử lý được có RGB và mask khớp ID, city, hình học. Mỗi lỗi có mã và sample ID.</td></tr>
+            <tr><td>G3 · Ngữ nghĩa và PNG</td><td>Test mảng nhỏ, giá trị ignore, raw ID lạ và mask toàn ignore. Đọc lại PNG, so mảng và histogram.</td><td>Tập giá trị đầu ra nằm trong <code>0–18 ∪ {255}</code>. Kích thước giữ nguyên. Valid + ignore = tổng pixel. Đọc lại cho đúng mảng.</td></tr>
+            <tr><td>G4 · Truy vết</td><td>So SHA-256 trước/sau của đầu vào đã đọc và danh sách split. So số ứng viên, output và lỗi.</td><td>Hash nguồn và split giữ nguyên. Mọi mask có record duy nhất. Ứng viên = xuất hợp lệ + bị chặn. Một bản Silver hoàn chỉnh cần 0 ứng viên bị chặn trong run thật.</td></tr>
+            <tr><td>G5 · Tái lập</td><td>Chạy thử lại cùng manifest, mapping và cấu hình vào vùng tạm. Chạy notebook bằng kernel sạch để mở báo cáo.</td><td>Cùng thứ tự ID, pixel mask, SHA-256 tệp PNG khi encoder và cấu hình ghi đã khóa, thống kê pixel và các trường lineage tĩnh. Loại thời gian và ID run khỏi phép so. Các mẫu overlay đọc được.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Chọn mẫu kiểm tra.</strong> Chọn ID cố định từ tập ứng viên, có lớp hiếm, vùng ignore và nhiều thành phố. Đối chiếu RGB–mask–overlay khi cần kiểm hình học. Trên 2.082 ID ứng viên, lọc bảng EDA theo ID cho 13 thành phố, 992 cặp city–sequence, đủ 19 lớp và tỷ lệ ignore khoảng 12,4207% (542.322.678 / 4.366.270.464 pixel). Đây là baseline đối soát lấy từ báo cáo EDA. Lần chạy Silver phải đo lại từ PNG đã xuất.</p>
+        <p><strong>Chạy lỗi và chạy lại.</strong> Ghi vào staging riêng theo run. Chỉ công bố bản version hoàn chỉnh khi đọc lại mask và qua các gate. Nếu có ứng viên bị chặn, giữ log và dừng công bố. Sửa nguyên nhân rồi chạy lại cùng snapshot. Nếu phải loại một mẫu, data owner và QA chốt snapshot có phiên bản mới trước khi chạy lại. Lượt chạy lỗi hoặc dở dang giữ trạng thái riêng. Với cùng phiên bản có sẵn, so manifest và hash trước khi tái sử dụng. Dùng version mới nếu input, mapping hoặc cấu hình thay đổi. Một version có một lượt công bố tại cùng thời điểm.</p>
+        <p><strong>Tình trạng thực thi.</strong> Các gate trên là kế hoạch và ca kiểm cho lần triển khai. Phần đã xác minh khi viết tài liệu gồm phép giao, tính nhất quán manifest, inventory, header PNG và số liệu EDA lọc theo ID.</p>
+      </section>
+
+      <section id="handoff">
+        <h2>Thứ tự triển khai và bàn giao</h2>
+        <ol>
+          <li>Data owner xác nhận mapping, phiên bản split và tập ứng viên. QA ghi lại hash của input manifest và các số đếm chuẩn.</li>
+          <li>Người triển khai hoàn thành D1 và test phạm vi. Qua D2–D3 bằng mask tổng hợp tính tay, sau đó chạy một cặp được chọn.</li>
+          <li>Người triển khai và QA chạy D4 trên danh sách nhỏ có ca đại diện. Review lỗi, overlay, histogram, kiểu dữ liệu và số đếm.</li>
+          <li>Chạy D5 trên đầu vào chốt, lưu báo cáo, thử chạy lại và bàn giao đường dẫn Silver cùng manifest cho người làm segmentation.</li>
+        </ol>
+        <p>Người nhận Silver kiểm hợp đồng 19 lớp, <code>ignore_index=255</code>, vị trí dữ liệu và phiên bản split. Mọi quyết định về Gold, baseline, metric và fit thống kê tiếp tục theo kế hoạch mô hình của nhóm. Test nội bộ dành cho đánh giá cuối.</p>
+      </section>
+
+      <section id="references">
+        <h2>Bằng chứng và phiên bản</h2>
+        <ul class="sources">
+          <li><a href="../../../../../../../src/coursework/notebook/eda/cityscapes/eda_cityscapes_gtfine_train.ipynb">Notebook EDA Cityscapes gtFine train</a> sử dụng run <code>cityscapes-official-train-notebook-v1-20261222</code>. Trong thư mục run của artifacts Cityscapes, xem <code>summary.json</code>, <code>inventory.csv</code>, <code>integrity_report.json</code>, <code>gtfine/semantic_coverage.csv</code> và <code>gtfine/class_pixels_by_image.csv</code>. Tính thống kê ứng viên bằng cách lọc các bảng theo tập ID ở D1.</li>
+          <li><a href="../../../../../../../src/coursework/src/coursework_cv/infrastructure/eda/cityscapes/inventory.py">Logic chọn assignment của EDA</a> và <a href="../../../../../../../src/coursework/src/config/eda.yaml">cấu hình EDA</a> xác nhận root, danh sách và revision mapping. SHA-256 quan sát của <code>train/manifest.csv</code> là <code>4fd666405182d94aa488cd1ba074693a173f371d0b724d3eb1b6249bf84f6434</code>, của <code>test/manifest.csv</code> là <code>90ce1bdc25d1b12b4297e45da09437f1f0d857368f2e20bf6ce9bd3493616939</code>. Hai fingerprint khớp bản CSV trong artifacts <code>cityscapes_fine_v001/splits/split_v001</code>.</li>
+          <li><a href="../../../plan_detail.html#silver">Plan Detail tổng · Silver</a> và <a href="../../../../../../../src/coursework/README.md">README coursework</a> là căn cứ về ranh giới Bronze–Silver–Gold và đầu ra train-only. <a href="../../../../../plan_overview/coursework/preprocessing/kitti/plan_overview_to_processing_kitti_dataset.html">Plan Overview KITTI</a> là mẫu bố cục và tiêu chí kiểm chứng. Đã kiểm đường dẫn KITTI Detail <code>docs/plan/plan_detail/coursework/preprocessing/kitti/plan_detail_to_processing_kitti_dataset.html</code> và chưa thấy tệp tại đó trong checkout. Mục Silver trong Plan Detail tổng là nguồn dùng thay.</li>
+          <li><a href="https://www.cityscapes-dataset.com/dataset-overview/">Cityscapes Dataset Overview</a> và <a href="https://github.com/mcordts/cityscapesScripts/blob/9f0aa8d3fa937c42bd5f21e0180a6546f077539f/cityscapesscripts/helpers/labels.py">định nghĩa nhãn chính thức</a>. Revision <code>9f0aa8d3fa937c42bd5f21e0180a6546f077539f</code> được ghi trong EDA. Khi triển khai, lưu hash của bảng thực sự dùng trong run.</li>
+        </ul>
+      </section>
+      <footer>Người phụ trách · Cường. Phiên bản 1.0 · Bản kế hoạch để nhóm review · 2026-12-23T10:22:53+07:00</footer>
+    </main>
+  </div>
+</body>
+</html>
