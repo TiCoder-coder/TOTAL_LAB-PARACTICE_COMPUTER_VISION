@@ -2,15 +2,15 @@
 
 - **Motivation/Background**: Lab 3 cần đặc tả triển khai Canny đủ rõ để nhóm xác minh thiết kế trước khi chuẩn bị ảnh và viết code.
 - **Purpose**: Chốt cây file, hợp đồng xử lý, thí nghiệm, kiểm thử và cách bàn giao cho Lab 3.
-- **Overview Pipeline**: Kế thừa phạm vi overview đã duyệt → thiết kế module và E01–E09 → rà liên kết và điều kiện nghiệm thu → chờ duyệt toàn bộ detail.
+- **Overview Pipeline**: Kế thừa phạm vi overview đã duyệt → thiết kế module và E01–E09 → rà liên kết và điều kiện nghiệm thu → người dùng duyệt detail → nhóm xác minh trước triển khai.
 - **Detailed Plan**: §1 mục tiêu; §2 điều kiện triển khai; §3 cây file; §4 luồng và hợp đồng; §5 tham số; §6 E01–E09; §7 notebook; §8 dữ liệu; §9 kiểm thử; §10 đầu ra và thứ tự làm.
 - **References**: Slide Canny Edge Detector do người dùng cung cấp; [quy tắc Markdown](../../../../../.agents/rules/MD_CONVENTION.md); [plan overview đã duyệt](../../../plan_overview/lab/lab3/plan_overview_lab3.md); [OpenCV Canny](https://docs.opencv.org/4.x/da/d22/tutorial_py_canny.html); [scikit-image Canny](https://scikit-image.org/docs/stable/api/skimage.feature.html).
 - **Created**: 2026-12-26T02:10:18+07:00
-- **Last Updated**: 2026-12-26T13:28:23+07:00
+- **Last Updated**: 2026-12-26T13:32:18+07:00
 
 ---
 
-[STATUS: DRAFT] · Plan Detail V0.3 · 26/12/2026 — Chờ duyệt toàn bộ
+[STATUS: ACTIVE] · Plan Detail V0.3 · 26/12/2026 — Người dùng đã duyệt; chờ nhóm xác minh
 
 **Phạm vi.** Thiết kế triển khai cho [overview Lab 3 V0.7 đã được duyệt](../../../plan_overview/lab/lab3/plan_overview_lab3.md). Tài liệu này chốt các file dự kiến, hợp đồng xử lý, thứ tự notebook, bằng chứng và cách nghiệm thu. Chưa tạo ảnh, nhãn biên, môi trường, code hay notebook.
 
@@ -314,7 +314,7 @@ Nếu một ảnh thật có đường bao hở hoặc hình dạng không rõ, 
 
 ## 10. Output và thứ tự làm
 
-**Bàn giao plan trước triển khai.** Hai file `.md` tại `docs/plan/plan_overview/lab/lab3/` và `docs/plan/plan_detail/lab/lab3/` là đầu ra của giai đoạn hiện tại. Sau khi hai bản được duyệt toàn bộ và kiểm link/phạm vi/tính thống nhất, commit/push trên nhánh `lab_3.v1.Vien26112026`, gửi link nhánh và hai file để nhóm xác minh. Ảnh, manifest, code, notebook, test và artifact runtime thuộc giai đoạn sau khi plan được xác minh; không báo các đầu ra đó đã tồn tại ở lần bàn giao plan.
+**Bàn giao plan trước triển khai.** Hai file `.md` tại `docs/plan/plan_overview/lab/lab3/` và `docs/plan/plan_detail/lab/lab3/` đã được người dùng duyệt, kiểm link/phạm vi/tính thống nhất và đưa lên nhánh `lab_3.v1.Vien26112026` để nhóm xác minh. Ảnh, manifest, code, notebook, test và artifact runtime thuộc giai đoạn sau khi plan được nhóm xác minh; chưa có các đầu ra đó ở lần bàn giao plan.
 
 **Mỗi lượt chạy:** `src/lab/lab_3/output/<run_id>/`, trong đó `run_id` mặc định là thời điểm UTC dạng `YYYYMMDDTHHMMSSZ` và có thể truyền tường minh cho test. Kiểm tra `run_id` chỉ gồm chữ, số, gạch dưới hoặc gạch ngang để không thể thoát khỏi thư mục output. Một `run_id` được tạo duy nhất ở đầu notebook và truyền vào hàm xuất, không lấy thời gian lại trong từng thí nghiệm.
 
@@ -346,10 +346,10 @@ PYTHONPATH=src/lab JUPYTER_PATH=src/lab/lab_3/.venv/share/jupyter src/lab/lab_3/
 
 Các lần cài tiếp theo dùng `src/lab/lab_3/.venv/bin/python -m pip install -r src/lab/lab_3/requirements.txt`. VS Code chọn interpreter `src/lab/lab_3/.venv/bin/python`; smoke bằng nbclient dùng kernelspec `cv-lab3` tìm trong prefix `.venv`. Nếu thiếu dependency hoặc kernel sai interpreter, báo `BLOCKED` cùng lý do. Các lệnh trên là thiết kế, chưa được chạy hoặc xác nhận PASS.
 
-1. **Giai đoạn hiện tại:** rà overview và detail, kiểm tra link/thuật ngữ/phạm vi, trình người dùng duyệt toàn bộ hai plan; sau đó commit/push và gửi link để nhóm xác minh. Hai plan là đầu ra của lần bàn giao này.
+1. **Giai đoạn hiện tại:** overview và detail đã được người dùng duyệt, kiểm link/thuật ngữ/phạm vi và đưa lên nhánh Lab 3; chờ nhóm xác minh hai plan. Hai plan là đầu ra của lần bàn giao này.
 2. **Sau khi nhóm xác minh plan:** chọn ảnh thật đủ cho từng tình huống và hai kết quả E09 (dự kiến bắt đầu 5–8 ảnh) cùng manifest; gán nhãn 2–3 ROI E04 và khóa checksum; kiểm quyền sử dụng, trùng lặp và nguồn. Ghi đường dẫn/ID/tham số đã chọn vào `config/experiments.json`; tạo `.venv` Python 3.11, cài và ghi phiên bản dependency, chọn kernel.
 3. Tạo `settings.py`, `images.py` và `variants.py`; chạy test JSON config, manifest ảnh/ROI, I/O và tính tái lập. Tiếp theo tạo `edges.py`, `analysis.py` (gồm metric ROI), `applications.py`, `visualize.py`, `artifacts.py` và test tương ứng.
 4. Viết notebook theo §7 với E01→E09, bốn câu hỏi mở rộng và phần nhận xét điền sau khi chạy ảnh thật.
 5. Chạy test hợp đồng rồi smoke bằng kernel sạch; kiểm output, metric ROI, hai kết quả E09, hình/bảng sáng/tối, SHA-256 ảnh/nhãn/config, lỗi và giới hạn. Cập nhật README và log Lab 3 tại [`docs/save_log_agents/lab/lab3/`](../../../../save_log_agents/lab/lab3), báo cáo nghiệm thu thực tế.
 
-**Các quyết định còn phụ thuộc ảnh/môi trường thật:** danh sách nguồn và `image_id` chính/E09 sau khi sưu tầm; tọa độ và chất lượng 2–3 ROI gán nhãn; ngưỡng diện tích contour E09 theo ảnh chọn; phiên bản package và kernel được xác nhận sau khi setup. Nếu phải đổi hợp đồng hoặc mốc thí nghiệm trong plan, ghi lý do và cập nhật plan/JSON trước khi chạy. Không bắt đầu chuẩn bị dữ liệu/môi trường hoặc viết code/notebook trước khi hai plan được duyệt toàn bộ và nhóm xác minh.
+**Các quyết định còn phụ thuộc ảnh/môi trường thật:** danh sách nguồn và `image_id` chính/E09 sau khi sưu tầm; tọa độ và chất lượng 2–3 ROI gán nhãn; ngưỡng diện tích contour E09 theo ảnh chọn; phiên bản package và kernel được xác nhận sau khi setup. Nếu phải đổi hợp đồng hoặc mốc thí nghiệm trong plan, ghi lý do và cập nhật plan/JSON trước khi chạy. Chỉ bắt đầu chuẩn bị dữ liệu/môi trường và viết code/notebook sau khi nhóm xác minh hai plan.

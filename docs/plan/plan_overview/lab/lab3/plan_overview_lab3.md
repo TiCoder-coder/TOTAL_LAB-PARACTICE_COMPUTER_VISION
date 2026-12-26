@@ -6,19 +6,19 @@
 - **Detailed Plan**: §01 phạm vi; §02 mạch học; §03 thành phần; §04 dữ liệu; §05 môi trường; §06 lý thuyết; §07 thực nghiệm; §08 trực quan; §09 notebook; §10 đầu ra; §11 nghiệm thu; §12 quyết định còn xác minh.
 - **References**: Slide Canny Edge Detector do người dùng cung cấp; [quy tắc Markdown](../../../../../.agents/rules/MD_CONVENTION.md); [OpenCV Canny](https://docs.opencv.org/4.x/da/d22/tutorial_py_canny.html); [scikit-image Canny](https://scikit-image.org/docs/stable/api/skimage.feature.html); [plan detail](../../../plan_detail/lab/lab3/plan_detail_lab3.md).
 - **Created**: 2026-12-26T01:59:58+07:00
-- **Last Updated**: 2026-12-26T13:28:23+07:00
+- **Last Updated**: 2026-12-26T13:32:18+07:00
 
 ---
 
 [STATUS: ACTIVE] · Plan Overview V0.7 · 26/12/2026
 
-**Phê duyệt:** Người dùng đã duyệt nội dung overview.
+**Phê duyệt:** Người dùng đã duyệt cả overview và plan detail; nhóm đang chờ xác minh kế hoạch trước triển khai.
 
 **Mục tiêu.** Xây dựng một notebook thực hành Canny có thể chạy lại, giải thích nguyên lý bằng thí nghiệm E01–E09, hình/bảng và nhận xét từ kết quả thực tế. Đầu ra triển khai gồm ảnh nguồn có manifest, module xử lý, test, notebook và artifact theo lượt chạy. Overview chốt phạm vi, thứ tự và điều kiện nghiệm thu; hợp đồng hàm và tham số đầy đủ nằm trong plan detail.
 
 **Căn cứ.** Slide “Bài thực hành chương 2 (phần 2) — Canny Edge Detector” do người dùng cung cấp, gồm lý thuyết, bốn bài tập thực hành và bốn câu hỏi mở rộng. Cách trình bày của Lab 3 đi theo nhịp **câu hỏi → code → hình/bảng → nhận xét**, với nội dung và thứ tự bám sát bài Canny.
 
-**Trạng thái thực tế.** Overview V0.7 cập nhật ba quyết định bổ sung đã được người dùng đồng ý. [Plan detail V0.3](../../../plan_detail/lab/lab3/plan_detail_lab3.md) gồm 10 mục, vẫn chờ duyệt toàn bộ trước khi bàn giao hai plan. Khung [`src/lab/lab_3/`](../../../../../src/lab/lab_3) mới có README và `.gitkeep`; chưa có ảnh, nhãn tham chiếu, code, notebook hoặc kết quả Lab 3.
+**Trạng thái thực tế.** Overview V0.7 và [plan detail V0.3](../../../plan_detail/lab/lab3/plan_detail_lab3.md) gồm 10 mục đã được người dùng duyệt, đang chờ nhóm xác minh kế hoạch. Khung [`src/lab/lab_3/`](../../../../../src/lab/lab_3) mới có README và `.gitkeep`; chưa có ảnh, nhãn tham chiếu, code, notebook hoặc kết quả Lab 3.
 
 [01. Phạm vi](#scope) · [02. Mạch học](#learning) · [03. Cấu trúc](#structure) · [04. Dữ liệu](#data) · [05. Môi trường](#setup) · [06. Lý thuyết](#theory) · [07. Thực nghiệm](#experiments) · [08. Trực quan](#visuals) · [09. Notebook](#notebook) · [10. Đầu ra](#outputs) · [11. Nghiệm thu](#verify) · [12. Quyết định mở](#open)
 
@@ -74,7 +74,7 @@ Slide không ấn định số ảnh. Chọn ảnh theo khả năng minh họa �
 
 | Giai đoạn | Đầu ra và trạng thái |
 |---|---|
-| Hiện tại | Overview V0.7 đã cập nhật theo quyết định của người dùng; detail V0.3 chờ duyệt toàn bộ. Chưa có ảnh, nhãn hay code Lab 3. |
+| Hiện tại | Overview V0.7 và detail V0.3 đã được người dùng duyệt; chờ nhóm xác minh. Chưa có ảnh, nhãn hay code Lab 3. |
 | Bàn giao kế hoạch | Hai file `.md` đã duyệt trên nhánh Lab 3, gửi link để nhóm xác minh trước triển khai. |
 | Triển khai sau khi nhóm xác minh plan | Ảnh nguồn và manifest, môi trường, module/test, notebook E01–E09. |
 | Nghiệm thu sau khi chạy | `output/<run_id>/`, đối chiếu checksum ảnh nguồn, log và báo cáo kết quả thực tế. |
@@ -276,10 +276,10 @@ Kiểm thử sau triển khai gồm hợp đồng dữ liệu, đầu vào/đầ
 
 ## 12. Quyết định trong kế hoạch và việc còn xác minh
 
-| Đã chốt trong overview; detail chờ duyệt toàn bộ | Còn xác nhận bằng dữ liệu/chạy thật |
+| Đã chốt trong hai plan được người dùng duyệt | Còn xác nhận bằng dữ liệu/chạy thật |
 |---|---|
 | Bàn giao hai plan để nhóm xác minh trước khi triển khai; sau đó module và luồng xử lý, một notebook E01→E09, test bốn lớp, output theo `run_id`. | Danh sách ảnh thực đủ cho các tình huống, nguồn/quyền sử dụng, ảnh chính và ROI sau khi kiểm ảnh. |
 | Mốc OpenCV 50/150, sigma 1.0; sigma/ngưỡng khảo sát riêng từng thư viện; ảnh nhiễu seed 42 và giảm tương phản 0.5. | Phiên bản dependency/kernel chạy đạt trong `.venv`; ngưỡng diện tích contour E09 theo ảnh chọn. |
 | E09 phải có vùng tô và nhãn hình trên ảnh thật; E07 chấm nhãn ROI thủ công bằng dung sai đã định. | Kết quả quan sát, timing, metric ROI, hình/bảng và giới hạn sau khi chạy notebook thật. |
 
-**Tài liệu:** slide Canny Edge Detector người dùng cung cấp; [OpenCV Canny](https://docs.opencv.org/4.x/da/d22/tutorial_py_canny.html); [scikit-image feature.canny](https://scikit-image.org/docs/stable/api/skimage.feature.html); [plan detail V0.3](../../../plan_detail/lab/lab3/plan_detail_lab3.md). Plan detail cần được duyệt toàn bộ trước khi bàn giao hai plan để nhóm xác minh.
+**Tài liệu:** slide Canny Edge Detector người dùng cung cấp; [OpenCV Canny](https://docs.opencv.org/4.x/da/d22/tutorial_py_canny.html); [scikit-image feature.canny](https://scikit-image.org/docs/stable/api/skimage.feature.html); [plan detail V0.3](../../../plan_detail/lab/lab3/plan_detail_lab3.md). Hai plan đã được người dùng duyệt và đang chờ nhóm xác minh.
